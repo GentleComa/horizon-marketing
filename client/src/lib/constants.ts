@@ -1,0 +1,36 @@
+// Image URLs (generated assets)
+export const IMAGES = {
+  heroAbstract: "https://private-us-east-1.manuscdn.com/sessionFile/p1TksytjTEuKtZbtkskp7B/sandbox/NsrBYKaiavWlYIWsf0aDUa-img-1_1770879792000_na1fn_aGVyby1hYnN0cmFjdA.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvcDFUa3N5dGpURXVLdFpidGtza3A3Qi9zYW5kYm94L05zckJZS2FpYXZXbFlJV3NmMGFEVWEtaW1nLTFfMTc3MDg3OTc5MjAwMF9uYTFmbl9hR1Z5YnkxaFluTjBjbUZqZEEucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=t3dAO8d9TN5z2U28w2slbJI9cgN0SWpSM1EVnNQpXufbLIxUBbiNaumb1awMH4neLQUcJbbnTg7nEBqNLDOHXnle0FQRUdcxYp05S5gE2t37SUsqEadrQKQUtDsjeMKrr3Hh6gFtM77gcP~b7~xUgcFEzbJ35Q0MvMF1VJKtpN8wZ83giP1xEnmtKMVleAzGj6SNGVWVII0MIg10OVKTA5b1Srz0uhb4KciMUtUrLKU0TUHAwf1Fbpbk-zOKAyUqV9ju3NDAUzw2YNAo0gP9hyFOkxjDJV5jBweIq-2JxRhlOddL4UIQDI8mfv4Q4IZz08KFTe6MId1TFiXL9HGy-A__",
+  dashboardShowcase: "https://private-us-east-1.manuscdn.com/sessionFile/p1TksytjTEuKtZbtkskp7B/sandbox/NsrBYKaiavWlYIWsf0aDUa-img-2_1770879791000_na1fn_ZGFzaGJvYXJkLXNob3djYXNl.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvcDFUa3N5dGpURXVLdFpidGtza3A3Qi9zYW5kYm94L05zckJZS2FpYXZXbFlJV3NmMGFEVWEtaW1nLTJfMTc3MDg3OTc5MTAwMF9uYTFmbl9aR0Z6YUdKdllYSmtMWE5vYjNkallYTmwucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Kcb393dy4LE80PHAZtqA-SLjdk74qhqn0A4h-o0~i3~rFZvy-cqUwurGEmx2ADs6RHBGgG7iqpQKaL8Iu30N~ffAFvqsKnbet4Ef3PwYmqqW~vU-HnHfeNf7YltGib8cZRP4eJy2GFl3UCpELVFV-uMjzsQkOiUKiWIGWwzU~dnDeGlvjtzdZQcfS4KANDxRCY9tue1VYiyhQt-KWob3nAcqWnjpludihE44pN~GV91JcGHPX3fvXICw7lDxXEkmMggk9W6vUhBTX8Fr45gVLwt3fhy~YntGZv1e8VHyRLQ8FT4Wtu6qTMWPaVP9B20LgMZGUZJ5G4B2A3gNbhbjmw__",
+  featuresGrid: "https://private-us-east-1.manuscdn.com/sessionFile/p1TksytjTEuKtZbtkskp7B/sandbox/NsrBYKaiavWlYIWsf0aDUa-img-3_1770879806000_na1fn_ZmVhdHVyZXMtZ3JpZA.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvcDFUa3N5dGpURXVLdFpidGtza3A3Qi9zYW5kYm94L05zckJZS2FpYXZXbFlJV3NmMGFEVWEtaW1nLTNfMTc3MDg3OTgwNjAwMF9uYTFmbl9abVZoZEhWeVpYTXRaM0pwWkEucG5nP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=p64bqw2Rc0QEvF2qLNEKcYfl7oaqvfAB4aQ8tVh-xsPJyntaEA7vK8DgqhCOu4VOr0lPEjcvvPBGI29bOjjJYGvvsvtS-oiKFQSEKtcP4BAFkzZLTuF~BIZvQMY7lyMge7g5oayzsjk6NmfXMvoY1GiAXpxlk3242DulHjzsx75LpXDCfWBUg-C-VQUyMdrML0LHTKsc3amTNeZLkf0gkNYsQN0vDyz8B-4oG3ogS-pzyoc6sTVZPOSWPI7D37SfddIVNyLh-OkBIbK4NCviaGlFiClITfav-3CGVU2YR1d~K59ABtP3L-1BEqTG7ttXPfqfZgqwEdaxD6eaBzC7Gg__",
+  scenarioPlanning: "https://private-us-east-1.manuscdn.com/sessionFile/p1TksytjTEuKtZbtkskp7B/sandbox/NsrBYKaiavWlYIWsf0aDUa-img-4_1770879811000_na1fn_c2NlbmFyaW8tcGxhbm5pbmc.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvcDFUa3N5dGpURXVLdFpidGtza3A3Qi9zYW5kYm94L05zckJZS2FpYXZXbFlJV3NmMGFEVWEtaW1nLTRfMTc3MDg3OTgxMTAwMF9uYTFmbl9jMk5sYm1GeWFXOHRjR3hoYm01cGJtYy5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Wi1AOjuHReirW-~9OvJ14GesRA9~nuUv5gwkNSRiG8BBCLehc06VAGfx3sRGR~UZsdy8rxC4V0yg5KxNi1I9eZ9tO7-R-cYlzZkHBwUM0ZzqmKups-HZ6TrnbyPZ9Ttw71f9Py0BfIA6qVYav5w~9CKOj0MJtA3LPXjJ-p6pARGgxcERAfMZg3yOb1BFyataWxZPRRdr~SC9EA6CUrjGwFi215xNG~Vh1D5T7h4Gb-jGBiVOD0mxgR03irurywzyr0V6TyPQ8nfljm4Hf-8xnygUfmJ2D5J5iX-MDPre27va5Jk0QTUfNt2Ne2SuwrTnroqkHlV830VnrdkovuSAhg__",
+  ctaBackground: "https://private-us-east-1.manuscdn.com/sessionFile/p1TksytjTEuKtZbtkskp7B/sandbox/NsrBYKaiavWlYIWsf0aDUa-img-5_1770879805000_na1fn_Y3RhLWJhY2tncm91bmQ.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvcDFUa3N5dGpURXVLdFpidGtza3A3Qi9zYW5kYm94L05zckJZS2FpYXZXbFlJV3NmMGFEVWEtaW1nLTVfMTc3MDg3OTgwNTAwMF9uYTFmbl9ZM1JoTFdKaFkydG5jbTkxYm1RLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=WAv-3B1vjpNHSOUIeEH~7BQYriNLLNuuPkylxlvWFyON4M7YQEV0daEJnpcRCaPXsuSRrTlBfndxyb-zax4jjgjuzwe76GeKn2abu2CggthZDBDJKHm8IYBqlZlJi8rSiCLH5P2oIP6a3DBRYkATw-YGrTIdWxGlM7M53aapz3T~nJYuoO2u4Cm1DTNra0MAfZPFFqnd2zIUw9hvRI31tplql7BX~SpdX3KMdbu8R99EkikIJJ6-jEKzmge7CxjyvCOvaS1DCmGz245Fb~oWJBqinnL~eVg~F1l-kAG8ll5ayStIchsk11kcF63wlAm3C0y7RbJHY9x-A~10HQxSmw__",
+};
+
+// Startup Anthology Brand (from Canva brand kit)
+// This IS the StartupAnthology.com site. Horizon is the flagship product.
+export const BRAND = {
+  logoSquare: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AjcWAhsdQCZYVtkz.png",
+  logoHorizontalLight: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/EAOXZcNaTSqbSRzV.png",
+  logoHorizontalDark: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/XEOcZbRPOfzydCAW.png",
+  taglineLight: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/BEkpzhdBgwhyoVsv.png",
+  taglineDark: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/DjVIeEIfXmYoMyBG.png",
+  gold: "#bb935b",
+  black: "#1a1a1a",
+};
+
+// Horizon app URLs (the product, hosted at horizon.startupanthology.com)
+export const HORIZON_URL = "https://horizon.startupanthology.com";
+export const LOGIN_URL = `${HORIZON_URL}/api/login`;
+export const DEMO_URL = `${HORIZON_URL}/demo`;
+
+export const BUSINESS_TYPES = [
+  { label: "SaaS", icon: "Layers" },
+  { label: "E-Commerce", icon: "ShoppingCart" },
+  { label: "Professional Services", icon: "Briefcase" },
+  { label: "Marketplace", icon: "Store" },
+  { label: "Land Development", icon: "MapPin" },
+  { label: "Real Estate", icon: "Building" },
+  { label: "Homestead Development", icon: "Home" },
+  { label: "Custom", icon: "Target" },
+] as const;

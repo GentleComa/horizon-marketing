@@ -1,0 +1,336 @@
+/*
+ * Design: "Warm Precision" — Pricing Page
+ * This IS StartupAnthology.com. Horizon is the flagship product.
+ * All pricing verified from codebase: seed-stripe-products.ts
+ */
+import { useState } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import { BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
+import {
+  CheckCircle2, ArrowRight, Sparkles, HelpCircle, X as XIcon,
+} from "lucide-react";
+
+type Billing = "monthly" | "annual";
+
+const PLANS = [
+  {
+    name: "Free",
+    monthly: 0,
+    annual: 0,
+    tagline: "Perfect for exploring your first model.",
+    features: [
+      "1 financial model",
+      "Income Statement & Cash Flow",
+      "Balance Sheet projections",
+      "Core KPIs (MRR, ARR, Burn Rate)",
+      "3 scenario comparisons",
+      "Basic AI assistance",
+      "Financial glossary access",
+      "PDF export",
+    ],
+    cta: "Get Started",
+    highlight: false,
+  },
+  {
+    name: "Pro",
+    monthly: 25,
+    annual: 20,
+    tagline: "For growing teams and multiple projects.",
+    features: [
+      "Unlimited financial models",
+      "All 8 business types",
+      "Complete financial statements",
+      "Full KPIs (CAC, LTV, Runway, and more)",
+      "TAM/SAM/SOM market sizing",
+      "Staff & team planning",
+      "Custom branding on exports",
+      "Excel & CSV export",
+      "Model changelog & versioning",
+      "In-app support chat",
+    ],
+    cta: "Upgrade to Pro",
+    highlight: true,
+  },
+  {
+    name: "Premium",
+    monthly: 50,
+    annual: 40,
+    tagline: "Enhanced AI for deeper insights.",
+    features: [
+      "Everything in Pro",
+      "Enhanced AI financial insights",
+      "Deep financial analysis",
+      "Strategic recommendations",
+      "Industry benchmarking",
+      "Risk assessment guidance",
+      "Market insights & economic data",
+      "Priority support",
+    ],
+    cta: "Go Premium",
+    highlight: false,
+  },
+];
+
+const ADDON = {
+  name: "Forecaster Pro",
+  price: "$50/month + usage credits",
+  description: "Your personal AI financial modeling agent. Use natural language to create and modify your forecast models. Available as a paid add-on to any plan.",
+};
+
+const COMPARISON_ROWS = [
+  { feature: "Financial Models", free: "1", pro: "Unlimited", premium: "Unlimited" },
+  { feature: "Business Types", free: "All 8", pro: "All 8", premium: "All 8" },
+  { feature: "Income Statement", free: true, pro: true, premium: true },
+  { feature: "Cash Flow Statement", free: true, pro: true, premium: true },
+  { feature: "Balance Sheet", free: true, pro: true, premium: true },
+  { feature: "Core KPIs", free: true, pro: true, premium: true },
+  { feature: "Advanced KPIs (CAC, LTV)", free: false, pro: true, premium: true },
+  { feature: "Scenario Comparisons", free: "3", pro: "Unlimited", premium: "Unlimited" },
+  { feature: "TAM/SAM/SOM Market Sizing", free: false, pro: true, premium: true },
+  { feature: "Staff & Team Planning", free: false, pro: true, premium: true },
+  { feature: "Custom Branding", free: false, pro: true, premium: true },
+  { feature: "Excel & CSV Export", free: false, pro: true, premium: true },
+  { feature: "Model Changelog", free: false, pro: true, premium: true },
+  { feature: "Basic AI Assistance", free: true, pro: true, premium: true },
+  { feature: "Enhanced AI Insights", free: false, pro: false, premium: true },
+  { feature: "Strategic Recommendations", free: false, pro: false, premium: true },
+  { feature: "Market Insights & Benchmarks", free: false, pro: false, premium: true },
+  { feature: "In-App Support Chat", free: false, pro: true, premium: true },
+  { feature: "Priority Support", free: false, pro: false, premium: true },
+];
+
+const FAQ = [
+  {
+    q: "Can I try Horizon before committing?",
+    a: "Yes. The Free plan gives you full access to one financial model with core features. No credit card required.",
+  },
+  {
+    q: "What happens when I upgrade or downgrade?",
+    a: "Plan changes take effect immediately. If you downgrade, you'll retain access to your current plan's features until the end of your billing period.",
+  },
+  {
+    q: "What is Forecaster Pro?",
+    a: "Forecaster Pro is an AI agent add-on that lets you create and modify financial models using natural language. It's available as a separate subscription with credit-based usage on top of any plan.",
+  },
+  {
+    q: "Do you offer annual billing?",
+    a: "Yes. Annual billing saves you 20% compared to monthly pricing on Pro and Premium plans.",
+  },
+  {
+    q: "What business types are supported?",
+    a: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Land Development, Real Estate, Homestead Development, and Custom/Hybrid models.",
+  },
+];
+
+function CellValue({ val }: { val: boolean | string }) {
+  if (typeof val === "string") return <span className="text-sm text-foreground">{val}</span>;
+  return val ? (
+    <CheckCircle2 className="h-4 w-4 text-green-600 mx-auto" />
+  ) : (
+    <XIcon className="h-4 w-4 text-muted-foreground/40 mx-auto" />
+  );
+}
+
+export default function Pricing() {
+  const [billing, setBilling] = useState<Billing>("monthly");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Nav />
+      <main className="pt-16">
+
+        {/* Hero */}
+        <section className="py-24 lg:py-32">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
+              Simple, Transparent Pricing
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
+              Start free and upgrade when you're ready. No surprises, no hidden fees, no credit card required to begin.
+            </p>
+
+            {/* Billing toggle */}
+            <div className="inline-flex items-center gap-3 bg-secondary/60 rounded-full p-1">
+              <button
+                onClick={() => setBilling("monthly")}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
+                  billing === "monthly"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setBilling("annual")}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
+                  billing === "annual"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Annual <span className="text-xs ml-1" style={{ color: BRAND.gold }}>Save 20%</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Plan Cards */}
+        <section className="pb-20">
+          <div className="max-w-5xl mx-auto px-4">
+            <div className="grid gap-6 md:grid-cols-3">
+              {PLANS.map((plan) => {
+                const price = billing === "monthly" ? plan.monthly : plan.annual;
+                return (
+                  <Card
+                    key={plan.name}
+                    className={`p-6 bg-card shadow-sm relative ${
+                      plan.highlight
+                        ? "border-2 shadow-lg"
+                        : "border-border/60"
+                    }`}
+                    style={plan.highlight ? { borderColor: BRAND.gold } : undefined}
+                  >
+                    {plan.highlight && (
+                      <div
+                        className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 text-white text-xs font-medium rounded-full"
+                        style={{ backgroundColor: BRAND.gold }}
+                      >
+                        Most Popular
+                      </div>
+                    )}
+                    <h3 className="text-xl font-semibold font-sans mb-1">{plan.name}</h3>
+                    <div className="flex items-baseline gap-1 mb-4">
+                      <span className="text-3xl font-bold font-sans">${price}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {price === 0 ? "/month" : billing === "monthly" ? "/month" : "/mo, billed annually"}
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-6">{plan.tagline}</p>
+                    <ul className="space-y-2.5 text-sm mb-6">
+                      {plan.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2">
+                          <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a href={LOGIN_URL}>
+                      <Button
+                        className={`w-full ${
+                          plan.highlight ? "text-white" : ""
+                        }`}
+                        variant={plan.highlight ? "default" : "outline"}
+                        style={plan.highlight ? { backgroundColor: BRAND.gold } : undefined}
+                      >
+                        {plan.cta}
+                      </Button>
+                    </a>
+                  </Card>
+                );
+              })}
+            </div>
+
+            {/* Add-on */}
+            <div className="mt-8 p-6 rounded-xl border border-border/60 bg-card shadow-sm flex flex-col md:flex-row items-start md:items-center gap-4">
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${BRAND.gold}20` }}>
+                  <Sparkles className="h-5 w-5" style={{ color: BRAND.gold }} />
+                </div>
+                <div>
+                  <h4 className="font-semibold font-sans">{ADDON.name}</h4>
+                  <p className="text-sm text-muted-foreground">{ADDON.price}</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground flex-1">{ADDON.description}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Comparison Table */}
+        <section className="py-20 bg-secondary/30">
+          <div className="max-w-5xl mx-auto px-4">
+            <h2 className="text-3xl font-bold text-center mb-12">Compare Plans</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr className="border-b border-border">
+                    <th className="py-3 pr-4 text-sm font-semibold text-foreground w-1/3">Feature</th>
+                    <th className="py-3 px-4 text-sm font-semibold text-foreground text-center">Free</th>
+                    <th className="py-3 px-4 text-sm font-semibold text-center" style={{ color: BRAND.gold }}>Pro</th>
+                    <th className="py-3 pl-4 text-sm font-semibold text-foreground text-center">Premium</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature} className="border-b border-border/50">
+                      <td className="py-3 pr-4 text-sm text-foreground">{row.feature}</td>
+                      <td className="py-3 px-4 text-center"><CellValue val={row.free} /></td>
+                      <td className="py-3 px-4 text-center"><CellValue val={row.pro} /></td>
+                      <td className="py-3 pl-4 text-center"><CellValue val={row.premium} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-20">
+          <div className="max-w-3xl mx-auto px-4">
+            <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <div className="space-y-3">
+              {FAQ.map((item, i) => (
+                <div key={i} className="border border-border/60 rounded-xl overflow-hidden bg-card">
+                  <button
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    className="w-full flex items-center justify-between p-5 text-left"
+                  >
+                    <span className="text-sm font-medium text-foreground pr-4">{item.q}</span>
+                    <HelpCircle className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${openFaq === i ? "rotate-45" : ""}`} />
+                  </button>
+                  {openFaq === i && (
+                    <div className="px-5 pb-5">
+                      <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-20" style={{ backgroundColor: `${BRAND.gold}08` }}>
+          <div className="max-w-3xl mx-auto px-4 text-center">
+            <h2 className="text-3xl font-bold mb-4">Start Modeling Your Future Today</h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Join founders who use Horizon to plan with confidence. Start free — no credit card required.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href={LOGIN_URL}>
+                <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                  Get Started for Free
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+              <a href={DEMO_URL}>
+                <Button size="lg" variant="outline" className="border-border">
+                  See Live Demo
+                </Button>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </main>
+      <Footer />
+    </div>
+  );
+}
