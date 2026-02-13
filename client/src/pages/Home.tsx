@@ -113,7 +113,7 @@ export default function Home() {
                   Startup Anthology presents Horizon
                 </div>
                 <p className="text-sm font-medium uppercase tracking-wider mb-4" style={{ color: BRAND.gold }}>
-                  Financial Modeling Software to Educate, Equip, and Elevate Startups
+                  Financial Modeling Software to...
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
                   Educate. Equip.<br />
