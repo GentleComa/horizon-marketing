@@ -68,3 +68,7 @@
 - [ ] Configure form to send to info@startupanthology.com
 - [ ] Update form submission handler
 - [ ] Test form submission
+
+## Update Formspree Endpoint
+- [ ] Change form action from xanykbvp to mwvnlypn (user's new endpoint)
+- [ ] Test form submission

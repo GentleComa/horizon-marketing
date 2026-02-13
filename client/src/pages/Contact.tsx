@@ -23,7 +23,7 @@ export default function Contact() {
 
     try {
       const formData = new FormData(e.currentTarget);
-      const response = await fetch("https://formspree.io/f/xanykbvp", {
+      const response = await fetch("https://formspree.io/f/mwvnlypn", {
         method: "POST",
         body: formData,
         headers: {
