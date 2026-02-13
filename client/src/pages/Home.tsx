@@ -159,6 +159,14 @@ export default function Home() {
                     className="w-full h-auto"
                   />
                 </div>
+                {/* Startup Anthology Brand Logo */}
+                <div className="absolute -bottom-8 -right-8 w-48 h-48 opacity-20">
+                  <img
+                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                    alt="Startup Anthology Logo"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
               </div>
             </div>
           </div>
