@@ -2,7 +2,7 @@
  * Design: "Warm Precision" — Contact / Demo Page
  * This IS StartupAnthology.com. Horizon is the flagship product.
  */
-import { useState } from "react";
+import { useState, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -15,12 +15,35 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toast.success("Thank you for reaching out! We'll get back to you shortly.");
-    setName("");
-    setEmail("");
-    setMessage("");
+    setIsSubmitting(true);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const response = await fetch("https://formspree.io/f/xanykbvp", {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        toast.success("Thank you for reaching out! We'll get back to you within one business day.");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        toast.error("Something went wrong. Please try again or email us directly at info@startupanthology.com");
+      }
+    } catch (error) {
+      toast.error("Something went wrong. Please try again or email us directly at info@startupanthology.com");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -56,6 +79,7 @@ export default function Contact() {
                     <label htmlFor="name" className="block text-sm font-medium mb-1.5">Name</label>
                     <input
                       id="name"
+                      name="name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -68,6 +92,7 @@ export default function Contact() {
                     <label htmlFor="email" className="block text-sm font-medium mb-1.5">Email</label>
                     <input
                       id="email"
+                      name="email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -80,6 +105,7 @@ export default function Contact() {
                     <label htmlFor="message" className="block text-sm font-medium mb-1.5">Message</label>
                     <textarea
                       id="message"
+                      name="message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       required
@@ -88,8 +114,8 @@ export default function Contact() {
                       placeholder="Tell us how we can help..."
                     />
                   </div>
-                  <Button type="submit" className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
-                    Send Message
+                  <Button type="submit" disabled={isSubmitting} className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
+                    {isSubmitting ? "Sending..." : "Send Message"}
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </form>

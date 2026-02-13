@@ -62,3 +62,9 @@
 - [ ] Add Forecaster Pro to Features page
 - [ ] Update Pricing page with Forecaster Pro add-on details
 - [ ] Add Forecaster Pro mentions to homepage if appropriate
+
+## Formspree Contact Form Integration
+- [ ] Update Contact.tsx to use Formspree endpoint
+- [ ] Configure form to send to info@startupanthology.com
+- [ ] Update form submission handler
+- [ ] Test form submission
