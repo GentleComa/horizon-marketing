@@ -77,12 +77,8 @@ export default function Features() {
       <main className="pt-16">
 
         {/* Hero */}
-        <section className="relative py-24 lg:py-32 overflow-hidden">
-          <div className="absolute inset-0 opacity-20">
-            <img src={IMAGES.featuresGrid} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/80 to-background" />
-          </div>
-          <div className="relative max-w-4xl mx-auto px-4 text-center">
+        <section className="py-24 lg:py-32">
+          <div className="max-w-4xl mx-auto px-4 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
               Powerful Tools to Illuminate Your Financial Future
             </h1>

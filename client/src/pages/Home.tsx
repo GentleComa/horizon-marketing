@@ -105,14 +105,6 @@ export default function Home() {
 
         {/* ─── HERO ─── */}
         <section className="relative overflow-hidden py-24 lg:py-36">
-          <div className="absolute inset-0">
-            <img
-              src={IMAGES.heroAbstract}
-              alt="Abstract sunrise illustration representing growth and new beginnings for startups"
-              className="w-full h-full object-cover opacity-30"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
-          </div>
           <div className="relative max-w-6xl mx-auto px-4">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
               <div className="space-y-8">
@@ -121,7 +113,7 @@ export default function Home() {
                   Startup Anthology presents Horizon
                 </div>
                 <p className="text-sm font-medium uppercase tracking-wider mb-4" style={{ color: BRAND.gold }}>
-                  Financial Modeling Software to Educate, Equip, Elevate
+                  Financial Modeling Software to...
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
                   Educate. Equip.<br />
