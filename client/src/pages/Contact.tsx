@@ -119,8 +119,8 @@ export default function Contact() {
                       <Mail className="h-5 w-5 mt-0.5 shrink-0" style={{ color: BRAND.gold }} />
                       <div>
                         <p className="text-sm font-medium">Email</p>
-                        <a href="mailto:support@startupanthology.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors no-underline">
-                          support@startupanthology.com
+                        <a href="mailto:info@startupanthology.com" className="text-sm text-muted-foreground hover:text-foreground transition-colors no-underline">
+                          info@startupanthology.com
                         </a>
                       </div>
                     </div>

@@ -44,3 +44,6 @@
 - [ ] Shorten description to 50-160 characters (currently 202)
 - [ ] Add alt text to 2 missing images
 - [ ] Use document.title to set dynamic title
+
+## Contact Page Email Update
+- [ ] Change email from support@startupanthology.com to info@startupanthology.com
