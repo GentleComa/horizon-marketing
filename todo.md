@@ -21,3 +21,9 @@
 ## Footer Logo Fix
 - [ ] Fix footer logo display (currently showing white box instead of SA logo)
 - [ ] Use the correct SA logo CDN URL from constants
+
+## Background Color & Full Branding Update
+- [ ] Change background color to pure white (#ffffff) for light mode
+- [ ] Change background color to pure black (#000000) for dark mode
+- [ ] Review and apply full Startup Anthology Canva branding kit colors
+- [ ] Ensure all brand colors are consistent with SA brand guidelines

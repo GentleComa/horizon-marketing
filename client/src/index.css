@@ -45,40 +45,76 @@
 }
 
 :root {
-  /* Warm Precision palette — forest green + gold + warm neutrals */
-  --primary: oklch(0.35 0.06 155);        /* deep forest green */
-  --primary-foreground: oklch(0.98 0.005 90);  /* warm white */
-  --sidebar-primary: oklch(0.40 0.06 155);
-  --sidebar-primary-foreground: oklch(0.98 0.005 90);
+  /* Startup Anthology Brand Colors — Light Mode */
+  --primary: oklch(0.15 0.01 0);          /* SA black #1a1a1a */
+  --primary-foreground: oklch(1 0 0);     /* pure white */
+  --sidebar-primary: oklch(0.65 0.10 85); /* SA gold */
+  --sidebar-primary-foreground: oklch(1 0 0);
   --chart-1: oklch(0.65 0.10 85);         /* gold */
   --chart-2: oklch(0.55 0.08 155);        /* sage */
   --chart-3: oklch(0.45 0.06 155);        /* deep sage */
   --chart-4: oklch(0.70 0.08 85);         /* light gold */
   --chart-5: oklch(0.60 0.04 60);         /* warm tan */
   --radius: 0.75rem;
-  --background: oklch(0.985 0.005 90);    /* warm off-white #FAFAF8 */
-  --foreground: oklch(0.22 0.02 155);     /* deep forest green for text */
-  --card: oklch(1 0.002 90);              /* pure warm white */
-  --card-foreground: oklch(0.22 0.02 155);
-  --popover: oklch(1 0.002 90);
-  --popover-foreground: oklch(0.22 0.02 155);
-  --secondary: oklch(0.96 0.008 90);      /* warm light cream */
-  --secondary-foreground: oklch(0.35 0.03 155);
-  --muted: oklch(0.95 0.01 90);           /* warm muted cream */
-  --muted-foreground: oklch(0.50 0.02 155);
-  --accent: oklch(0.65 0.10 85);          /* gold accent */
-  --accent-foreground: oklch(0.20 0.02 85);
+  --background: oklch(1 0 0);             /* pure white #ffffff */
+  --foreground: oklch(0.15 0.01 0);       /* SA black #1a1a1a */
+  --card: oklch(1 0 0);                   /* pure white */
+  --card-foreground: oklch(0.15 0.01 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 0);
+  --secondary: oklch(0.97 0.005 0);       /* very light gray */
+  --secondary-foreground: oklch(0.20 0.01 0);
+  --muted: oklch(0.96 0.005 0);           /* light gray */
+  --muted-foreground: oklch(0.45 0.01 0);
+  --accent: oklch(0.65 0.10 85);          /* SA gold #bb935b */
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.90 0.01 90);          /* warm border */
-  --input: oklch(0.90 0.01 90);
-  --ring: oklch(0.55 0.08 155);           /* sage ring */
-  --sidebar: oklch(0.98 0.005 90);
-  --sidebar-foreground: oklch(0.22 0.02 155);
-  --sidebar-accent: oklch(0.95 0.01 90);
-  --sidebar-accent-foreground: oklch(0.22 0.02 155);
-  --sidebar-border: oklch(0.90 0.01 90);
-  --sidebar-ring: oklch(0.55 0.08 155);
+  --border: oklch(0.92 0.005 0);          /* light gray border */
+  --input: oklch(0.92 0.005 0);
+  --ring: oklch(0.65 0.10 85);            /* gold ring */
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.15 0.01 0);
+  --sidebar-accent: oklch(0.96 0.005 0);
+  --sidebar-accent-foreground: oklch(0.15 0.01 0);
+  --sidebar-border: oklch(0.92 0.005 0);
+  --sidebar-ring: oklch(0.65 0.10 85);
+}
+
+.dark {
+  /* Startup Anthology Brand Colors — Dark Mode */
+  --primary: oklch(0.65 0.10 85);         /* SA gold for dark mode primary */
+  --primary-foreground: oklch(0 0 0);     /* pure black */
+  --sidebar-primary: oklch(0.65 0.10 85);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --background: oklch(0 0 0);             /* pure black #000000 */
+  --foreground: oklch(1 0 0);             /* pure white */
+  --card: oklch(0.10 0.005 0);            /* very dark gray */
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.10 0.005 0);
+  --popover-foreground: oklch(1 0 0);
+  --secondary: oklch(0.15 0.01 0);        /* dark gray */
+  --secondary-foreground: oklch(0.90 0.005 0);
+  --muted: oklch(0.18 0.01 0);            /* muted dark gray */
+  --muted-foreground: oklch(0.65 0.01 0);
+  --accent: oklch(0.65 0.10 85);          /* SA gold */
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.20 0.01 0);           /* dark border */
+  --input: oklch(0.20 0.01 0);
+  --ring: oklch(0.65 0.10 85);            /* gold ring */
+  --chart-1: oklch(0.65 0.10 85);
+  --chart-2: oklch(0.55 0.08 155);
+  --chart-3: oklch(0.45 0.06 155);
+  --chart-4: oklch(0.70 0.08 85);
+  --chart-5: oklch(0.60 0.04 60);
+  --sidebar: oklch(0.10 0.005 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.18 0.01 0);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.20 0.01 0);
+  --sidebar-ring: oklch(0.65 0.10 85);
 }
 
 @layer base {
