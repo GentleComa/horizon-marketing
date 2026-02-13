@@ -76,10 +76,10 @@ const PLANS = [
 ];
 
 const ADDON = {
-  name: "Forecaster Pro",
+  name: "Hire Forecaster Pro",
   badge: "AI Agent",
   price: "+$50/month",
-  description: "Your personal AI financial modeling agent. Build and modify forecast models through natural conversation. Forecaster Pro understands your business and handles the complexity for you.",
+  description: "Add an AI financial modeling agent to your team. Build and modify forecast models through natural conversation. Forecaster Pro understands your business and handles the complexity for you—like hiring a financial analyst who works 24/7.",
   features: [
     "Conversational model building",
     "AI-powered modifications",
@@ -121,7 +121,7 @@ const FAQ = [
   },
   {
     q: "What is Forecaster Pro?",
-    a: "Forecaster Pro is an AI agent add-on that lets you create and modify financial models using natural language. It's available as a separate subscription with credit-based usage on top of any plan.",
+    a: "Forecaster Pro is an AI agent add-on that you can hire to work alongside you. It lets you create and modify financial models using natural language. Available as a separate subscription with credit-based usage on top of any plan—think of it as hiring a financial modeling specialist for your team.",
   },
   {
     q: "Do you offer annual billing?",
