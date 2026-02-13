@@ -116,10 +116,13 @@ export default function Home() {
           <div className="relative max-w-6xl mx-auto px-4">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
               <div className="space-y-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-sm font-medium" style={{ borderColor: `${BRAND.gold}40`, backgroundColor: `${BRAND.gold}08`, color: BRAND.gold }}>
-                  <Sparkles className="h-3.5 w-3.5" />
+                                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-secondary/50 text-sm mb-6">
+                  <Sparkles className="h-4 w-4" style={{ color: BRAND.gold }} />
                   Startup Anthology presents Horizon
                 </div>
+                <p className="text-sm font-medium uppercase tracking-wider mb-4" style={{ color: BRAND.gold }}>
+                  Financial Modeling Software to Educate, Equip, Elevate
+                </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
                   Educate. Equip.<br />
                   <span style={{ color: BRAND.gold }}>Elevate.</span>
