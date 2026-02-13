@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, LOGIN_URL } from "@/lib/constants";
-import { ArrowRight, Target, Heart, Compass, Users } from "lucide-react";
+import { ArrowRight, Target, Heart, Compass, Users, Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
 
 const VALUES = [
   {
@@ -148,6 +148,52 @@ export default function About() {
                   <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Connect With Us */}
+        <section className="py-20 border-y border-border/50">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-3xl font-bold mb-4">Connect With Us</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">
+                Follow Startup Anthology on social media for startup insights, financial tips, product updates, and community stories.
+              </p>
+              <div className="flex justify-center items-center gap-6">
+                <a href="https://instagram.com/startupanthology" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group" aria-label="Instagram">
+                  <div className="w-14 h-14 rounded-full border-2 border-border flex items-center justify-center group-hover:border-foreground transition-colors" style={{ borderColor: BRAND.gold }}>
+                    <Instagram className="h-6 w-6" style={{ color: BRAND.gold }} />
+                  </div>
+                  <span className="text-xs font-medium">Instagram</span>
+                </a>
+                <a href="https://facebook.com/StartupAntholo" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group" aria-label="Facebook">
+                  <div className="w-14 h-14 rounded-full border-2 border-border flex items-center justify-center group-hover:border-foreground transition-colors" style={{ borderColor: BRAND.gold }}>
+                    <Facebook className="h-6 w-6" style={{ color: BRAND.gold }} />
+                  </div>
+                  <span className="text-xs font-medium">Facebook</span>
+                </a>
+                <a href="https://linkedin.com/company/startup-anthology-llc" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group" aria-label="LinkedIn">
+                  <div className="w-14 h-14 rounded-full border-2 border-border flex items-center justify-center group-hover:border-foreground transition-colors" style={{ borderColor: BRAND.gold }}>
+                    <Linkedin className="h-6 w-6" style={{ color: BRAND.gold }} />
+                  </div>
+                  <span className="text-xs font-medium">LinkedIn</span>
+                </a>
+                <a href="https://www.youtube.com/@StartupAnthology" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group" aria-label="YouTube">
+                  <div className="w-14 h-14 rounded-full border-2 border-border flex items-center justify-center group-hover:border-foreground transition-colors" style={{ borderColor: BRAND.gold }}>
+                    <Youtube className="h-6 w-6" style={{ color: BRAND.gold }} />
+                  </div>
+                  <span className="text-xs font-medium">YouTube</span>
+                </a>
+                <a href="https://x.com/StartupAntholo" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors group" aria-label="X (Twitter)">
+                  <div className="w-14 h-14 rounded-full border-2 border-border flex items-center justify-center group-hover:border-foreground transition-colors" style={{ borderColor: BRAND.gold }}>
+                    <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style={{ color: BRAND.gold }}>
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </div>
+                  <span className="text-xs font-medium">X (Twitter)</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
