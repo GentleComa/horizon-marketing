@@ -159,14 +159,6 @@ export default function Home() {
                     className="w-full h-auto"
                   />
                 </div>
-                {/* Startup Anthology Brand Logo */}
-                <div className="absolute -bottom-8 -right-8 w-48 h-48 opacity-20">
-                  <img
-                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
-                    alt="Startup Anthology Logo"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -175,6 +167,14 @@ export default function Home() {
         {/* ─── BUSINESS TYPES STRIP ─── */}
         <section className="py-8 border-y border-border/50 bg-secondary/30">
           <div className="max-w-6xl mx-auto px-4">
+            {/* SA Logo */}
+            <div className="flex justify-center mb-6">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-16 w-auto object-contain"
+              />
+            </div>
             <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Horizon supports every business type</p>
             <div className="flex flex-wrap justify-center gap-3">
               {BUSINESS_TYPES.map(({ label, Icon }) => (
@@ -222,6 +222,25 @@ export default function Home() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── BRAND STATEMENT ─── */}
+        <section className="py-20 border-y border-border/50">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="flex flex-col items-center text-center space-y-6">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-32 w-auto object-contain"
+              />
+              <h2 className="text-2xl sm:text-3xl font-bold max-w-2xl">
+                Empowering startup employees and founders with the knowledge, tools, and resources to build successful companies.
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-xl">
+                Startup Anthology is your partner in navigating the complex world of startup finance, equity, and growth.
+              </p>
             </div>
           </div>
         </section>
@@ -405,6 +424,14 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/50" />
           </div>
           <div className="relative max-w-3xl mx-auto px-4 text-center">
+            {/* SA Logo */}
+            <div className="flex justify-center mb-8">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-20 w-auto object-contain opacity-90"
+              />
+            </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
               Ready to See Your Future?
             </h2>
