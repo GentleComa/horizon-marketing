@@ -47,3 +47,7 @@
 
 ## Contact Page Email Update
 - [ ] Change email from support@startupanthology.com to info@startupanthology.com
+
+## Scroll-to-Top Navigation Fix
+- [ ] Add useEffect hook to scroll to top on route changes
+- [ ] Test all internal navigation links
