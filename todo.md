@@ -27,3 +27,13 @@
 - [ ] Change background color to pure black (#000000) for dark mode
 - [ ] Review and apply full Startup Anthology Canva branding kit colors
 - [ ] Ensure all brand colors are consistent with SA brand guidelines
+
+## SA Brand Kit Fonts (from Canva screenshot)
+- [x] Title → Lato
+- [x] Subtitle → Montserrat (italic)
+- [x] Heading → League Spartan
+- [x] Subheading → HK Grotesk (italic)
+- [x] Caption → Montserrat
+- [ ] Apply font system to site
+- [ ] Update Google Fonts imports in index.html
+- [ ] Update CSS font variables
