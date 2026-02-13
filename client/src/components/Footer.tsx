@@ -15,11 +15,10 @@ export default function Footer() {
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 no-underline mb-4">
               <img
-                src={BRAND.logoSquare}
+                src={BRAND.logoHorizontalDark}
                 alt="Startup Anthology"
-                className="h-10 w-10 object-contain brightness-0 invert"
+                className="h-8 object-contain"
               />
-              <span className="font-serif text-xl text-white tracking-tight">Startup Anthology</span>
             </Link>
             <p className="text-sm text-white/60 leading-relaxed">
               Educating, equipping, and elevating startup founders with the tools and knowledge they need to succeed.
@@ -67,9 +66,9 @@ export default function Footer() {
               &copy; {new Date().getFullYear()} Startup Anthology, LLC. All rights reserved.
             </p>
             <img
-              src={BRAND.logoHorizontalDark}
-              alt="Startup Anthology"
-              className="h-8 object-contain opacity-40"
+              src={BRAND.taglineDark}
+              alt="Educate. Equip. Elevate."
+              className="h-6 object-contain opacity-50"
             />
           </div>
           <p className="text-xs text-white/30 text-center mt-4 max-w-2xl mx-auto">

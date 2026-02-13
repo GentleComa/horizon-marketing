@@ -17,3 +17,7 @@
 - [ ] Change annual discount from 20% to 10% in Pricing page
 - [ ] Update annual prices to reflect 10% discount (Pro: $22.50/mo, Premium: $45/mo)
 - [ ] Update "Save 20%" badge to "Save 10%"
+
+## Footer Logo Fix
+- [ ] Fix footer logo display (currently showing white box instead of SA logo)
+- [ ] Use the correct SA logo CDN URL from constants
