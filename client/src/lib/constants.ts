@@ -13,6 +13,9 @@ export const BRAND = {
   logoSquare: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AjcWAhsdQCZYVtkz.png",
   logoHorizontalLight: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/EAOXZcNaTSqbSRzV.png",
   logoHorizontalDark: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/XEOcZbRPOfzydCAW.png",
+  // New full horizontal logos (with icon + text)
+  logoHorizontalBlack: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/FTiOAToyzVuqOLqw.png",
+  logoHorizontalWhite: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/KvEQMEaJeMBcHXvd.png",
   taglineLight: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/BEkpzhdBgwhyoVsv.png",
   taglineDark: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/DjVIeEIfXmYoMyBG.png",
   gold: "#bb935b",

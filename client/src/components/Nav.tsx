@@ -25,14 +25,18 @@ export default function Nav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo — Startup Anthology */}
+        {/* Logo — Startup Anthology (theme-aware: black on light, white on dark) */}
         <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0">
           <img
-            src={BRAND.logoSquare}
+            src={BRAND.logoHorizontalBlack}
             alt="Startup Anthology"
-            className="h-9 w-9 object-contain"
+            className="h-8 object-contain dark:hidden"
           />
-          <span className="font-serif text-xl text-foreground tracking-tight">Startup Anthology</span>
+          <img
+            src={BRAND.logoHorizontalWhite}
+            alt="Startup Anthology"
+            className="h-8 object-contain hidden dark:block"
+          />
         </Link>
 
         {/* Desktop nav */}
