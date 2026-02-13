@@ -38,7 +38,7 @@ const PLANS = [
   {
     name: "Pro",
     monthly: 25,
-    annual: 20,
+    annual: 22.50,
     tagline: "For growing teams and multiple projects.",
     features: [
       "Unlimited financial models",
@@ -58,7 +58,7 @@ const PLANS = [
   {
     name: "Premium",
     monthly: 50,
-    annual: 40,
+    annual: 45,
     tagline: "Enhanced AI for deeper insights.",
     features: [
       "Everything in Pro",
@@ -118,7 +118,7 @@ const FAQ = [
   },
   {
     q: "Do you offer annual billing?",
-    a: "Yes. Annual billing saves you 20% compared to monthly pricing on Pro and Premium plans.",
+    a: "Yes. Annual billing saves you 10% compared to monthly pricing on Pro and Premium plans.",
   },
   {
     q: "What business types are supported?",
@@ -174,7 +174,7 @@ export default function Pricing() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Annual <span className="text-xs ml-1" style={{ color: BRAND.gold }}>Save 20%</span>
+                Annual <span className="text-xs ml-1" style={{ color: BRAND.gold }}>Save 10%</span>
               </button>
             </div>
           </div>

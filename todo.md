@@ -12,3 +12,8 @@
 - [x] Create remaining pages: BlogArticle, Legal placeholders, Feature detail pages
 - [x] Update App.tsx with all routes
 - [x] Update index.html title/meta for StartupAnthology.com
+
+## Pricing Discount Fix
+- [ ] Change annual discount from 20% to 10% in Pricing page
+- [ ] Update annual prices to reflect 10% discount (Pro: $22.50/mo, Premium: $45/mo)
+- [ ] Update "Save 20%" badge to "Save 10%"
