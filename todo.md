@@ -51,3 +51,8 @@
 ## Scroll-to-Top Navigation Fix
 - [ ] Add useEffect hook to scroll to top on route changes
 - [ ] Test all internal navigation links
+
+## Favicon
+- [ ] Use SA square logo as favicon source
+- [ ] Add favicon.ico and favicon.png to public folder
+- [ ] Update index.html with favicon link tags
