@@ -77,8 +77,15 @@ const PLANS = [
 
 const ADDON = {
   name: "Forecaster Pro",
-  price: "$50/month + usage credits",
-  description: "Your personal AI financial modeling agent. Use natural language to create and modify your forecast models. Available as a paid add-on to any plan.",
+  badge: "AI Agent",
+  price: "+$50/month",
+  description: "Your personal AI financial modeling agent. Build and modify forecast models through natural conversation. Forecaster Pro understands your business and handles the complexity for you.",
+  features: [
+    "Conversational model building",
+    "AI-powered modifications",
+    "Credit-based usage",
+    "Full model context awareness",
+  ],
 };
 
 const COMPARISON_ROWS = [
@@ -237,17 +244,32 @@ export default function Pricing() {
             </div>
 
             {/* Add-on */}
-            <div className="mt-8 p-6 rounded-xl border border-border/60 bg-card shadow-sm flex flex-col md:flex-row items-start md:items-center gap-4">
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${BRAND.gold}20` }}>
-                  <Sparkles className="h-5 w-5" style={{ color: BRAND.gold }} />
+            <div className="mt-8 p-6 rounded-xl border-2 shadow-lg" style={{ borderColor: `${BRAND.gold}40`, backgroundColor: `${BRAND.gold}05` }}>
+              <div className="flex flex-col md:flex-row gap-6">
+                <div className="flex items-start gap-4 md:w-1/2">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
+                    <Sparkles className="h-6 w-6" style={{ color: BRAND.gold }} />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h4 className="font-bold font-sans text-lg">{ADDON.name}</h4>
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full text-white" style={{ backgroundColor: BRAND.gold }}>{ADDON.badge}</span>
+                    </div>
+                    <p className="text-sm font-semibold mb-2" style={{ color: BRAND.gold }}>{ADDON.price}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{ADDON.description}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold font-sans">{ADDON.name}</h4>
-                  <p className="text-sm text-muted-foreground">{ADDON.price}</p>
+                <div className="md:w-1/2">
+                  <ul className="space-y-2 text-sm">
+                    {ADDON.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: BRAND.gold }} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground flex-1">{ADDON.description}</p>
             </div>
           </div>
         </section>

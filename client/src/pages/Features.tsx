@@ -38,7 +38,7 @@ const ANALYTICS_FEATURES: Feature[] = [
 
 const AI_FEATURES: Feature[] = [
   { Icon: Brain, title: "AI Financial Assistant", description: "Get context-aware explanations and guidance on your financial data. The assistant understands your model and provides actionable insights." },
-  { Icon: Sparkles, title: "Forecaster Pro Agent", description: "Use natural language to have our AI agent build and modify your financial models. Available as a paid add-on with credit-based usage." },
+  { Icon: Sparkles, title: "Forecaster Pro AI Agent", description: "Your personal AI financial modeling agent. Build and modify forecast models through natural conversation. No spreadsheet wizardry required. Available as a +$50/mo add-on." },
   { Icon: TrendingUp, title: "Enhanced AI Insights", description: "Unlock deeper analysis, strategic recommendations, investor-ready insights, and risk assessment with the Premium plan." },
 ];
 
@@ -159,8 +159,74 @@ export default function Features() {
           </div>
         </section>
 
-        {/* Workflow & Collaboration */}
+        {/* Forecaster Pro Deep Dive */}
         <section className="py-20">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="grid gap-12 lg:grid-cols-2 items-center">
+              <div className="order-2 lg:order-1">
+                <div className="rounded-2xl overflow-hidden shadow-xl ring-1 ring-border/50 bg-gradient-to-br from-secondary/50 to-secondary/20 p-8">
+                  <div className="space-y-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
+                        <Sparkles className="h-5 w-5" style={{ color: BRAND.gold }} />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Conversational Model Building</h4>
+                        <p className="text-sm text-muted-foreground">Describe your business, and Forecaster Pro creates a complete financial model.</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
+                        <Brain className="h-5 w-5" style={{ color: BRAND.gold }} />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">AI-Powered Modifications</h4>
+                        <p className="text-sm text-muted-foreground">Ask for changes in natural language. "Increase growth by 20%" just works.</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
+                        <Target className="h-5 w-5" style={{ color: BRAND.gold }} />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Full Context Awareness</h4>
+                        <p className="text-sm text-muted-foreground">Forecaster Pro understands your entire model and suggests improvements.</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
+                        <Sparkles className="h-5 w-5" style={{ color: BRAND.gold }} />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-1">Credit-Based System</h4>
+                        <p className="text-sm text-muted-foreground">Use credits for AI interactions. Included credits refresh monthly.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="order-1 lg:order-2">
+                <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Featured Add-On</p>
+                <h2 className="text-3xl font-bold mb-4">Meet Forecaster Pro</h2>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  Your personal AI financial modeling agent. Forecaster Pro doesn't just answer questions — it builds and modifies your forecast models through natural conversation.
+                </p>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  Tell Forecaster Pro about your business in plain English, and it creates professional financial models for you. No spreadsheet wizardry required.
+                </p>
+                <Link href="/pricing">
+                  <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
+                    Learn More About Forecaster Pro
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Workflow & Collaboration */}
+        <section className="py-20 bg-secondary/30">
           <div className="max-w-6xl mx-auto px-4">
             <div className="mb-12">
               <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Workflow & Collaboration</p>

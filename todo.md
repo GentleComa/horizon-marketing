@@ -56,3 +56,9 @@
 - [ ] Use SA square logo as favicon source
 - [ ] Add favicon.ico and favicon.png to public folder
 - [ ] Update index.html with favicon link tags
+
+## Forecaster Pro Addition
+- [ ] Research Forecaster Pro on live Horizon site
+- [ ] Add Forecaster Pro to Features page
+- [ ] Update Pricing page with Forecaster Pro add-on details
+- [ ] Add Forecaster Pro mentions to homepage if appropriate
