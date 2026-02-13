@@ -333,7 +333,7 @@ export default function Pricing() {
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Start Modeling Your Future Today</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Join founders who use Horizon to plan with confidence. Start free — no credit card required.
+              Join startup employees and founders who use Horizon to plan with confidence. Start free — no credit card required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>

@@ -22,7 +22,7 @@ const BLOG_POSTS = [
   {
     slug: "understanding-saas-metrics",
     title: "Understanding SaaS Metrics: MRR, ARR, Churn, and LTV Explained",
-    excerpt: "A practical guide to the subscription metrics that matter most for SaaS founders — and how to track them effectively.",
+    excerpt: "A practical guide to the subscription metrics that matter most for SaaS teams and founders — and how to track them effectively.",
     category: "SaaS",
     date: "February 2026",
     readTime: "7 min read",
@@ -46,7 +46,7 @@ const BLOG_POSTS = [
   {
     slug: "financial-statements-explained",
     title: "Financial Statements Explained: Income Statement, Balance Sheet, and Cash Flow",
-    excerpt: "These three statements tell the complete story of your business. Here's how they work together and what founders should focus on.",
+    excerpt: "These three statements tell the complete story of your business. Here's how they work together and what startup teams should focus on.",
     category: "Financial Modeling",
     date: "December 2025",
     readTime: "8 min read",
@@ -66,7 +66,7 @@ export default function Blog() {
               The Horizon Blog
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Insights on financial modeling, startup planning, fundraising strategy, and building with confidence. Written for founders, by founders.
+              Insights on financial modeling, startup planning, fundraising strategy, and building with confidence. Written for startup teams and founders.
             </p>
           </div>
         </section>

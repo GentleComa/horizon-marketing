@@ -125,7 +125,7 @@ export default function Home() {
                   <span style={{ color: BRAND.gold }}>Elevate.</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Startup Anthology empowers founders with the knowledge, tools, and resources to build successful companies. Horizon, our flagship financial forecasting platform, gives you the clarity to navigate your startup journey with confidence.
+                  Startup Anthology empowers startup employees and founders with the knowledge, tools, and resources to build successful companies. Horizon, our flagship financial forecasting platform, gives you the clarity to navigate your startup journey with confidence.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={LOGIN_URL}>

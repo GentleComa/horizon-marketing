@@ -72,3 +72,14 @@
 ## Update Formspree Endpoint
 - [ ] Change form action from xanykbvp to mwvnlypn (user's new endpoint)
 - [ ] Test form submission
+
+## Audience Messaging Update: Startup Employees First, Founders Second
+- [ ] Audit Home page messaging
+- [ ] Audit About page messaging
+- [ ] Audit Features page messaging
+- [ ] Audit Pricing page messaging
+- [ ] Update hero copy to prioritize Startup Employees
+- [ ] Update value propositions to address Startup Employees first
+- [ ] Update CTAs to reflect primary audience
+- [ ] Update testimonials/social proof if present
+- [ ] Review all "founder" mentions and add "employee" context

@@ -14,7 +14,7 @@ const VALUES = [
   {
     Icon: Target,
     title: "Clarity Over Complexity",
-    description: "Financial modeling shouldn't require a finance degree. We build tools that make complex financial concepts accessible and actionable for every founder.",
+    description: "Financial modeling shouldn't require a finance degree. We build tools that make complex financial concepts accessible and actionable for startup employees and founders.",
   },
   {
     Icon: Heart,
@@ -24,12 +24,12 @@ const VALUES = [
   {
     Icon: Compass,
     title: "Truth in Numbers",
-    description: "We believe in honest, data-driven decision making. Our tools help founders see their financial reality clearly, not through rose-colored glasses.",
+    description: "We believe in honest, data-driven decision making. Our tools help startup teams see their financial reality clearly, not through rose-colored glasses.",
   },
   {
     Icon: Users,
     title: "Accessible by Design",
-    description: "From pre-revenue startups to growing businesses, our pricing and features are designed to meet founders where they are in their journey.",
+    description: "From pre-revenue startups to growing businesses, our pricing and features are designed to meet startup teams where they are in their journey.",
   },
 ];
 
@@ -55,7 +55,7 @@ export default function About() {
               <span style={{ color: BRAND.gold }}>Unsung Heroes</span> of Startups
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              Startup Anthology is a company dedicated to educating, equipping, and elevating startup founders. We build tools and resources that give every builder the knowledge and confidence to succeed — regardless of their financial background.
+              Startup Anthology is a company dedicated to educating, equipping, and elevating startup employees and founders. We build tools and resources that give every builder the knowledge and confidence to succeed — regardless of their financial background.
             </p>
           </div>
         </section>
@@ -68,10 +68,10 @@ export default function About() {
                 <p className="text-sm font-medium uppercase tracking-wider mb-3" style={{ color: BRAND.gold }}>Our Mission</p>
                 <h2 className="text-3xl font-bold mb-6">Educate. Equip. Elevate.</h2>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  We exist to empower founders with the knowledge, tools, and resources they need to build successful companies. Too many talented builders struggle not because their ideas lack merit, but because they lack access to the right financial planning tools.
+                  We exist to empower startup employees and founders with the knowledge, tools, and resources they need to build successful companies. Too many talented builders struggle not because their ideas lack merit, but because they lack access to the right financial planning tools.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  That's why we built Horizon — our flagship financial forecasting platform. Horizon replaces fragile spreadsheets with a purpose-built modeling environment that makes financial planning accessible, maintainable, and genuinely useful for founders at every stage.
+                  That's why we built Horizon — our flagship financial forecasting platform. Horizon replaces fragile spreadsheets with a purpose-built modeling environment that makes financial planning accessible, maintainable, and genuinely useful for startup teams at every stage.
                 </p>
               </div>
               <div className="bg-card rounded-xl p-8 border border-border/60 shadow-sm">
@@ -91,10 +91,10 @@ export default function About() {
             <p className="text-sm font-medium uppercase tracking-wider mb-3" style={{ color: BRAND.gold }}>Our Flagship Product</p>
             <h2 className="text-3xl font-bold mb-6">Horizon by Startup Anthology</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Horizon is a financial modeling and forecasting platform purpose-built for startup founders and operators. It supports eight business types — from SaaS and E-Commerce to Land Development and Real Estate — with tailored revenue drivers, industry-specific KPIs, and smart defaults.
+              Horizon is a financial modeling and forecasting platform purpose-built for startup employees, founders, and operators. It supports eight business types — from SaaS and E-Commerce to Land Development and Real Estate — with tailored revenue drivers, industry-specific KPIs, and smart defaults.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              We built Horizon because we saw too many founders struggling with financial planning. Complex spreadsheets break. Forecasts go stale. Teams can't align on the numbers. Horizon solves these problems by giving founders a structured, intelligent environment to model their financial future.
+              We built Horizon because we saw too many startup teams struggling with financial planning. Complex spreadsheets break. Forecasts go stale. Teams can't align on the numbers. Horizon solves these problems by giving startup employees and founders a structured, intelligent environment to model their financial future.
             </p>
             <Link href="/features">
               <Button variant="outline" className="border-border">
@@ -137,6 +137,7 @@ export default function About() {
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               {[
+                { title: "Startup Employees", desc: "Early team members with equity who deserve visibility into the company's financial health and the numbers that drive their equity value." },
                 { title: "Startup Founders", desc: "First-time and serial founders who need to model growth, plan fundraising, and present financial projections to investors." },
                 { title: "Early-Stage Operators", desc: "COOs, heads of finance, and operations leads who manage the day-to-day financial planning for growing companies." },
                 { title: "Small Business Owners", desc: "Entrepreneurs across industries — from SaaS to real estate — who need a structured approach to financial forecasting." },
@@ -156,7 +157,7 @@ export default function About() {
           <div className="max-w-3xl mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to See Your Future?</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Join the community of founders who use Horizon to plan with confidence.
+              Join the community of startup employees and founders who use Horizon to plan with confidence.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>
