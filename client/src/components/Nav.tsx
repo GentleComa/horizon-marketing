@@ -30,12 +30,12 @@ export default function Nav() {
           <img
             src={BRAND.logoHorizontalBlack}
             alt="Startup Anthology"
-            className="h-8 object-contain dark:hidden"
+            className="h-10 object-contain dark:hidden"
           />
           <img
             src={BRAND.logoHorizontalWhite}
             alt="Startup Anthology"
-            className="h-8 object-contain hidden dark:block"
+            className="h-10 object-contain hidden dark:block"
           />
         </Link>
 
