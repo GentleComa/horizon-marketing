@@ -108,7 +108,7 @@ export default function Home() {
           <div className="absolute inset-0">
             <img
               src={IMAGES.heroAbstract}
-              alt=""
+              alt="Abstract sunrise illustration representing growth and new beginnings for startups"
               className="w-full h-full object-cover opacity-30"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
@@ -393,7 +393,7 @@ export default function Home() {
         {/* ─── FINAL CTA ─── */}
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
-            <img src={IMAGES.ctaBackground} alt="" className="w-full h-full object-cover opacity-40" />
+            <img src={IMAGES.ctaBackground} alt="Warm abstract background with soft gradients" className="w-full h-full object-cover opacity-40" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/50" />
           </div>
           <div className="relative max-w-3xl mx-auto px-4 text-center">
