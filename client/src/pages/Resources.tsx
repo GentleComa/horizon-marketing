@@ -141,6 +141,14 @@ export default function Resources() {
         {/* CTA */}
         <section className="py-20">
           <div className="max-w-3xl mx-auto px-4 text-center">
+            {/* SA Logo */}
+            <div className="flex justify-center mb-8">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-20 w-auto object-contain opacity-90"
+              />
+            </div>
             <h2 className="text-3xl font-bold mb-4">Ready to Put Knowledge Into Action?</h2>
             <p className="text-lg text-muted-foreground mb-8">
               Start building your financial model today. The best way to learn is by doing.

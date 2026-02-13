@@ -331,6 +331,14 @@ export default function Pricing() {
         {/* CTA */}
         <section className="py-20" style={{ backgroundColor: `${BRAND.gold}08` }}>
           <div className="max-w-3xl mx-auto px-4 text-center">
+            {/* SA Logo */}
+            <div className="flex justify-center mb-8">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-20 w-auto object-contain opacity-90"
+              />
+            </div>
             <h2 className="text-3xl font-bold mb-4">Start Modeling Your Future Today</h2>
             <p className="text-lg text-muted-foreground mb-8">
               Join startup employees and founders who use Horizon to plan with confidence. Start free — no credit card required.

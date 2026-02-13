@@ -110,6 +110,14 @@ export default function Blog() {
         {/* CTA */}
         <section className="py-16 bg-secondary/30">
           <div className="max-w-3xl mx-auto px-4 text-center">
+            {/* SA Logo */}
+            <div className="flex justify-center mb-8">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-20 w-auto object-contain opacity-90"
+              />
+            </div>
             <h2 className="text-2xl font-bold mb-4">Want to see these concepts in action?</h2>
             <p className="text-muted-foreground mb-6">
               Start building your financial model today — it's the best way to learn.

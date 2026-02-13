@@ -106,6 +106,19 @@ export default function Legal() {
             </div>
           </div>
         </section>
+
+        {/* SA Logo Section */}
+        <section className="py-16 border-t border-border/50">
+          <div className="max-w-3xl mx-auto px-4 text-center">
+            <div className="flex justify-center">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-20 w-auto object-contain opacity-80"
+              />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

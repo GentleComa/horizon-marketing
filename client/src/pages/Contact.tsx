@@ -167,6 +167,22 @@ export default function Contact() {
           </div>
         </section>
 
+        {/* SA Logo Section */}
+        <section className="py-16 border-t border-border/50">
+          <div className="max-w-3xl mx-auto px-4 text-center">
+            <div className="flex justify-center mb-6">
+              <img
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                alt="Startup Anthology Logo"
+                className="h-24 w-auto object-contain opacity-90"
+              />
+            </div>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              We're here to support startup employees and founders on their journey to financial clarity and success.
+            </p>
+          </div>
+        </section>
+
       </main>
       <Footer />
     </div>
