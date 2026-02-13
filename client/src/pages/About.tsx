@@ -48,7 +48,7 @@ export default function About() {
                 alt="Startup Anthology"
                 className="h-12 w-12 object-contain"
               />
-              <span className="text-2xl text-foreground" style={{ fontFamily: 'League Spartan', fontWeight: 700 }}>Startup Anthology</span>
+              <span className="text-2xl text-foreground font-bold tracking-tight">Startup Anthology</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 leading-tight">
               Empowering the<br />
