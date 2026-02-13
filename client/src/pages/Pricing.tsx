@@ -244,7 +244,7 @@ export default function Pricing() {
             </div>
 
             {/* Add-on */}
-            <div className="mt-8 p-6 rounded-xl border-2 shadow-lg" style={{ borderColor: `${BRAND.gold}40`, backgroundColor: `${BRAND.gold}05` }}>
+            <div className="mt-8 p-6 rounded-xl border-2 shadow-lg" style={{ borderColor: BRAND.gold, backgroundColor: `${BRAND.gold}15` }}>
               <div className="flex flex-col md:flex-row gap-6">
                 <div className="flex items-start gap-4 md:w-1/2">
                   <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
