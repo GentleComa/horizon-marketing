@@ -104,3 +104,10 @@
 - [x] Redact Fallback Scoring Rules section to be less specific
 - [x] Regenerate PDF with redacted content
 - [x] Upload new PDF to CDN and update URL
+
+## Fix PDF Redaction Issue
+- [x] Investigate why downloaded PDF still has detailed content
+- [x] Verify markdown source has correct redactions
+- [x] Regenerate PDF with proper redactions
+- [x] Update PDF URL in all locations
+- [x] Test download to confirm redactions are applied
