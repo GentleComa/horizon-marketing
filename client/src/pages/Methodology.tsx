@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import DownloadForm from "@/components/DownloadForm";
 import { BRAND, DEMO_URL, IMAGES } from "@/lib/constants";
 import { ArrowRight, CheckCircle2, AlertTriangle, TrendingUp } from "lucide-react";
 
@@ -233,12 +234,25 @@ export default function Methodology() {
           </div>
         </section>
 
+        {/* Download Form */}
+        <section className="py-20 bg-secondary/30">
+          <div className="max-w-2xl mx-auto px-4">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-bold mb-4">Download the Complete Methodology Report</h2>
+              <p className="text-lg text-muted-foreground">
+                Get the full PDF with exact benchmark ranges for all 8 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates.
+              </p>
+            </div>
+            <DownloadForm />
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="py-20">
           <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold mb-4">Want the Full Report?</h2>
+            <h2 className="text-3xl font-bold mb-4">Ready to Try Horizon?</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Premium members get the complete methodology with exact benchmark ranges, detailed KPI lists per business type, fallback scoring rules, and more.
+              See how Horizon's Health Score works in practice with real financial data.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a href={DEMO_URL}>
@@ -249,7 +263,7 @@ export default function Methodology() {
               </a>
               <Link href="/pricing">
                 <Button size="lg" variant="outline">
-                  See Premium Plans
+                  See Pricing
                 </Button>
               </Link>
             </div>

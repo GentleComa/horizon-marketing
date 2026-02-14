@@ -83,3 +83,9 @@
 - [ ] Update CTAs to reflect primary audience
 - [ ] Update testimonials/social proof if present
 - [ ] Review all "founder" mentions and add "employee" context
+
+## Email-Based PDF Download Gate
+- [x] Create database schema for PDF downloads tracking
+- [x] Create API endpoint for PDF download with email collection
+- [x] Build download form UI on Methodology page
+- [x] Test download flow and email tracking
