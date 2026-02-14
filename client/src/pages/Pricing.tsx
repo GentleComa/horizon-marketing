@@ -68,6 +68,7 @@ const PLANS = [
       "Industry benchmarking",
       "Risk assessment guidance",
       "Market insights & economic data",
+      "Complete methodology report (PDF)",
       "Priority support",
     ],
     cta: "Go Premium",
@@ -130,6 +131,10 @@ const FAQ = [
   {
     q: "What business types are supported?",
     a: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Land Development, Real Estate, Homestead Development, and Custom/Hybrid models.",
+  },
+  {
+    q: "What's included in the methodology report?",
+    a: "Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 8 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Download it from your account dashboard or visit our Methodology page for an overview.",
   },
 ];
 

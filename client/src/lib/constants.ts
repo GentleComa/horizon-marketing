@@ -32,6 +32,9 @@ export const HORIZON_URL = "https://horizon.startupanthology.com";
 export const LOGIN_URL = `${HORIZON_URL}/api/login`;
 export const DEMO_URL = `${HORIZON_URL}/demo`;
 
+// Methodology PDF
+export const METHODOLOGY_PDF_URL = "https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/UzMKRjZTZHUbpsRb.pdf";
+
 export const BUSINESS_TYPES = [
   { label: "SaaS", icon: "Layers" },
   { label: "E-Commerce", icon: "ShoppingCart" },
