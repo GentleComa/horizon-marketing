@@ -89,3 +89,12 @@
 - [x] Create API endpoint for PDF download with email collection
 - [x] Build download form UI on Methodology page
 - [x] Test download flow and email tracking
+
+## Methodology Page Navigation & SEO
+- [x] Add link to Methodology page from Homepage (Health Score mention)
+- [x] Add link to Methodology page from Features page (Health Score feature)
+- [x] Add link to Methodology page from Pricing page (Premium methodology report)
+- [x] Add link to Methodology page from About page (transparency mention)
+- [x] Optimize Methodology page meta title and description
+- [x] Add meta keywords for Methodology page
+- [x] Add structured data markup for Methodology page

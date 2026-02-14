@@ -49,7 +49,7 @@ const WORKFLOW_FEATURES: Feature[] = [
   { Icon: BookOpen, title: "Financial Glossary", description: "Access a library of financial terms with definitions, examples, healthy ranges, and industry benchmarks." },
   { Icon: Newspaper, title: "Financial News Feed", description: "Stay current with relevant financial news and market updates directly within the application." },
   { Icon: MessageCircle, title: "In-App Support", description: "Get help when you need it with integrated support chat. Attach files and get responses directly in the app." },
-  { Icon: Shield, title: "Balance Sheet Audit", description: "Automatic verification that Assets = Liabilities + Equity across all periods, catching errors before they compound." },
+  { Icon: Shield, title: "Balance Sheet Audit", description: "Automatic verification that Assets = Liabilities + Equity across all periods, catching errors before they compound. Learn more about our transparent methodology." },
   { Icon: Settings2, title: "Guided Setup & Tutorials", description: "Interactive onboarding tours and module-specific tutorials help you get the most out of every feature." },
 ];
 
@@ -261,6 +261,12 @@ export default function Features() {
                 </Button>
               </Link>
             </div>
+            <p className="text-sm text-muted-foreground mt-6">
+              Want to understand how we build trust through transparency?{" "}
+              <Link href="/methodology" className="underline" style={{ color: BRAND.gold }}>
+                Read our methodology report
+              </Link>
+            </p>
           </div>
         </section>
 

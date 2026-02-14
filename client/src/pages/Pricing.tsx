@@ -134,7 +134,7 @@ const FAQ = [
   },
   {
     q: "What's included in the methodology report?",
-    a: "Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 8 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Download it from your account dashboard or visit our Methodology page for an overview.",
+    a: "Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 8 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Visit our <a href='/methodology' class='underline' style='color: #bb935b'>Methodology page</a> to learn more and download the report.",
   },
 ];
 

@@ -9,10 +9,20 @@ import Footer from "@/components/Footer";
 import DownloadForm from "@/components/DownloadForm";
 import { BRAND, DEMO_URL, IMAGES } from "@/lib/constants";
 import { ArrowRight, CheckCircle2, AlertTriangle, TrendingUp } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 export default function Methodology() {
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>Methodology - Horizon Financial Health Score | Startup Anthology</title>
+        <meta name="description" content="Transparent documentation of Horizon's AI-powered Health Score methodology. Learn how we evaluate startup financial health across 8 business types with industry-specific benchmarks and data-driven scoring." />
+        <meta name="keywords" content="financial health score, startup methodology, financial scoring system, AI financial analysis, startup benchmarks, financial transparency, Horizon methodology" />
+        <meta property="og:title" content="Methodology - Horizon Financial Health Score" />
+        <meta property="og:description" content="Transparent documentation of Horizon's AI-powered Health Score methodology for startups." />
+        <meta property="og:type" content="article" />
+        <link rel="canonical" href="https://startupanthology.com/methodology" />
+      </Helmet>
       <Nav />
       <main className="pt-16 flex-1">
 
