@@ -98,3 +98,9 @@
 - [x] Optimize Methodology page meta title and description
 - [x] Add meta keywords for Methodology page
 - [x] Add structured data markup for Methodology page
+
+## Methodology PDF Redaction
+- [x] Redact Industry Benchmark Ranges section to be more general
+- [x] Redact Fallback Scoring Rules section to be less specific
+- [x] Regenerate PDF with redacted content
+- [x] Upload new PDF to CDN and update URL
