@@ -14,6 +14,7 @@ import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Legal from "./pages/Legal";
 import Methodology from "./pages/Methodology";
+import AdminOverview from "./pages/admin/AdminOverview";
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -39,6 +40,7 @@ function Router() {
         <Route path="/blog" component={Blog} />
         <Route path="/contact" component={Contact} />
         <Route path="/methodology" component={Methodology} />
+        <Route path="/admin" component={AdminOverview} />
         <Route path="/legal/privacy-policy" component={Legal} />
         <Route path="/legal/terms-of-service" component={Legal} />
         <Route path="/404" component={NotFound} />

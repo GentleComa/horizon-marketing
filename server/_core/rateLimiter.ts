@@ -10,6 +10,7 @@ export const apiLimiter = rateLimit({
   message: 'Too many requests from this IP, please try again later',
   standardHeaders: true, // Return rate limit info in `RateLimit-*` headers
   legacyHeaders: false, // Disable `X-RateLimit-*` headers
+  validate: { xForwardedForHeader: false }, // Trust proxy is set in index.ts
   // Skip successful requests from counting against the limit
   skipSuccessfulRequests: false,
   // Skip failed requests from counting against the limit
@@ -26,6 +27,7 @@ export const strictLimiter = rateLimit({
   message: 'Too many requests, please try again in an hour',
   standardHeaders: true,
   legacyHeaders: false,
+  validate: { xForwardedForHeader: false },
   // Custom handler for when limit is exceeded
   handler: (req, res) => {
     res.status(429).json({
@@ -48,6 +50,7 @@ export const authLimiter = rateLimit({
   message: 'Too many authentication attempts, please try again later',
   standardHeaders: true,
   legacyHeaders: false,
+  validate: { xForwardedForHeader: false },
   // Skip successful auth requests to allow legitimate users
   skipSuccessfulRequests: true,
 });

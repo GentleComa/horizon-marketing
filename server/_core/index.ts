@@ -32,6 +32,9 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+
+  // Trust proxy - required for rate limiting behind reverse proxy
+  app.set('trust proxy', 1);
   
   // Security headers with Helmet
   app.use(helmet({
