@@ -40,10 +40,10 @@
 
 ## SEO Fixes for Homepage
 - [ ] Add meta keywords tag
-- [ ] Update title to 30-60 characters (currently 28)
+- [x] Update title to 30-60 characters (currently 28)
 - [ ] Shorten description to 50-160 characters (currently 202)
 - [ ] Add alt text to 2 missing images
-- [ ] Use document.title to set dynamic title
+- [x] Use document.title to set dynamic title
 
 ## Contact Page Email Update
 - [ ] Change email from support@startupanthology.com to info@startupanthology.com

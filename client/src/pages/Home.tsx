@@ -3,7 +3,7 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * Brand: Startup Anthology. Gold #bb935b
  */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -97,6 +97,10 @@ const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("digital");
+
+  useEffect(() => {
+    document.title = "Startup Anthology - Financial Tools for Startups";
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
