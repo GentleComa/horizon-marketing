@@ -218,3 +218,11 @@
 - [x] Add backend tRPC procedures for analytics data queries
 - [x] Add backend tRPC procedures for content management CRUD
 - [x] Write tests for all new features
+
+## Admin Login Page (Manus OAuth)
+- [x] Create admin login page with Manus OAuth login button
+- [x] Handle unauthenticated users visiting /admin (show login prompt)
+- [x] Handle non-admin users visiting /admin (show access denied with go home)
+- [x] Update AdminDashboardLayout to show loading/login/denied states
+- [x] Ensure footer admin link works for unauthenticated users
+- [x] Test login flow for admin and non-admin users
