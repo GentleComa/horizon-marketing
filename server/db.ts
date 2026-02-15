@@ -179,6 +179,9 @@ export async function recordContactFormSubmission(data: {
   name: string;
   email: string;
   message: string;
+  topic?: string;
+  company?: string;
+  phone?: string;
   experimentId?: number;
   variantId?: number;
 }) {
@@ -195,6 +198,9 @@ export async function recordContactFormSubmission(data: {
       name: data.name,
       email: data.email,
       message: data.message,
+      topic: (data.topic as any) ?? "other",
+      company: data.company ?? null,
+      phone: data.phone ?? null,
       experimentId: data.experimentId ?? null,
       variantId: data.variantId ?? null,
     });

@@ -429,22 +429,66 @@ export const appRouter = router({
       .input(
         z.object({
           sessionId: z.string().optional(),
-          name: z.string().max(255),
-          email: z.string().email().max(320),
-          message: z.string().max(5000),
+          name: z.string().min(1, "Name is required").max(255),
+          email: z.string().email("Please enter a valid email").max(320),
+          message: z.string().min(1, "Message is required").max(5000),
+          topic: z.enum(["demo_request", "pricing_question", "partnership", "support", "feedback", "other"]).default("other"),
+          company: z.string().max(255).optional(),
+          phone: z.string().max(50).optional(),
+          captchaToken: z.string().min(1, "CAPTCHA verification is required"),
           experimentId: z.number().optional(),
           variantId: z.number().optional(),
         })
       )
       .mutation(async ({ input }) => {
-        await recordContactFormSubmission({
+        // Verify hCaptcha token
+        try {
+          const verifyResponse = await axios.post(
+            'https://hcaptcha.com/siteverify',
+            new URLSearchParams({
+              secret: process.env.HCAPTCHA_SECRET_KEY!,
+              response: input.captchaToken,
+            }),
+            {
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            }
+          );
+          if (!verifyResponse.data.success) {
+            throw new TRPCError({ code: 'BAD_REQUEST', message: 'CAPTCHA verification failed. Please try again.' });
+          }
+        } catch (error) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to verify CAPTCHA.' });
+        }
+
+        // Record submission
+        const result = await recordContactFormSubmission({
           sessionId: input.sessionId,
           name: input.name,
           email: input.email,
           message: input.message,
+          topic: input.topic,
+          company: input.company,
+          phone: input.phone,
           experimentId: input.experimentId,
           variantId: input.variantId,
         });
+
+        // Run automations asynchronously (don't block the response)
+        const submissionId = (result as any)?.[0]?.insertId;
+        if (submissionId) {
+          const { runContactAutomations } = await import("./contactAutomation");
+          runContactAutomations({
+            id: submissionId,
+            name: input.name,
+            email: input.email,
+            message: input.message,
+            topic: input.topic,
+            company: input.company,
+            phone: input.phone,
+          }).catch(err => console.error("[Automation] Background automation error:", err));
+        }
+
         return { success: true };
       }),
   }),

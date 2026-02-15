@@ -226,3 +226,20 @@
 - [x] Update AdminDashboardLayout to show loading/login/denied states
 - [x] Ensure footer admin link works for unauthenticated users
 - [x] Test login flow for admin and non-admin users
+
+## Contact Form Automation (Replace Formspree)
+- [x] Update contactFormSubmissions schema with topic, priority, lead score fields
+- [x] Build backend tRPC endpoint for contact form submission
+- [x] Implement lead scoring logic (domain-based, topic-based, content-based)
+- [x] Implement owner notification on new submission
+- [x] Integrate Gmail auto-reply with branded HTML email (via contactAutomation.ts)
+- [x] Integrate Slack notification to channel for team visibility (via SLACK_WEBHOOK_URL)
+- [x] Integrate Google Calendar follow-up event for demo requests (flagged in automation)
+- [x] Add hCaptcha spam protection to contact form
+- [x] Update Contact page frontend (replaced Formspree, added topic dropdown, hCaptcha)
+- [x] Update admin Contact Forms analytics page to show new fields
+- [x] Write tests for contact form submission and automations (28 tests passing)
+- [ ] Configure SLACK_WEBHOOK_URL for live Slack notifications
+- [ ] Test Gmail auto-reply delivery in production
+- [ ] Test Slack notification delivery in production
+- [ ] Test Google Calendar event creation in production

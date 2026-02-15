@@ -36,6 +36,13 @@
       "when": 1771125465250,
       "tag": "0004_living_sabra",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1771126746689,
+      "tag": "0005_modern_squirrel_girl",
+      "breakpoints": true
     }
   ]
 }

@@ -1,14 +1,30 @@
 /*
  * Design: "Warm Precision" — Contact / Demo Page
  * This IS StartupAnthology.com. Horizon is the flagship product.
+ * Now powered by backend tRPC with lead scoring, hCaptcha, and automations.
  */
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, DEMO_URL } from "@/lib/constants";
-import { ArrowRight, Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, ExternalLink, Building2, Phone } from "lucide-react";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
+
+const HCAPTCHA_SITE_KEY = import.meta.env.VITE_HCAPTCHA_SITE_KEY || "";
+
+const TOPICS = [
+  { value: "demo_request", label: "Request a Demo" },
+  { value: "pricing_question", label: "Pricing Question" },
+  { value: "partnership", label: "Partnership Inquiry" },
+  { value: "support", label: "Support" },
+  { value: "feedback", label: "Feedback" },
+  { value: "other", label: "Other" },
+] as const;
+
+type TopicValue = typeof TOPICS[number]["value"];
 
 export default function Contact() {
   useEffect(() => {
@@ -18,36 +34,48 @@ export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [topic, setTopic] = useState<TopicValue>("other");
+  const [company, setCompany] = useState("");
+  const [phone, setPhone] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const captchaRef = useRef<HCaptcha>(null);
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitMutation = trpc.analytics.submitContactForm.useMutation({
+    onSuccess: () => {
+      toast.success("Thank you for reaching out! We'll get back to you within one business day.");
+      setName("");
+      setEmail("");
+      setMessage("");
+      setTopic("other");
+      setCompany("");
+      setPhone("");
+      setCaptchaToken("");
+      captchaRef.current?.resetCaptcha();
+    },
+    onError: (error) => {
+      toast.error(error.message || "Something went wrong. Please try again or email us directly at info@startupanthology.com");
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken("");
+    },
+  });
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    try {
-      const formData = new FormData(e.currentTarget);
-      const response = await fetch("https://formspree.io/f/mwvnlypn", {
-        method: "POST",
-        body: formData,
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (response.ok) {
-        toast.success("Thank you for reaching out! We'll get back to you within one business day.");
-        setName("");
-        setEmail("");
-        setMessage("");
-      } else {
-        toast.error("Something went wrong. Please try again or email us directly at info@startupanthology.com");
-      }
-    } catch (error) {
-      toast.error("Something went wrong. Please try again or email us directly at info@startupanthology.com");
-    } finally {
-      setIsSubmitting(false);
+    if (!captchaToken) {
+      toast.error("Please complete the CAPTCHA verification.");
+      return;
     }
+
+    submitMutation.mutate({
+      name,
+      email,
+      message,
+      topic,
+      company: company || undefined,
+      phone: phone || undefined,
+      captchaToken,
+    });
   };
 
   return (
@@ -79,47 +107,125 @@ export default function Contact() {
                   Fill out the form below and our team will respond within one business day.
                 </p>
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Topic */}
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-1.5">Name</label>
+                    <label htmlFor="topic" className="block text-sm font-medium mb-1.5">Topic</label>
+                    <select
+                      id="topic"
+                      value={topic}
+                      onChange={(e) => setTopic(e.target.value as TopicValue)}
+                      className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
+                    >
+                      {TOPICS.map((t) => (
+                        <option key={t.value} value={t.value}>{t.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Name */}
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium mb-1.5">Name <span className="text-destructive">*</span></label>
                     <input
                       id="name"
-                      name="name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
+                      maxLength={255}
                       className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
                       placeholder="Your name"
                     />
                   </div>
+
+                  {/* Email */}
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-1.5">Email</label>
+                    <label htmlFor="email" className="block text-sm font-medium mb-1.5">Email <span className="text-destructive">*</span></label>
                     <input
                       id="email"
-                      name="email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
+                      maxLength={320}
                       className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
                       placeholder="you@company.com"
                     />
                   </div>
+
+                  {/* Company & Phone (side by side) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="company" className="block text-sm font-medium mb-1.5">
+                        <span className="flex items-center gap-1.5">
+                          <Building2 className="h-3.5 w-3.5" style={{ color: BRAND.gold }} />
+                          Company
+                        </span>
+                      </label>
+                      <input
+                        id="company"
+                        type="text"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        maxLength={255}
+                        className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
+                        placeholder="Your company"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="block text-sm font-medium mb-1.5">
+                        <span className="flex items-center gap-1.5">
+                          <Phone className="h-3.5 w-3.5" style={{ color: BRAND.gold }} />
+                          Phone
+                        </span>
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        maxLength={50}
+                        className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
+                        placeholder="+1 (555) 000-0000"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Message */}
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium mb-1.5">Message</label>
+                    <label htmlFor="message" className="block text-sm font-medium mb-1.5">Message <span className="text-destructive">*</span></label>
                     <textarea
                       id="message"
-                      name="message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       required
                       rows={5}
+                      maxLength={5000}
                       className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/50 resize-none"
                       placeholder="Tell us how we can help..."
                     />
+                    <p className="text-xs text-muted-foreground mt-1 text-right">{message.length}/5000</p>
                   </div>
-                  <Button type="submit" disabled={isSubmitting} className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
-                    {isSubmitting ? "Sending..." : "Send Message"}
+
+                  {/* hCaptcha */}
+                  {HCAPTCHA_SITE_KEY && (
+                    <div className="flex justify-center">
+                      <HCaptcha
+                        ref={captchaRef}
+                        sitekey={HCAPTCHA_SITE_KEY}
+                        onVerify={(token) => setCaptchaToken(token)}
+                        onExpire={() => setCaptchaToken("")}
+                        onError={() => setCaptchaToken("")}
+                      />
+                    </div>
+                  )}
+
+                  <Button
+                    type="submit"
+                    disabled={submitMutation.isPending || (!captchaToken && !!HCAPTCHA_SITE_KEY)}
+                    className="w-full text-white"
+                    style={{ backgroundColor: BRAND.gold }}
+                  >
+                    {submitMutation.isPending ? "Sending..." : "Send Message"}
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </form>
@@ -139,6 +245,29 @@ export default function Contact() {
                       <ExternalLink className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
+                </div>
+
+                {/* Topic Hints */}
+                <div className="bg-card rounded-xl border border-border/60 shadow-sm p-8">
+                  <h3 className="text-xl font-bold mb-4">What to Expect</h3>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-2">
+                      <span className="shrink-0 w-2 h-2 rounded-full mt-1.5" style={{ backgroundColor: BRAND.gold }} />
+                      <p><span className="font-medium">Demo Requests</span> — We'll schedule a personalized walkthrough within 1 business day</p>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="shrink-0 w-2 h-2 rounded-full mt-1.5" style={{ backgroundColor: BRAND.gold }} />
+                      <p><span className="font-medium">Pricing Questions</span> — Get a detailed breakdown tailored to your team size and needs</p>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="shrink-0 w-2 h-2 rounded-full mt-1.5" style={{ backgroundColor: BRAND.gold }} />
+                      <p><span className="font-medium">Partnerships</span> — Our partnerships team will review and respond within 1-2 days</p>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="shrink-0 w-2 h-2 rounded-full mt-1.5" style={{ backgroundColor: BRAND.gold }} />
+                      <p><span className="font-medium">Support</span> — For fastest help, use the in-app chat in Horizon</p>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Direct Contact */}

@@ -48,7 +48,7 @@ export type InsertPdfDownload = typeof pdfDownloads.$inferInsert;
 
 /**
  * Contact form submissions tracking table
- * Tracks contact form submissions for analytics
+ * Tracks contact form submissions with lead scoring and automation status
  */
 export const contactFormSubmissions = mysqlTable("contact_form_submissions", {
   id: int("id").autoincrement().primaryKey(),
@@ -56,6 +56,18 @@ export const contactFormSubmissions = mysqlTable("contact_form_submissions", {
   name: varchar("name", { length: 255 }).notNull(),
   email: varchar("email", { length: 320 }).notNull(),
   message: text("message").notNull(),
+  topic: mysqlEnum("topic", ["demo_request", "pricing_question", "partnership", "support", "feedback", "other"]).default("other").notNull(),
+  company: varchar("company", { length: 255 }),
+  phone: varchar("phone", { length: 50 }),
+  /** Lead score 0-100 based on domain, topic, and content analysis */
+  leadScore: int("leadScore").default(0).notNull(),
+  priority: mysqlEnum("priority", ["low", "medium", "high", "urgent"]).default("medium").notNull(),
+  status: mysqlEnum("status", ["new", "read", "replied", "archived"]).default("new").notNull(),
+  /** Automation tracking */
+  autoReplySent: int("autoReplySent").default(0).notNull(), // 0 or 1
+  slackNotified: int("slackNotified").default(0).notNull(), // 0 or 1
+  calendarEventCreated: int("calendarEventCreated").default(0).notNull(), // 0 or 1
+  ownerNotified: int("ownerNotified").default(0).notNull(), // 0 or 1
   experimentId: int("experimentId"),
   variantId: int("variantId"),
   submittedAt: timestamp("submittedAt").defaultNow().notNull(),
