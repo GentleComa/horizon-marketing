@@ -39,3 +39,97 @@ export const pdfDownloads = mysqlTable("pdf_downloads", {
 
 export type PdfDownload = typeof pdfDownloads.$inferSelect;
 export type InsertPdfDownload = typeof pdfDownloads.$inferInsert;
+
+/**
+ * Contact form submissions tracking table
+ * Tracks contact form submissions for analytics
+ */
+export const contactFormSubmissions = mysqlTable("contact_form_submissions", {
+  id: int("id").autoincrement().primaryKey(),
+  sessionId: varchar("sessionId", { length: 255 }),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  message: text("message").notNull(),
+  experimentId: int("experimentId"),
+  variantId: int("variantId"),
+  submittedAt: timestamp("submittedAt").defaultNow().notNull(),
+});
+
+export type ContactFormSubmission = typeof contactFormSubmissions.$inferSelect;
+export type InsertContactFormSubmission = typeof contactFormSubmissions.$inferInsert;
+
+/**
+ * Page views tracking table
+ * Tracks every page view with session and experiment information
+ */
+export const pageViews = mysqlTable("page_views", {
+  id: int("id").autoincrement().primaryKey(),
+  sessionId: varchar("sessionId", { length: 255 }).notNull(),
+  userId: varchar("userId", { length: 255 }),
+  path: varchar("path", { length: 500 }).notNull(),
+  referrer: varchar("referrer", { length: 500 }),
+  userAgent: text("userAgent"),
+  experimentId: int("experimentId"),
+  variantId: int("variantId"),
+  viewedAt: timestamp("viewedAt").defaultNow().notNull(),
+  timeOnPage: int("timeOnPage"), // seconds
+});
+
+export type PageView = typeof pageViews.$inferSelect;
+export type InsertPageView = typeof pageViews.$inferInsert;
+
+/**
+ * A/B testing experiments table
+ * Defines experiments running on the site
+ */
+export const experiments = mysqlTable("experiments", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  page: varchar("page", { length: 500 }).notNull(),
+  status: mysqlEnum("status", ["draft", "running", "paused", "completed"]).default("draft").notNull(),
+  trafficAllocation: int("trafficAllocation").default(100).notNull(), // 0-100 percentage
+  startDate: timestamp("startDate"),
+  endDate: timestamp("endDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Experiment = typeof experiments.$inferSelect;
+export type InsertExperiment = typeof experiments.$inferInsert;
+
+/**
+ * A/B testing experiment variants table
+ * Defines the variations within each experiment
+ */
+export const experimentVariants = mysqlTable("experiment_variants", {
+  id: int("id").autoincrement().primaryKey(),
+  experimentId: int("experimentId").notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  config: text("config").notNull(), // JSON string
+  trafficWeight: int("trafficWeight").default(50).notNull(), // 0-100 percentage
+  isControl: int("isControl").default(0).notNull(), // 0 or 1 (boolean)
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ExperimentVariant = typeof experimentVariants.$inferSelect;
+export type InsertExperimentVariant = typeof experimentVariants.$inferInsert;
+
+/**
+ * A/B testing experiment assignments table
+ * Tracks which users/sessions are assigned to which variants
+ */
+export const experimentAssignments = mysqlTable("experiment_assignments", {
+  id: int("id").autoincrement().primaryKey(),
+  experimentId: int("experimentId").notNull(),
+  variantId: int("variantId").notNull(),
+  sessionId: varchar("sessionId", { length: 255 }).notNull(),
+  userId: varchar("userId", { length: 255 }),
+  assignedAt: timestamp("assignedAt").defaultNow().notNull(),
+  converted: int("converted").default(0).notNull(), // 0 or 1 (boolean)
+  convertedAt: timestamp("convertedAt"),
+});
+
+export type ExperimentAssignment = typeof experimentAssignments.$inferSelect;
+export type InsertExperimentAssignment = typeof experimentAssignments.$inferInsert;

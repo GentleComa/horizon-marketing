@@ -15,6 +15,13 @@
       "when": 1771093456765,
       "tag": "0001_fat_havok",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1771122974972,
+      "tag": "0002_magenta_meteorite",
+      "breakpoints": true
     }
   ]
 }

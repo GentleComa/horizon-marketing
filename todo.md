@@ -169,3 +169,26 @@
 - [x] Test security headers (via Helmet configuration)
 - [x] Test enhanced input validation (via Zod schemas)
 - [x] Test CAPTCHA functionality (vitest + browser verification)
+
+## Admin Dashboard - Analytics & A/B Testing
+- [x] Design database schema for analytics (page views, sessions, conversions)
+- [x] Design database schema for A/B testing (experiments, variants, assignments)
+- [x] Create pageViews table for tracking page visits
+- [x] Create experiments table for A/B test definitions
+- [x] Create experimentVariants table for test variations
+- [x] Create experimentAssignments table for user assignments
+- [x] Create contactFormSubmissions table for contact form tracking
+- [x] Build A/B testing middleware for variant assignment (utilities created)
+- [x] Build page view tracking hook/component (usePageTracking hook)
+- [x] Create admin dashboard layout with sidebar navigation
+- [ ] Build PDF downloads analytics page with charts
+- [ ] Build contact form analytics page with visualizations
+- [ ] Build A/B testing management interface
+- [ ] Build experiment creation form
+- [ ] Build experiment results dashboard
+- [ ] Implement page view tracking on all pages
+- [ ] Add conversion tracking to PDF downloads
+- [ ] Add conversion tracking to contact form submissions
+- [ ] Create admin-only route protection
+- [ ] Write tests for analytics tracking
+- [ ] Write tests for A/B testing framework
