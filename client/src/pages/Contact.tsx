@@ -2,7 +2,7 @@
  * Design: "Warm Precision" — Contact / Demo Page
  * This IS StartupAnthology.com. Horizon is the flagship product.
  */
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -11,6 +11,10 @@ import { ArrowRight, Mail, MessageCircle, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 
 export default function Contact() {
+  useEffect(() => {
+    document.title = "Contact Us - Get in Touch | Startup Anthology";
+  }, []);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");

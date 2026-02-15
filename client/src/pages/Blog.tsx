@@ -2,6 +2,7 @@
  * Design: "Warm Precision" — Blog Hub
  * Brand: Startup Anthology only.
  */
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -54,6 +55,10 @@ const BLOG_POSTS = [
 ];
 
 export default function Blog() {
+  useEffect(() => {
+    document.title = "Blog - Startup Finance Insights | Startup Anthology";
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Nav />

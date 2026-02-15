@@ -111,3 +111,22 @@
 - [x] Regenerate PDF with proper redactions
 - [x] Update PDF URL in all locations
 - [x] Test download to confirm redactions are applied
+
+## Complete SEO Optimization for All Pages
+- [x] Add dynamic document.title to Features page
+- [x] Add dynamic document.title to Pricing page
+- [x] Add dynamic document.title to Methodology page (uses Helmet)
+- [x] Add dynamic document.title to About page
+- [x] Add dynamic document.title to Resources page
+- [x] Add dynamic document.title to Contact page
+- [x] Add dynamic document.title to Blog page
+- [x] Shorten homepage meta description to under 160 characters (117 chars)
+- [x] Audit all pages for images missing alt text
+- [x] Add alt text to all images on Home page (all images already have alt text)
+- [x] Add alt text to all images on Features page (all images already have alt text)
+- [x] Add alt text to all images on Pricing page (all images already have alt text)
+- [x] Add alt text to all images on Methodology page (all images already have alt text)
+- [x] Add alt text to all images on About page (all images already have alt text)
+- [x] Add alt text to all images on Resources page (all images already have alt text)
+- [x] Add alt text to all images on Contact page (all images already have alt text)
+- [x] Add alt text to all images on Blog page (all images already have alt text)

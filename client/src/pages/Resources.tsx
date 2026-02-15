@@ -2,6 +2,7 @@
  * Design: "Warm Precision" — Resources Hub
  * This IS StartupAnthology.com. Horizon is the flagship product.
  */
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -67,6 +68,10 @@ const GUIDES = [
 ];
 
 export default function Resources() {
+  useEffect(() => {
+    document.title = "Resources - Startup Financial Education | Startup Anthology";
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Nav />

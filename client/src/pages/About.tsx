@@ -3,6 +3,7 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * Brand: Startup Anthology. Gold #bb935b
  */
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
@@ -40,6 +41,10 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function About() {
+  useEffect(() => {
+    document.title = "About Startup Anthology - Empowering Startup Teams";
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Nav />

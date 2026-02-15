@@ -3,7 +3,7 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * All pricing verified from codebase: seed-stripe-products.ts
  */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -149,6 +149,10 @@ function CellValue({ val }: { val: boolean | string }) {
 
 export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("monthly");
+
+  useEffect(() => {
+    document.title = "Horizon Pricing - Transparent Plans for Every Stage";
+  }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (

@@ -3,6 +3,7 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * Grouped feature grid with categories, linking to verified capabilities
  */
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -71,6 +72,10 @@ function FeatureGrid({ features, columns = 4 }: { features: Feature[]; columns?:
 }
 
 export default function Features() {
+  useEffect(() => {
+    document.title = "Horizon Features - Financial Modeling Tools for Startups";
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Nav />
