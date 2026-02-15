@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -14,7 +14,52 @@ import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
 import Legal from "./pages/Legal";
 import Methodology from "./pages/Methodology";
-import AdminOverview from "./pages/admin/AdminOverview";
+import { Loader2 } from "lucide-react";
+
+// Lazy load admin pages
+const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
+const MfaSetup = lazy(() => import("./pages/admin/MfaSetup"));
+const MfaGate = lazy(() => import("./pages/admin/MfaGate"));
+const UserManagement = lazy(() => import("./pages/admin/UserManagement"));
+const PdfDownloadsAnalytics = lazy(() => import("./pages/admin/PdfDownloadsAnalytics"));
+const ContactFormAnalytics = lazy(() => import("./pages/admin/ContactFormAnalytics"));
+const AbTestingManagement = lazy(() => import("./pages/admin/AbTestingManagement"));
+const ContentManager = lazy(() => import("./pages/admin/ContentManager"));
+
+// Loading fallback for lazy-loaded admin pages
+function AdminLoading() {
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+    </div>
+  );
+}
+
+// Admin wrapper that applies MFA gate + layout
+function AdminPage({ children }: { children: React.ReactNode }) {
+  const AdminDashboardLayout = lazy(() => import("./components/AdminDashboardLayout"));
+  return (
+    <Suspense fallback={<AdminLoading />}>
+      <AdminDashboardLayout>
+        <MfaGate>
+          {children}
+        </MfaGate>
+      </AdminDashboardLayout>
+    </Suspense>
+  );
+}
+
+// MFA setup page gets layout but no MFA gate (so user can set up MFA)
+function AdminMfaPage() {
+  const AdminDashboardLayout = lazy(() => import("./components/AdminDashboardLayout"));
+  return (
+    <Suspense fallback={<AdminLoading />}>
+      <AdminDashboardLayout>
+        <MfaSetup />
+      </AdminDashboardLayout>
+    </Suspense>
+  );
+}
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -26,12 +71,13 @@ function ScrollToTop() {
   
   return null;
 }
+
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <>
       <ScrollToTop />
       <Switch>
+        {/* Public pages */}
         <Route path="/" component={Home} />
         <Route path="/features" component={Features} />
         <Route path="/pricing" component={Pricing} />
@@ -40,9 +86,36 @@ function Router() {
         <Route path="/blog" component={Blog} />
         <Route path="/contact" component={Contact} />
         <Route path="/methodology" component={Methodology} />
-        <Route path="/admin" component={AdminOverview} />
         <Route path="/legal/privacy-policy" component={Legal} />
         <Route path="/legal/terms-of-service" component={Legal} />
+
+        {/* Admin pages - MFA setup (no gate) */}
+        <Route path="/admin/mfa">
+          <Suspense fallback={<AdminLoading />}>
+            <AdminMfaPage />
+          </Suspense>
+        </Route>
+
+        {/* Admin pages - gated by MFA */}
+        <Route path="/admin">
+          <AdminPage><Suspense fallback={<AdminLoading />}><AdminOverview /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/pdf-downloads">
+          <AdminPage><Suspense fallback={<AdminLoading />}><PdfDownloadsAnalytics /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/contact-forms">
+          <AdminPage><Suspense fallback={<AdminLoading />}><ContactFormAnalytics /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/ab-testing">
+          <AdminPage><Suspense fallback={<AdminLoading />}><AbTestingManagement /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/content">
+          <AdminPage><Suspense fallback={<AdminLoading />}><ContentManager /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/users">
+          <AdminPage><Suspense fallback={<AdminLoading />}><UserManagement /></Suspense></AdminPage>
+        </Route>
+
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

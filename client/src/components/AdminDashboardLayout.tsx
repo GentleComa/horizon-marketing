@@ -10,7 +10,10 @@ import {
   Home,
   LogOut,
   Menu,
-  X
+  X,
+  Users,
+  Shield,
+  Settings,
 } from "lucide-react";
 import { useState } from "react";
 import { BRAND } from "@/lib/constants";
@@ -40,11 +43,21 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
   }
 
   const navItems = [
-    { href: "/admin", icon: BarChart3, label: "Overview" },
-    { href: "/admin/pdf-downloads", icon: FileDown, label: "PDF Downloads" },
-    { href: "/admin/contact-forms", icon: Mail, label: "Contact Forms" },
-    { href: "/admin/ab-testing", icon: FlaskConical, label: "A/B Testing" },
+    { href: "/admin", icon: BarChart3, label: "Overview", section: "Analytics" },
+    { href: "/admin/pdf-downloads", icon: FileDown, label: "PDF Downloads", section: "Analytics" },
+    { href: "/admin/contact-forms", icon: Mail, label: "Contact Forms", section: "Analytics" },
+    { href: "/admin/ab-testing", icon: FlaskConical, label: "A/B Testing", section: "Optimization" },
+    { href: "/admin/content", icon: Settings, label: "Content Manager", section: "Management" },
+    { href: "/admin/users", icon: Users, label: "Users", section: "Management" },
+    { href: "/admin/mfa", icon: Shield, label: "MFA Settings", section: "Security" },
   ];
+
+  // Group nav items by section
+  const sections = navItems.reduce((acc, item) => {
+    if (!acc[item.section]) acc[item.section] = [];
+    acc[item.section].push(item);
+    return acc;
+  }, {} as Record<string, typeof navItems>);
 
   return (
     <div className="min-h-screen bg-background">
@@ -87,26 +100,31 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
           </div>
         </div>
 
-        <nav className="p-4 space-y-2">
-          {navItems.map((item) => {
-            const isActive = location === item.href;
-            return (
-              <Link key={item.href} href={item.href}>
-                <button
-                  onClick={() => setSidebarOpen(false)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-white shadow-md"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  }`}
-                  style={isActive ? { backgroundColor: BRAND.gold } : undefined}
-                >
-                  <item.icon className="h-5 w-5" />
-                  {item.label}
-                </button>
-              </Link>
-            );
-          })}
+        <nav className="p-4 space-y-1">
+          {Object.entries(sections).map(([section, items]) => (
+            <div key={section} className="mb-4">
+              <p className="px-4 py-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">{section}</p>
+              {items.map((item) => {
+                const isActive = location === item.href;
+                return (
+                  <Link key={item.href} href={item.href}>
+                    <button
+                      onClick={() => setSidebarOpen(false)}
+                      className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? "text-white shadow-md"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      }`}
+                      style={isActive ? { backgroundColor: BRAND.gold } : undefined}
+                    >
+                      <item.icon className="h-4 w-4" />
+                      {item.label}
+                    </button>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-border">

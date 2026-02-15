@@ -181,14 +181,40 @@
 - [x] Build A/B testing middleware for variant assignment (utilities created)
 - [x] Build page view tracking hook/component (usePageTracking hook)
 - [x] Create admin dashboard layout with sidebar navigation
-- [ ] Build PDF downloads analytics page with charts
-- [ ] Build contact form analytics page with visualizations
-- [ ] Build A/B testing management interface
-- [ ] Build experiment creation form
-- [ ] Build experiment results dashboard
-- [ ] Implement page view tracking on all pages
-- [ ] Add conversion tracking to PDF downloads
-- [ ] Add conversion tracking to contact form submissions
-- [ ] Create admin-only route protection
-- [ ] Write tests for analytics tracking
-- [ ] Write tests for A/B testing framework
+- [x] Build PDF downloads analytics page with charts
+- [x] Build contact form analytics page with visualizations
+- [x] Build A/B testing management interface
+- [x] Build experiment creation form
+- [x] Build experiment results dashboard
+- [x] Implement page view tracking on all pages
+- [x] Add conversion tracking to PDF downloads
+- [x] Add conversion tracking to contact form submissions
+- [x] Create admin-only route protection
+- [x] Write tests for analytics tracking
+- [x] Write tests for A/B testing framework
+## Admin User Management & MFA
+- [x] Add MFA columns to users table (mfaSecret, mfaEnabled, mfaVerifiedAt)
+- [x] Install TOTP dependencies (otpauth, qrcode)
+- [x] Build tRPC procedures for MFA setup (generate secret, verify code, enable/disable)
+- [x] Build tRPC procedures for admin user management (list users, promote, demote)
+- [x] Build MFA setup UI with QR code enrollment flow
+- [x] Build MFA verification gate that blocks admin dashboard access until verified
+- [x] Build admin user management page (list users, assign/remove admin role)
+- [x] Write vitest tests for MFA and admin management
+- [ ] Test full MFA enrollment and verification flow
+
+## Phase 2 - Analytics, A/B Testing & Content Management
+- [x] Build MFA verification gate for admin dashboard access
+- [x] Build admin user management page (list, promote, demote users)
+- [x] Wire admin routes and sidebar navigation for all admin pages
+- [x] Build PDF downloads analytics page with interactive charts (trends, daily/weekly)
+- [x] Build contact form analytics page with time-series visualizations
+- [x] Build A/B testing management interface with experiment creation forms
+- [x] Build variant performance comparison dashboards
+- [x] Implement statistical significance calculations for A/B tests
+- [x] Build admin content management system for updating website images
+- [x] Build admin content management system for updating website text
+- [x] Build admin content management for other website features
+- [x] Add backend tRPC procedures for analytics data queries
+- [x] Add backend tRPC procedures for content management CRUD
+- [x] Write tests for all new features

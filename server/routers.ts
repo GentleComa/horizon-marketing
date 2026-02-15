@@ -1,12 +1,21 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, adminProcedure, router } from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import axios from "axios";
-import { recordPdfDownload, recordPageView, updatePageViewTime, recordContactFormSubmission } from "./db";
+import {
+  recordPdfDownload, recordPageView, updatePageViewTime, recordContactFormSubmission,
+  getAllUsers, updateUserRole, saveMfaSecret, enableMfa, disableMfa,
+  updateMfaVerifiedAt, getUserById,
+  getAllPdfDownloads, getAllContactSubmissions, getAllPageViews,
+  listExperiments, createExperiment, toggleExperimentStatus, deleteExperiment,
+} from "./db";
 import { METHODOLOGY_PDF_URL } from "../shared/const";
+import { eq } from "drizzle-orm";
+import * as OTPAuth from "otpauth";
+import QRCode from "qrcode";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -103,7 +112,279 @@ export const appRouter = router({
       }),
   }),
 
+  // ─── MFA ───
+  mfa: router({
+    /** Get MFA status for the current user */
+    status: protectedProcedure.query(async ({ ctx }) => {
+      const user = await getUserById(ctx.user.id);
+      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+      return {
+        mfaEnabled: user.mfaEnabled === 1,
+        mfaVerifiedAt: user.mfaVerifiedAt,
+      };
+    }),
+
+    /** Generate a new TOTP secret and QR code for enrollment */
+    setup: protectedProcedure.mutation(async ({ ctx }) => {
+      const user = await getUserById(ctx.user.id);
+      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+
+      // Generate a new TOTP secret
+      const totp = new OTPAuth.TOTP({
+        issuer: "Horizon Admin",
+        label: user.email || user.name || user.openId,
+        algorithm: "SHA1",
+        digits: 6,
+        period: 30,
+        secret: new OTPAuth.Secret({ size: 20 }),
+      });
+
+      // Save the secret to the database (not yet enabled)
+      await saveMfaSecret(user.id, totp.secret.base32);
+
+      // Generate QR code as data URL
+      const otpauthUrl = totp.toString();
+      const qrCodeDataUrl = await QRCode.toDataURL(otpauthUrl);
+
+      return {
+        secret: totp.secret.base32,
+        qrCode: qrCodeDataUrl,
+        otpauthUrl,
+      };
+    }),
+
+    /** Verify a TOTP code and enable MFA */
+    verify: protectedProcedure
+      .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
+      .mutation(async ({ ctx, input }) => {
+        const user = await getUserById(ctx.user.id);
+        if (!user || !user.mfaSecret) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "MFA not set up. Please start setup first." });
+        }
+
+        const totp = new OTPAuth.TOTP({
+          issuer: "Horizon Admin",
+          label: user.email || user.name || user.openId,
+          algorithm: "SHA1",
+          digits: 6,
+          period: 30,
+          secret: OTPAuth.Secret.fromBase32(user.mfaSecret),
+        });
+
+        const delta = totp.validate({ token: input.code, window: 1 });
+        if (delta === null) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid verification code. Please try again." });
+        }
+
+        // Enable MFA
+        await enableMfa(user.id);
+        return { success: true };
+      }),
+
+    /** Verify MFA code for admin dashboard access (session gate) */
+    verifySession: protectedProcedure
+      .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
+      .mutation(async ({ ctx, input }) => {
+        const user = await getUserById(ctx.user.id);
+        if (!user || !user.mfaSecret || user.mfaEnabled !== 1) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "MFA is not enabled for this account." });
+        }
+
+        const totp = new OTPAuth.TOTP({
+          issuer: "Horizon Admin",
+          label: user.email || user.name || user.openId,
+          algorithm: "SHA1",
+          digits: 6,
+          period: 30,
+          secret: OTPAuth.Secret.fromBase32(user.mfaSecret),
+        });
+
+        const delta = totp.validate({ token: input.code, window: 1 });
+        if (delta === null) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid verification code." });
+        }
+
+        // Update verified timestamp
+        await updateMfaVerifiedAt(user.id);
+        return { success: true, verifiedAt: new Date() };
+      }),
+
+    /** Disable MFA (requires current TOTP code for security) */
+    disable: protectedProcedure
+      .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
+      .mutation(async ({ ctx, input }) => {
+        const user = await getUserById(ctx.user.id);
+        if (!user || !user.mfaSecret || user.mfaEnabled !== 1) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "MFA is not enabled." });
+        }
+
+        const totp = new OTPAuth.TOTP({
+          issuer: "Horizon Admin",
+          label: user.email || user.name || user.openId,
+          algorithm: "SHA1",
+          digits: 6,
+          period: 30,
+          secret: OTPAuth.Secret.fromBase32(user.mfaSecret),
+        });
+
+        const delta = totp.validate({ token: input.code, window: 1 });
+        if (delta === null) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid code. MFA not disabled." });
+        }
+
+        await disableMfa(user.id);
+        return { success: true };
+      }),
+  }),
+
+  // ─── ADMIN USER MANAGEMENT & CONTENT ───
+  admin: router({
+    /** List all users */
+    listUsers: adminProcedure.query(async () => {
+      return await getAllUsers();
+    }),
+
+    /** Promote a user to admin */
+    promoteUser: adminProcedure
+      .input(z.object({ userId: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        if (input.userId === ctx.user.id) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot modify your own role." });
+        }
+        await updateUserRole(input.userId, "admin");
+        return { success: true };
+      }),
+
+    /** Demote an admin to regular user */
+    demoteUser: adminProcedure
+      .input(z.object({ userId: z.number() }))
+      .mutation(async ({ input, ctx }) => {
+        if (input.userId === ctx.user.id) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot demote yourself." });
+        }
+        await updateUserRole(input.userId, "user");
+        // Also disable MFA when demoting
+        await disableMfa(input.userId);
+        return { success: true };
+      }),
+
+    /** List all content items */
+    listContent: adminProcedure.query(async () => {
+      const { getDb } = await import("./db");
+      const db = await getDb();
+      if (!db) return [];
+      try {
+        const { siteContent } = await import("../drizzle/schema");
+        return await db.select().from(siteContent);
+      } catch {
+        return [];
+      }
+    }),
+
+    /** Create a content item */
+    createContent: adminProcedure
+      .input(z.object({
+        key: z.string().min(1).max(255),
+        type: z.enum(["text", "image", "html"]),
+        page: z.string().min(1).max(100),
+        section: z.string().max(255),
+        value: z.string(),
+        label: z.string().min(1).max(255),
+      }))
+      .mutation(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        const { siteContent } = await import("../drizzle/schema");
+        const [result] = await db.insert(siteContent).values({
+          key: input.key,
+          type: input.type,
+          page: input.page,
+          section: input.section,
+          value: input.value,
+          label: input.label,
+        });
+        return { id: result.insertId };
+      }),
+
+    /** Update a content item */
+    updateContent: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        value: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        const { siteContent } = await import("../drizzle/schema");
+        await db.update(siteContent).set({ value: input.value }).where(eq(siteContent.id, input.id));
+        return { success: true };
+      }),
+
+    /** Delete a content item */
+    deleteContent: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        const { siteContent } = await import("../drizzle/schema");
+        await db.delete(siteContent).where(eq(siteContent.id, input.id));
+        return { success: true };
+      }),
+  }),
+
   analytics: router({
+    /** Get all PDF downloads for admin analytics */
+    pdfDownloads: adminProcedure.query(async () => {
+      return await getAllPdfDownloads();
+    }),
+
+    /** Get all contact form submissions for admin analytics */
+    contactSubmissions: adminProcedure.query(async () => {
+      return await getAllContactSubmissions();
+    }),
+
+    /** Get all page views for admin analytics */
+    pageViews: adminProcedure.query(async () => {
+      return await getAllPageViews();
+    }),
+
+    /** List all experiments with variants and stats */
+    listExperiments: adminProcedure.query(async () => {
+      return await listExperiments();
+    }),
+
+    /** Create a new A/B experiment */
+    createExperiment: adminProcedure
+      .input(z.object({
+        name: z.string().min(1).max(255),
+        page: z.string().min(1).max(500),
+        variantAName: z.string().min(1).max(255),
+        variantBName: z.string().min(1).max(255),
+      }))
+      .mutation(async ({ input }) => {
+        return await createExperiment(input);
+      }),
+
+    /** Toggle experiment status */
+    toggleExperiment: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        status: z.enum(["active", "paused", "running", "completed"]),
+      }))
+      .mutation(async ({ input }) => {
+        return await toggleExperimentStatus(input.id, input.status);
+      }),
+
+    /** Delete an experiment */
+    deleteExperiment: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        return await deleteExperiment(input.id);
+      }),
+
     trackPageView: publicProcedure
       .input(
         z.object({

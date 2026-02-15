@@ -17,6 +17,12 @@ export const users = mysqlTable("users", {
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  /** TOTP MFA secret (encrypted, base32-encoded). Null if MFA not set up. */
+  mfaSecret: text("mfaSecret"),
+  /** Whether MFA is enabled for this user */
+  mfaEnabled: int("mfaEnabled").default(0).notNull(), // 0 or 1
+  /** Timestamp of last successful MFA verification in current session */
+  mfaVerifiedAt: timestamp("mfaVerifiedAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -133,3 +139,22 @@ export const experimentAssignments = mysqlTable("experiment_assignments", {
 
 export type ExperimentAssignment = typeof experimentAssignments.$inferSelect;
 export type InsertExperimentAssignment = typeof experimentAssignments.$inferInsert;
+
+/**
+ * Site content management table
+ * Allows admins to update website text, images, and features from the dashboard
+ */
+export const siteContent = mysqlTable("site_content", {
+  id: int("id").autoincrement().primaryKey(),
+  key: varchar("key", { length: 255 }).notNull().unique(),
+  type: mysqlEnum("type", ["text", "image", "html"]).default("text").notNull(),
+  page: varchar("page", { length: 100 }).notNull(),
+  section: varchar("section", { length: 255 }),
+  value: text("value").notNull(),
+  label: varchar("label", { length: 255 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SiteContent = typeof siteContent.$inferSelect;
+export type InsertSiteContent = typeof siteContent.$inferInsert;

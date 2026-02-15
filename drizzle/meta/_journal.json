@@ -22,6 +22,20 @@
       "when": 1771122974972,
       "tag": "0002_magenta_meteorite",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1771124237957,
+      "tag": "0003_glamorous_callisto",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1771125465250,
+      "tag": "0004_living_sabra",
+      "breakpoints": true
     }
   ]
 }

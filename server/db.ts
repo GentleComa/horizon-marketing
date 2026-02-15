@@ -280,3 +280,329 @@ export async function markExperimentConversion(sessionId: string, experimentId: 
     throw error;
   }
 }
+
+/**
+ * Get all users for admin management
+ */
+export async function getAllUsers() {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get users: database not available");
+    return [];
+  }
+
+  try {
+    const result = await db
+      .select({
+        id: users.id,
+        openId: users.openId,
+        name: users.name,
+        email: users.email,
+        role: users.role,
+        mfaEnabled: users.mfaEnabled,
+        createdAt: users.createdAt,
+        lastSignedIn: users.lastSignedIn,
+      })
+      .from(users)
+      .orderBy(users.createdAt);
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to get users:", error);
+    throw error;
+  }
+}
+
+/**
+ * Update user role (promote/demote)
+ */
+export async function updateUserRole(userId: number, role: "user" | "admin") {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot update user role: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db
+      .update(users)
+      .set({ role })
+      .where(eq(users.id, userId));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to update user role:", error);
+    throw error;
+  }
+}
+
+/**
+ * Save MFA secret for a user
+ */
+export async function saveMfaSecret(userId: number, secret: string) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot save MFA secret: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db
+      .update(users)
+      .set({ mfaSecret: secret })
+      .where(eq(users.id, userId));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to save MFA secret:", error);
+    throw error;
+  }
+}
+
+/**
+ * Enable MFA for a user after successful verification
+ */
+export async function enableMfa(userId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot enable MFA: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db
+      .update(users)
+      .set({ mfaEnabled: 1, mfaVerifiedAt: new Date() })
+      .where(eq(users.id, userId));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to enable MFA:", error);
+    throw error;
+  }
+}
+
+/**
+ * Disable MFA for a user
+ */
+export async function disableMfa(userId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot disable MFA: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db
+      .update(users)
+      .set({ mfaSecret: null, mfaEnabled: 0, mfaVerifiedAt: null })
+      .where(eq(users.id, userId));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to disable MFA:", error);
+    throw error;
+  }
+}
+
+/**
+ * Update MFA verified timestamp (for session-based MFA verification)
+ */
+export async function updateMfaVerifiedAt(userId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot update MFA verified time: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db
+      .update(users)
+      .set({ mfaVerifiedAt: new Date() })
+      .where(eq(users.id, userId));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to update MFA verified time:", error);
+    throw error;
+  }
+}
+
+/**
+ * Get user by ID
+ */
+export async function getUserById(userId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get user: database not available");
+    return undefined;
+  }
+
+  const result = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+
+/**
+ * Get all PDF downloads for analytics
+ */
+export async function getAllPdfDownloads() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { pdfDownloads } = await import("../drizzle/schema");
+    const { desc } = await import("drizzle-orm");
+    return await db.select().from(pdfDownloads).orderBy(desc(pdfDownloads.downloadedAt));
+  } catch (error) {
+    console.error("[Database] Failed to get PDF downloads:", error);
+    return [];
+  }
+}
+
+/**
+ * Get all contact form submissions for analytics
+ */
+export async function getAllContactSubmissions() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { contactFormSubmissions } = await import("../drizzle/schema");
+    const { desc } = await import("drizzle-orm");
+    return await db.select().from(contactFormSubmissions).orderBy(desc(contactFormSubmissions.submittedAt));
+  } catch (error) {
+    console.error("[Database] Failed to get contact submissions:", error);
+    return [];
+  }
+}
+
+/**
+ * Get all page views for analytics
+ */
+export async function getAllPageViews() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { pageViews } = await import("../drizzle/schema");
+    const { desc } = await import("drizzle-orm");
+    return await db.select().from(pageViews).orderBy(desc(pageViews.viewedAt));
+  } catch (error) {
+    console.error("[Database] Failed to get page views:", error);
+    return [];
+  }
+}
+
+/**
+ * List all experiments with their variants
+ */
+export async function listExperiments() {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { experiments, experimentVariants, experimentAssignments } = await import("../drizzle/schema");
+    const { desc } = await import("drizzle-orm");
+    
+    const exps = await db.select().from(experiments).orderBy(desc(experiments.createdAt));
+    
+    // Get variants and assignment stats for each experiment
+    const result = await Promise.all(exps.map(async (exp) => {
+      const variants = await db.select().from(experimentVariants)
+        .where(eq(experimentVariants.experimentId, exp.id));
+      
+      // Get assignment stats per variant
+      const variantsWithStats = await Promise.all(variants.map(async (v) => {
+        const assignments = await db.select().from(experimentAssignments)
+          .where(eq(experimentAssignments.variantId, v.id));
+        const visitors = assignments.length;
+        const conversions = assignments.filter(a => a.converted === 1).length;
+        return { ...v, visitors, conversions };
+      }));
+      
+      return { ...exp, variants: variantsWithStats };
+    }));
+    
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to list experiments:", error);
+    return [];
+  }
+}
+
+/**
+ * Create a new experiment with two variants
+ */
+export async function createExperiment(data: {
+  name: string;
+  page: string;
+  variantAName: string;
+  variantBName: string;
+}) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  try {
+    const { experiments, experimentVariants } = await import("../drizzle/schema");
+    
+    const [result] = await db.insert(experiments).values({
+      name: data.name,
+      page: data.page,
+      status: "running",
+    });
+    
+    const experimentId = result.insertId;
+    
+    // Create two variants
+    await db.insert(experimentVariants).values([
+      {
+        experimentId,
+        name: data.variantAName,
+        config: JSON.stringify({ variant: "A" }),
+        trafficWeight: 50,
+        isControl: 1,
+      },
+      {
+        experimentId,
+        name: data.variantBName,
+        config: JSON.stringify({ variant: "B" }),
+        trafficWeight: 50,
+        isControl: 0,
+      },
+    ]);
+    
+    return { id: experimentId };
+  } catch (error) {
+    console.error("[Database] Failed to create experiment:", error);
+    throw error;
+  }
+}
+
+/**
+ * Toggle experiment status (active/paused)
+ */
+export async function toggleExperimentStatus(id: number, status: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  try {
+    const { experiments } = await import("../drizzle/schema");
+    await db.update(experiments)
+      .set({ status: status as any })
+      .where(eq(experiments.id, id));
+    return { success: true };
+  } catch (error) {
+    console.error("[Database] Failed to toggle experiment:", error);
+    throw error;
+  }
+}
+
+/**
+ * Delete an experiment and its variants/assignments
+ */
+export async function deleteExperiment(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  try {
+    const { experiments, experimentVariants, experimentAssignments } = await import("../drizzle/schema");
+    // Delete assignments first
+    await db.delete(experimentAssignments).where(eq(experimentAssignments.experimentId, id));
+    // Delete variants
+    await db.delete(experimentVariants).where(eq(experimentVariants.experimentId, id));
+    // Delete experiment
+    await db.delete(experiments).where(eq(experiments.id, id));
+    return { success: true };
+  } catch (error) {
+    console.error("[Database] Failed to delete experiment:", error);
+    throw error;
+  }
+}
