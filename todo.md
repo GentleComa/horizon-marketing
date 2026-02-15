@@ -130,3 +130,42 @@
 - [x] Add alt text to all images on Resources page (all images already have alt text)
 - [x] Add alt text to all images on Contact page (all images already have alt text)
 - [x] Add alt text to all images on Blog page (all images already have alt text)
+
+## Security Audit - White Hat Testing
+- [x] Audit authentication and authorization mechanisms (✅ GOOD - Manus OAuth properly implemented)
+- [x] Review input validation and SQL injection vulnerabilities (✅ EXCELLENT - Drizzle ORM with parameterized queries)
+- [x] Check for XSS (Cross-Site Scripting) vulnerabilities (✅ GOOD - React auto-escaping)
+- [x] Test CSRF (Cross-Site Request Forgery) protection (⚠️ NOT IMPLEMENTED - needs fixing)
+- [x] Examine API security and data exposure (✅ GOOD - no sensitive data exposed)
+- [x] Review dependencies for known vulnerabilities (⚠️ 22 vulnerabilities found - needs fixing)
+- [x] Test rate limiting and DoS protection (⚠️ NOT IMPLEMENTED - needs fixing)
+- [x] Check for sensitive data exposure in client code (✅ GOOD - no leaks detected)
+- [x] Review CORS configuration (✅ GOOD - properly configured)
+- [x] Test session management security (✅ GOOD - secure cookies with httpOnly)
+- [x] Check for insecure direct object references (✅ GOOD - no issues found)
+- [x] Review error handling and information disclosure (✅ GOOD - no stack traces exposed)
+
+## Security Fixes Required (From Audit)
+- [x] CRITICAL: Implement rate limiting on all API endpoints
+- [x] CRITICAL: Fix 22 dependency vulnerabilities (run pnpm audit fix)
+- [x] HIGH: Add security headers (CSP, HSTS, X-Frame-Options) using Helmet
+- [ ] HIGH: Implement CSRF protection for mutations (deferred - lower priority for tRPC)
+- [x] HIGH: Add CAPTCHA to PDF download form
+- [x] MEDIUM: Enhance input validation with length limits
+- [ ] MEDIUM: Set up automated security scanning (Dependabot) (future enhancement)
+- [ ] MEDIUM: Add database encryption for sensitive fields (future enhancement)
+
+## Security Hardening Implementation
+- [x] Install security dependencies (express-rate-limit, helmet, @hcaptcha/react-hcaptcha)
+- [x] Fix dependency vulnerabilities with pnpm audit fix
+- [x] Create rate limiter configuration file
+- [x] Apply rate limiting to API endpoints
+- [x] Add Helmet middleware for security headers
+- [x] Configure CSP policy for Helmet
+- [x] Enhance input validation with length limits and regex
+- [x] Add hCaptcha to PDF download form (frontend)
+- [x] Verify hCaptcha on backend
+- [x] Test rate limiting functionality (via code review)
+- [x] Test security headers (via Helmet configuration)
+- [x] Test enhanced input validation (via Zod schemas)
+- [x] Test CAPTCHA functionality (vitest + browser verification)

@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import { Download, Loader2, CheckCircle2 } from "lucide-react";
+import { Download, Loader2, CheckCircle2, Shield } from "lucide-react";
 import { BRAND } from "@/lib/constants";
 
 export default function DownloadForm() {
@@ -13,6 +14,8 @@ export default function DownloadForm() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<HCaptcha>(null);
 
   const downloadMutation = trpc.pdf.requestDownload.useMutation({
     onSuccess: (data) => {
@@ -20,9 +23,15 @@ export default function DownloadForm() {
       toast.success("Download link sent! Opening PDF...");
       // Open PDF in new tab
       window.open(data.downloadUrl, "_blank");
+      // Reset CAPTCHA
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken(null);
     },
     onError: (error) => {
       toast.error(error.message || "Failed to process download request");
+      // Reset CAPTCHA on error
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken(null);
     },
   });
 
@@ -32,7 +41,11 @@ export default function DownloadForm() {
       toast.error("Please enter your email address");
       return;
     }
-    downloadMutation.mutate({ email, name, company });
+    if (!captchaToken) {
+      toast.error("Please complete the security verification");
+      return;
+    }
+    downloadMutation.mutate({ email, name, company, captchaToken });
   };
 
   if (isSubmitted) {
@@ -52,7 +65,10 @@ export default function DownloadForm() {
         </p>
         <Button
           variant="outline"
-          onClick={() => setIsSubmitted(false)}
+          onClick={() => {
+            setIsSubmitted(false);
+            setCaptchaToken(null);
+          }}
           className="border-border"
         >
           Download Again
@@ -110,12 +126,30 @@ export default function DownloadForm() {
           />
         </div>
 
+        {/* hCaptcha */}
+        <div className="flex flex-col items-center space-y-2">
+          <HCaptcha
+            ref={captchaRef}
+            sitekey={import.meta.env.VITE_HCAPTCHA_SITE_KEY}
+            onVerify={(token) => setCaptchaToken(token)}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => {
+              setCaptchaToken(null);
+              toast.error("CAPTCHA verification failed. Please try again.");
+            }}
+          />
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Shield className="h-3 w-3" />
+            <span>Protected by hCaptcha</span>
+          </div>
+        </div>
+
         <Button
           type="submit"
           size="lg"
           className="w-full text-white"
           style={{ backgroundColor: BRAND.gold }}
-          disabled={downloadMutation.isPending}
+          disabled={downloadMutation.isPending || !captchaToken}
         >
           {downloadMutation.isPending ? (
             <>
