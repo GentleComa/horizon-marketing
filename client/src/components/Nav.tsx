@@ -29,14 +29,18 @@ export default function Nav() {
         {/* Logo — Startup Anthology (theme-aware: black on light, white on dark) */}
         <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0">
           <img
-            src={BRAND.logoHorizontalBlack}
+            src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/OPThZVaElscXCrel.webp"
             alt="Startup Anthology"
             className="h-12 object-contain dark:hidden"
+            width="240"
+            height="96"
           />
           <img
-            src={BRAND.logoHorizontalWhite}
+            src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/OPThZVaElscXCrel.webp"
             alt="Startup Anthology"
             className="h-12 object-contain hidden dark:block"
+            width="240"
+            height="96"
           />
         </Link>
 

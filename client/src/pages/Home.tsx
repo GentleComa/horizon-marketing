@@ -153,9 +153,12 @@ export default function Home() {
               <div className="relative hidden lg:block">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/50">
                   <img
-                    src={IMAGES.dashboardShowcase}
+                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp"
                     alt="Horizon dashboard showing financial KPIs including MRR, Runway, and Burn Rate"
                     className="w-full h-auto"
+                    width="600"
+                    height="516"
+                    fetchPriority="high"
                   />
                 </div>
               </div>
@@ -169,9 +172,11 @@ export default function Home() {
             {/* SA Logo */}
             <div className="flex justify-center mb-6">
               <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/RwJghGaGGtvuGXfL.webp"
                 alt="Startup Anthology Logo"
                 className="h-16 w-auto object-contain"
+                width="256"
+                height="256"
               />
             </div>
             <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Horizon supports every business type</p>
