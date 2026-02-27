@@ -356,3 +356,4 @@
 - [x] Add RSS icon link to Footer component
 - [x] Write Getting Started guide page and wire to Resources page
 - [x] Write SaaS Financial Model guide page and wire to Resources page
+- [x] Write Understanding Your Financial Statements guide page and wire to Resources page

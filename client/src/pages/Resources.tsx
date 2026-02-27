@@ -109,6 +109,7 @@ const GUIDES = [
     Icon: FileText,
     title: "Understanding Your Financial Statements",
     description: "Learn how Income Statements, Balance Sheets, and Cash Flow Statements work together to tell the complete story of your business.",
+    link: "/guides/financial-statements",
   },
 ];
 
