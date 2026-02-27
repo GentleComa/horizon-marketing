@@ -30,7 +30,7 @@ const ARTICLES: Article[] = [
     title: "SaaS Runway: The Bank Balance Trap",
     excerpt: "Your bank balance is not your runway. Here's the difference — and why it matters when you're making hiring decisions.",
     category: "SaaS & Subscriptions",
-    date: "February 2026",
+    date: "February 24, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
@@ -70,7 +70,7 @@ const ARTICLES: Article[] = [
     title: "Marketplace Dynamics: GMV vs. Revenue",
     excerpt: "GMV is not revenue. If you're building a marketplace, this distinction will come up in every investor conversation you have.",
     category: "Marketplace & Platforms",
-    date: "February 2026",
+    date: "February 21, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
@@ -110,7 +110,7 @@ const ARTICLES: Article[] = [
     title: "Managing Cash Flow Gaps in a Service Business",
     excerpt: "Service businesses spend money before clients pay. Here's how to model that timing gap — and avoid running out of cash while technically profitable.",
     category: "Services & Consulting",
-    date: "February 2026",
+    date: "February 19, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
@@ -149,10 +149,10 @@ const ARTICLES: Article[] = [
   },
   {
     slug: "scenario-planning-guide",
-    title: "Best Case, Worst Case: How to Model Uncertainty",
-    excerpt: "A financial model isn't a prediction. It's a tool for stress-testing your assumptions. Here's how to build scenarios that actually help you make decisions.",
+    title: "Best Case, Worst Case: How to Build Scenarios",
+    excerpt: "A financial model isn't a prediction. It's a tool for stress-testing your assumptions. Here's how to set up optimistic, base, and pessimistic scenarios in Horizon.",
     category: "Strategy",
-    date: "February 2026",
+    date: "February 17, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
@@ -194,7 +194,7 @@ const ARTICLES: Article[] = [
     title: "Budgeting for Teams: Salary vs. Fully Loaded Cost",
     excerpt: "A $100K salary doesn't cost $100K. Here's how to calculate what an employee actually costs — and why it matters for your financial model.",
     category: "Expenses",
-    date: "February 2026",
+    date: "February 14, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
@@ -234,7 +234,7 @@ const ARTICLES: Article[] = [
     title: "LTV:CAC Ratio — The Metric Investors Obsess Over",
     excerpt: "What is a good LTV:CAC ratio? What does it actually measure? Here's a plain-language explanation of the metric that shows up in every SaaS investor conversation.",
     category: "Metrics",
-    date: "February 2026",
+    date: "February 12, 2026",
     readTime: "6 min read",
     author: "Startup Anthology",
     content: `
@@ -278,7 +278,7 @@ const ARTICLES: Article[] = [
     title: "Understanding Your Forecast's Flow: From Inputs to Net Income",
     excerpt: "A financial model is a chain of connected assumptions. Here's how the pieces connect — from customer acquisition all the way down to your bottom line.",
     category: "Getting Started",
-    date: "January 2026",
+    date: "January 29, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
@@ -326,7 +326,7 @@ const ARTICLES: Article[] = [
     title: "Build Your First Financial Model in Minutes",
     excerpt: "Blank-page syndrome is real. Here's how to get a working financial model built fast — and what to focus on once you have the structure in place.",
     category: "Getting Started",
-    date: "January 2026",
+    date: "January 22, 2026",
     readTime: "4 min read",
     author: "Startup Anthology",
     content: `
@@ -369,42 +369,44 @@ const ARTICLES: Article[] = [
   },
   {
     slug: "comparing-financial-scenarios",
-    title: "Stress-Test Your Startup: Comparing Optimistic vs. Pessimistic Scenarios",
-    excerpt: "No forecast is accurate. The goal is to understand how wrong you can be before it becomes a problem. Here's how to use scenario comparison to make better decisions.",
+    title: "Reading Your Scenario Results: What the Numbers Are Telling You",
+    excerpt: "Running scenarios is step one. Step two is knowing what to do with the output. Here's how to interpret the gap between your optimistic and pessimistic cases.",
     category: "Strategy",
-    date: "January 2026",
+    date: "January 15, 2026",
     readTime: "5 min read",
     author: "Startup Anthology",
     content: `
-<p>Every financial forecast is built on assumptions that will turn out to be wrong. The question isn't whether your model will be accurate — it won't be. The question is whether you've thought through what happens when your assumptions miss, and in which direction.</p>
+<p>You've built your three scenarios. You have an optimistic case, a base case, and a pessimistic case. Now what? Most founders stare at the numbers and aren't sure what they're supposed to do with them. Here's how to actually read your scenario output and turn it into decisions.</p>
 
-<p>Scenario comparison is the tool that answers that question. Instead of presenting one forecast, you build three: what happens if things go better than expected, what happens if things go roughly as planned, and what happens if things go worse. The comparison between those three outcomes tells you more than any single forecast can.</p>
+<h2>Start with the runway gap</h2>
 
-<h2>The mechanics of scenario planning</h2>
+<p>The first number to look at is the difference in runway between your base case and your pessimistic case. If your base case shows 16 months of runway and your pessimistic case shows 9 months, you have a 7-month gap. That gap is your risk exposure.</p>
 
-<p>The most practical approach to scenario planning for early-stage companies is to use multipliers applied to your base case assumptions. Rather than rebuilding your entire model three times, you adjust key inputs by a percentage to create your optimistic and pessimistic variants.</p>
+<p>A 7-month gap means that if things go worse than expected, you have 7 fewer months to figure it out. That's not a reason to panic — it's a reason to know your early warning indicators so you can tell quickly whether you're tracking toward the base case or the pessimistic case.</p>
 
-<p>For a SaaS company, you might model your optimistic scenario with 20% higher new customer acquisition, 30% lower churn, and 10% lower CAC. Your pessimistic scenario might model 20% lower acquisition, 50% higher churn, and 20% higher CAC. These aren't arbitrary numbers — they should reflect the realistic upside and downside of your specific business.</p>
+<h2>Find the breakeven spread</h2>
 
-<h2>What to compare across scenarios</h2>
+<p>The second comparison is the month where each scenario reaches cash flow breakeven — the point where you stop burning cash. In the optimistic case, you might reach breakeven in month 18. In the base case, month 24. In the pessimistic case, month 34 or never.</p>
 
-<p>The most important comparison is runway. How many months of cash do you have in each scenario? If your base case shows 14 months of runway but your pessimistic case shows 7 months, you have a meaningful risk that needs to be managed. You might need to raise sooner, cut costs faster, or identify the specific assumptions that drive the pessimistic outcome and monitor them closely.</p>
+<p>That spread tells you how dependent your path to sustainability is on things going well. A wide spread means your breakeven timeline is highly sensitive to your assumptions. A narrow spread means you'll get to breakeven roughly on schedule regardless of which scenario materializes — which is a much more resilient position.</p>
 
-<p>The second most important comparison is the month where each scenario reaches cash flow breakeven — the point where you stop burning cash. In the optimistic case, you might reach breakeven in month 18. In the pessimistic case, it might be month 30 or never. That gap tells you how dependent your path to sustainability is on things going well.</p>
+<h2>Identify the assumptions driving the spread</h2>
 
-<p>Third, look at the spread between scenarios for your key revenue metrics. If your optimistic and pessimistic cases produce very similar revenue projections, your revenue model is relatively robust. If there's a wide spread, you have high revenue uncertainty — which means you need to be more conservative in your spending decisions.</p>
+<p>Not all assumptions create equal spread between scenarios. Some inputs — usually your top-line growth rate and churn — drive most of the difference between optimistic and pessimistic outcomes. Others — usually fixed costs — barely move the needle.</p>
 
-<h2>Using scenarios to make decisions</h2>
+<p>The assumptions that create the largest spread are your highest-risk inputs. Those are the ones to monitor most closely, update most frequently, and build contingency plans around. If your churn rate is the single biggest driver of the gap between your base and pessimistic cases, then churn is the metric you need to watch every month.</p>
 
-<p>The real power of scenario planning is that it makes the stakes of your decisions explicit. When you're deciding whether to hire two engineers next quarter, you can see the impact of that decision in all three scenarios simultaneously. In the optimistic case, the hire accelerates growth and the cost is easily absorbed. In the pessimistic case, the hire might push your runway below a safe threshold.</p>
+<h2>Set your decision thresholds in advance</h2>
 
-<p>That visibility changes how you make the decision. Instead of making a hiring call based on your base case projection, you're making it with full awareness of the downside risk. You might still make the hire — but you might also decide to wait until you have more data on which scenario is materializing.</p>
+<p>The most useful thing you can do with scenario output is set decision thresholds before you need them. For example: if monthly churn exceeds 5% for two consecutive months, you'll cut discretionary spending by 20%. If new customer acquisition falls below 15 per month for a quarter, you'll delay the next hire.</p>
 
-<h2>How often to update your scenarios</h2>
+<p>These aren't reactive decisions made under pressure — they're pre-committed responses to specific data signals. Having them in place means you respond faster and more rationally when the pessimistic scenario starts materializing.</p>
 
-<p>Update your scenarios whenever your assumptions change materially — a major customer win or loss, a significant change in your acquisition metrics, a shift in your cost structure. At minimum, review them monthly when you close your books.</p>
+<h2>Track which scenario you're in</h2>
 
-<p>The goal is to always know which scenario you're currently tracking toward. If your actuals are consistently coming in below your base case, you're tracking toward the pessimistic scenario and should be making decisions accordingly — not waiting until you're in crisis mode to react.</p>
+<p>Every month when you close your books, compare your actuals to your three scenarios. Are you tracking above your base case, in line with it, or below it? The answer tells you which scenario is materializing and whether your current spending decisions are appropriate for that scenario.</p>
+
+<p>Horizon's scenario comparison view overlays your actuals against each scenario so you can see at a glance where you stand. The goal is to always know which scenario you're in — not to be surprised by it six months later.</p>
     `.trim(),
   },
   {
@@ -412,7 +414,7 @@ const ARTICLES: Article[] = [
     title: "Understanding Job Costing for Contractors",
     excerpt: "Job costing is how contractors know if a project made money. Here's how it works, why it matters, and how to use it to set better bid prices.",
     category: "Contractor & Services",
-    date: "February 2026",
+    date: "February 10, 2026",
     readTime: "6 min read",
     author: "Startup Anthology",
     content: `
@@ -454,7 +456,7 @@ const ARTICLES: Article[] = [
     title: "Real Estate NOI and Cap Rate Analysis",
     excerpt: "Net Operating Income and Cap Rate are the two numbers that drive every real estate investment decision. Here's what they mean and how to use them.",
     category: "Property & Real Estate",
-    date: "January 2026",
+    date: "January 8, 2026",
     readTime: "6 min read",
     author: "Startup Anthology",
     content: `
@@ -494,7 +496,7 @@ const ARTICLES: Article[] = [
     title: "Managing Absorption Rate in Land Development",
     excerpt: "Absorption rate determines when your cash comes in. Here's how to forecast lot sales velocity, plan your development phases, and manage cash flow in a land development project.",
     category: "Property & Real Estate",
-    date: "January 2026",
+    date: "January 5, 2026",
     readTime: "6 min read",
     author: "Startup Anthology",
     content: `
