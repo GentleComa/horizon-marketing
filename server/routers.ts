@@ -492,6 +492,47 @@ export const appRouter = router({
         return { success: true };
       }),
   }),
+
+  newsletter: router({
+    subscribe: publicProcedure
+      .input(z.object({
+        email: z.string().email("Please enter a valid email address"),
+        source: z.string().default("blog"),
+      }))
+      .mutation(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+
+        const { newsletterSubscribers } = await import("../drizzle/schema");
+
+        // Check if already subscribed
+        const existing = await db
+          .select()
+          .from(newsletterSubscribers)
+          .where(eq(newsletterSubscribers.email, input.email.toLowerCase().trim()))
+          .limit(1);
+
+        if (existing.length > 0) {
+          // Already subscribed — return success silently (no info leak)
+          return { success: true, alreadySubscribed: true };
+        }
+
+        await db.insert(newsletterSubscribers).values({
+          email: input.email.toLowerCase().trim(),
+          source: input.source,
+        });
+
+        // Notify owner of new subscriber
+        const { notifyOwner } = await import("./_core/notification");
+        await notifyOwner({
+          title: "New Newsletter Subscriber",
+          content: `${input.email} subscribed via ${input.source}.`,
+        }).catch(() => {});
+
+        return { success: true, alreadySubscribed: false };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

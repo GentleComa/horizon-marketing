@@ -9,7 +9,8 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, LOGIN_URL } from "@/lib/constants";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Mail, CheckCircle2 } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
 
 const BLOG_POSTS = [
@@ -113,6 +114,55 @@ const BLOG_POSTS = [
 
 const ALL_CATEGORIES = ["All", ...Array.from(new Set(BLOG_POSTS.map((p) => p.category)))];
 
+function BlogSubscribeForm() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const subscribe = trpc.newsletter.subscribe.useMutation({
+    onSuccess: () => {
+      setSubmitted(true);
+      setEmail("");
+    },
+  });
+
+  if (submitted) {
+    return (
+      <div className="flex items-center justify-center gap-2 text-sm font-medium" style={{ color: BRAND.gold }}>
+        <CheckCircle2 className="h-5 w-5" />
+        You're subscribed. Talk soon.
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (email) subscribe.mutate({ email, source: "blog" });
+      }}
+      className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+    >
+      <input
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="your@email.com"
+        required
+        className="flex-1 px-4 py-2.5 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-offset-1"
+        style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
+      />
+      <Button
+        type="submit"
+        disabled={subscribe.isPending}
+        className="text-white shrink-0"
+        style={{ backgroundColor: BRAND.gold }}
+      >
+        {subscribe.isPending ? "Subscribing..." : "Subscribe"}
+      </Button>
+    </form>
+  );
+}
+
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -208,6 +258,23 @@ export default function Blog() {
                 ))}
               </div>
             )}
+          </div>
+        </section>
+
+        {/* Email Subscribe */}
+        <section className="py-16 border-t border-border/50">
+          <div className="max-w-2xl mx-auto px-4 text-center">
+            <div
+              className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4"
+              style={{ backgroundColor: `${BRAND.gold}15` }}
+            >
+              <Mail className="h-6 w-6" style={{ color: BRAND.gold }} />
+            </div>
+            <h2 className="text-2xl font-bold mb-2">New articles, straight to your inbox</h2>
+            <p className="text-muted-foreground mb-6 text-sm">
+              No spam. One email when a new article goes live.
+            </p>
+            <BlogSubscribeForm />
           </div>
         </section>
 

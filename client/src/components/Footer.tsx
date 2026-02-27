@@ -72,6 +72,7 @@ export default function Footer() {
                   <Rss className="h-3.5 w-3.5" style={{ color: 'inherit' }} />
                 </a>
               </li>
+              <li><Link href="/whats-new" className="text-sm text-white/60 hover:text-white transition-colors no-underline">What's New</Link></li>
               <li><Link href="/contact" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Contact</Link></li>
             </ul>
           </div>

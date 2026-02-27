@@ -368,3 +368,8 @@
 - [x] Configure Workbox caching strategy (cache-first assets, stale-while-revalidate pages)
 - [x] Add install prompt UI component
 - [x] Wire install prompt into App.tsx
+
+## Post-PWA Improvements
+- [x] Add Guides link to Resources nav dropdown in Nav.tsx
+- [x] Add email subscribe form to Blog index page
+- [x] Create What's New changelog page and add to nav/footer
