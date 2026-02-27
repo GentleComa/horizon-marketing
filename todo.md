@@ -357,3 +357,6 @@
 - [x] Write Getting Started guide page and wire to Resources page
 - [x] Write SaaS Financial Model guide page and wire to Resources page
 - [x] Write Understanding Your Financial Statements guide page and wire to Resources page
+- [x] Fix footer copy to prioritize startup employees over founders
+- [x] Create /guides index page
+- [x] Add cross-link from Cash Flow vs. Profit blog article to Financial Statements guide

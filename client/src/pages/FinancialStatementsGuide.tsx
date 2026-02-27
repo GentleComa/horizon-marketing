@@ -318,11 +318,11 @@ export default function FinancialStatementsGuide() {
                   </div>
                 </div>
               </Link>
-              <Link href="/blog/cash-flow-vs-profit">
+              <Link href="/blog/understanding-forecast-logic-flow">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer bg-card">
                   <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>Financial Fundamentals</p>
-                  <h3 className="font-semibold text-sm mb-1">Cash Flow vs. Profit: Why They're Not the Same</h3>
-                  <p className="text-xs text-muted-foreground">The difference between the two — and why it matters for your runway.</p>
+                  <h3 className="font-semibold text-sm mb-1">Understanding Your Forecast's Flow: From Inputs to Net Income</h3>
+                  <p className="text-xs text-muted-foreground">How revenue, expenses, and cash connect across your Income Statement, Balance Sheet, and Cash Flow Statement.</p>
                   <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
                     Read article <ChevronRight className="h-3 w-3" />
                   </div>

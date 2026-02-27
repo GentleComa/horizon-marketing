@@ -18,6 +18,7 @@ import Methodology from "./pages/Methodology";
 import GettingStartedGuide from "./pages/GettingStartedGuide";
 import SaasModelGuide from "./pages/SaasModelGuide";
 import FinancialStatementsGuide from "./pages/FinancialStatementsGuide";
+import Guides from "./pages/Guides";
 import { Loader2 } from "lucide-react";
 
 // Lazy load admin pages
@@ -91,6 +92,7 @@ function Router() {
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/contact" component={Contact} />
         <Route path="/methodology" component={Methodology} />
+        <Route path="/guides" component={Guides} />
         <Route path="/guides/getting-started" component={GettingStartedGuide} />
         <Route path="/guides/saas-financial-model" component={SaasModelGuide} />
         <Route path="/guides/financial-statements" component={FinancialStatementsGuide} />

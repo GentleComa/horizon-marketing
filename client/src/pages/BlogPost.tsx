@@ -319,6 +319,8 @@ const ARTICLES: Article[] = [
 <p>For most early-stage startups, the cash flow statement is the most important financial statement. It's the one that tells you whether you're going to run out of money before you reach profitability.</p>
 
 <p>Horizon's Model Guide visualizes this entire flow — from acquisition inputs through revenue, costs, and down to net income and cash position — so you can see exactly how your assumptions connect to your outcomes.</p>
+
+<p>If you want to go deeper on how the Income Statement, Balance Sheet, and Cash Flow Statement connect to each other — and what to look for in each one — read the <a href="/guides/financial-statements" style="color: #bb935b; text-decoration: underline;">Understanding Your Financial Statements</a> guide.</p>
     `.trim(),
   },
   {

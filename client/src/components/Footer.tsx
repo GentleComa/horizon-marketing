@@ -22,7 +22,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-white/60 leading-relaxed">
-              Educating, equipping, and elevating startup founders with the tools and knowledge they need to succeed.
+              Startup Anthology builds tools and resources for startup employees and founders — the people doing the work inside early-stage companies.
             </p>
             <p className="text-xs mt-3 italic" style={{ color: BRAND.gold }}>
               Educate. Equip. Elevate.
