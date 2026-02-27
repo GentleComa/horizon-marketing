@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { toRfc2822, buildRssXml } from "./rss";
+import { toRfc2822, buildRssXml, computeEtag } from "./rss";
+
+const BASE_DATE = new Date("2026-02-24T08:00:00Z");
+const OLDER_DATE = new Date("2026-02-21T08:00:00Z");
 
 const SAMPLE_POSTS = [
   {
@@ -9,7 +12,8 @@ const SAMPLE_POSTS = [
     category: "SaaS & Subscriptions",
     author: "Startup Anthology",
     publishedAt: "February 24, 2026",
-    createdAt: new Date("2026-02-24T08:00:00Z"),
+    createdAt: BASE_DATE,
+    updatedAt: BASE_DATE,
   },
   {
     slug: "marketplace-gmv-vs-revenue",
@@ -18,7 +22,8 @@ const SAMPLE_POSTS = [
     category: "Marketplace & Platforms",
     author: "Startup Anthology",
     publishedAt: "February 21, 2026",
-    createdAt: new Date("2026-02-21T08:00:00Z"),
+    createdAt: OLDER_DATE,
+    updatedAt: OLDER_DATE,
   },
 ];
 
@@ -35,6 +40,37 @@ describe("RSS feed", () => {
       const result = toRfc2822("not a date", fallback);
       expect(result).toContain("2026");
       expect(result).toBe(fallback.toUTCString());
+    });
+  });
+
+  describe("computeEtag", () => {
+    it("returns a quoted hex string", () => {
+      const etag = computeEtag(SAMPLE_POSTS);
+      expect(etag).toMatch(/^"[0-9a-f]{16}"$/);
+    });
+
+    it("returns the same ETag for identical inputs", () => {
+      expect(computeEtag(SAMPLE_POSTS)).toBe(computeEtag(SAMPLE_POSTS));
+    });
+
+    it("returns a different ETag when post count changes", () => {
+      const one = computeEtag([SAMPLE_POSTS[0]]);
+      const two = computeEtag(SAMPLE_POSTS);
+      expect(one).not.toBe(two);
+    });
+
+    it("returns a different ETag when updatedAt changes", () => {
+      const original = computeEtag(SAMPLE_POSTS);
+      const modified = computeEtag([
+        { ...SAMPLE_POSTS[0], updatedAt: new Date("2026-03-01T00:00:00Z") },
+        SAMPLE_POSTS[1],
+      ]);
+      expect(original).not.toBe(modified);
+    });
+
+    it("returns a stable ETag for an empty post list", () => {
+      const etag = computeEtag([]);
+      expect(etag).toMatch(/^"[0-9a-f]{16}"$/);
     });
   });
 
@@ -77,7 +113,6 @@ describe("RSS feed", () => {
     it("sets lastBuildDate from the first post when posts exist", () => {
       const xml = buildRssXml(SAMPLE_POSTS);
       expect(xml).toContain("<lastBuildDate>");
-      // Should contain the year from the first post
       expect(xml).toContain("2026");
     });
 

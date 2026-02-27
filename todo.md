@@ -412,3 +412,27 @@
 - [x] Only include published=1 posts, ordered by createdAt DESC
 - [x] Add graceful fallback if DB is unavailable
 - [x] Write vitest for RSS XML generation (11 tests passing)
+
+## Three Follow-Up Improvements (Feb 27, 2026)
+
+### What's New DB Migration
+- [x] Add changelog_entries table to drizzle/schema.ts and run db:push (already done in prior session)
+- [x] Add tRPC procedures: list (public), listAll/create/update/delete (already done)
+- [x] Update WhatsNew.tsx to fetch from DB (already done)
+- [x] Build ChangelogManager.tsx CMS page (already done)
+- [x] Add Changelog CMS to admin sidebar nav (already done)
+- [x] Register /admin/changelog route in App.tsx (already done)
+- [x] Seed existing hardcoded entries — DB already had 10 entries, seed script written for future use
+
+### RSS Feed Cache Headers
+- [x] Add Last-Modified header from most recent post updatedAt
+- [x] Add ETag header (SHA-1 of post count + latest updatedAt, 16 hex chars)
+- [x] Handle conditional GET (If-Modified-Since / If-None-Match) with 304 response
+- [x] 5 new vitest tests for computeEtag (total: 44 passing)
+
+### Blog CMS Slug Auto-Generator
+- [x] Auto-generate slug from title on title input change (when slug not manually edited)
+- [x] Allow manual override (once user edits slug directly, stop auto-updating)
+- [x] Show slug preview below the slug field with live URL preview
+- [x] "Reset to auto" button to restore auto-generated slug after manual edit
+- [x] Existing posts open with slug locked (no auto-overwrite)

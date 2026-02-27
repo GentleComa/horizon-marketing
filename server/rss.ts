@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { createHash } from "crypto";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "./db";
 import { blogPosts } from "../drizzle/schema";
@@ -25,6 +26,18 @@ export function toRfc2822(publishedAt: string, fallback: Date): string {
   return date.toUTCString();
 }
 
+/**
+ * Derive an ETag from the post count and the latest updatedAt timestamp.
+ * This changes whenever a post is added, edited, published, or deleted.
+ */
+export function computeEtag(posts: Array<{ updatedAt: Date }>): string {
+  const latest = posts.reduce<Date | null>((max, p) => {
+    return max === null || p.updatedAt > max ? p.updatedAt : max;
+  }, null);
+  const raw = `${posts.length}:${latest ? latest.getTime() : 0}`;
+  return `"${createHash("sha1").update(raw).digest("hex").slice(0, 16)}"`;
+}
+
 export function buildRssXml(
   posts: Array<{
     slug: string;
@@ -34,6 +47,7 @@ export function buildRssXml(
     author: string;
     publishedAt: string;
     createdAt: Date;
+    updatedAt: Date;
   }>
 ): string {
   const lastBuildDate =
@@ -76,10 +90,11 @@ ${items}
 }
 
 export function registerRssRoute(app: ReturnType<typeof Router>): void {
-  (app as any).get("/feed.xml", async (_req: any, res: any) => {
+  (app as any).get("/feed.xml", async (req: any, res: any) => {
     try {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
+
       const posts = await db
         .select({
           slug: blogPosts.slug,
@@ -89,15 +104,42 @@ export function registerRssRoute(app: ReturnType<typeof Router>): void {
           author: blogPosts.author,
           publishedAt: blogPosts.publishedAt,
           createdAt: blogPosts.createdAt,
+          updatedAt: blogPosts.updatedAt,
         })
         .from(blogPosts)
         .where(eq(blogPosts.published, 1))
         .orderBy(desc(blogPosts.createdAt));
 
+      // Derive cache validators from the data
+      const etag = computeEtag(posts);
+      const latestUpdated = posts.reduce<Date | null>((max, p) => {
+        return max === null || p.updatedAt > max ? p.updatedAt : max;
+      }, null);
+      const lastModified = (latestUpdated ?? new Date()).toUTCString();
+
+      // Conditional GET: return 304 if nothing has changed
+      const ifNoneMatch = req.headers["if-none-match"];
+      const ifModifiedSince = req.headers["if-modified-since"];
+
+      if (ifNoneMatch && ifNoneMatch === etag) {
+        res.status(304).end();
+        return;
+      }
+
+      if (!ifNoneMatch && ifModifiedSince) {
+        const clientDate = new Date(ifModifiedSince);
+        if (!isNaN(clientDate.getTime()) && latestUpdated && latestUpdated <= clientDate) {
+          res.status(304).end();
+          return;
+        }
+      }
+
       const xml = buildRssXml(posts);
 
       res.set("Content-Type", "application/rss+xml; charset=utf-8");
       res.set("Cache-Control", "public, max-age=3600");
+      res.set("ETag", etag);
+      res.set("Last-Modified", lastModified);
       res.send(xml);
     } catch (err) {
       console.error("[RSS] Failed to fetch posts from DB:", err);
