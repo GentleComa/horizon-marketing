@@ -2,7 +2,6 @@
  * Design: "Warm Precision" — Blog Hub
  * Brand: Startup Anthology only.
  */
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +9,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, LOGIN_URL } from "@/lib/constants";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const BLOG_POSTS = [
   {
@@ -55,12 +55,20 @@ const BLOG_POSTS = [
 ];
 
 export default function Blog() {
-  useEffect(() => {
-    document.title = "Blog - Startup Finance Insights | Startup Anthology";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Blog — Startup Finance Insights | Startup Anthology</title>
+        <meta name="description" content="Financial modeling tips, startup planning guides, and fundraising strategy from the Startup Anthology team. Written for startup employees and founders." />
+        <meta property="og:title" content="Blog — Startup Finance Insights | Startup Anthology" />
+        <meta property="og:description" content="Financial modeling tips, startup planning guides, and fundraising strategy from the Startup Anthology team." />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:url" content="https://startupanthology.com/blog" />
+        <meta property="og:site_name" content="Startup Anthology" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://startupanthology.com/blog" />
+      </Helmet>
       <Nav />
       <main className="pt-16">
 
@@ -68,10 +76,10 @@ export default function Blog() {
         <section className="py-24 lg:py-28">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-              The Horizon Blog
+              The Startup Anthology Blog
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Insights on financial modeling, startup planning, fundraising strategy, and building with confidence. Written for startup teams and founders.
+              Financial modeling tips, startup planning guides, and fundraising strategy. Written for startup employees and founders.
             </p>
           </div>
         </section>

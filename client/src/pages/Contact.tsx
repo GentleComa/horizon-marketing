@@ -3,12 +3,13 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * Now powered by backend tRPC with lead scoring, hCaptcha, and automations.
  */
-import { useState, useEffect, useRef, FormEvent } from "react";
+import { useState, useRef, FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, DEMO_URL } from "@/lib/constants";
 import { ArrowRight, Mail, MessageCircle, ExternalLink, Building2, Phone } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
@@ -27,10 +28,6 @@ const TOPICS = [
 type TopicValue = typeof TOPICS[number]["value"];
 
 export default function Contact() {
-  useEffect(() => {
-    document.title = "Contact Us - Get in Touch | Startup Anthology";
-  }, []);
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -80,6 +77,18 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Contact Startup Anthology — Questions, Demos & Partnerships</title>
+        <meta name="description" content="Get in touch with the Startup Anthology team. Request a demo of Horizon, ask a pricing question, or reach out about partnerships." />
+        <meta property="og:title" content="Contact Startup Anthology" />
+        <meta property="og:description" content="Get in touch with the Startup Anthology team. Request a demo of Horizon, ask a pricing question, or reach out about partnerships." />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:url" content="https://startupanthology.com/contact" />
+        <meta property="og:site_name" content="Startup Anthology" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://startupanthology.com/contact" />
+      </Helmet>
       <Nav />
       <main className="pt-16">
 
@@ -90,7 +99,7 @@ export default function Contact() {
               Get in Touch
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Have questions about Horizon or Startup Anthology? Want to see a live demo? We'd love to hear from you.
+              Questions about Horizon or Startup Anthology? Want to see a live demo? Reach out and we'll get back to you within one business day.
             </p>
           </div>
         </section>

@@ -13,7 +13,7 @@ import { IMAGES, BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
 import {
   Layers, ShoppingCart, Briefcase, Store, MapPin, Building, Home as HomeIcon, Target,
   BarChart3, TrendingUp, Shield, Brain, Wallet, GitCompare,
-  FileText, Users, Download, ArrowRight, CheckCircle2, Sparkles, HardHat,
+  FileText, Users, Download, ArrowRight, CheckCircle2, Sparkles, HardHat, Rocket, BarChart2,
 } from "lucide-react";
 
 const BUSINESS_TYPES = [
@@ -100,7 +100,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("digital");
 
   useEffect(() => {
-    document.title = "Startup Anthology - Financial Tools for Startups";
+    document.title = "Startup Anthology — Financial Modeling Software for Startups";
   }, []);
 
   return (
@@ -125,7 +125,7 @@ export default function Home() {
                   <span style={{ color: BRAND.gold }}>Elevate.</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Startup Anthology empowers startup employees and founders with the knowledge, tools, and resources to build successful companies. Horizon, our flagship financial forecasting platform, gives you the clarity to navigate your startup journey with confidence.
+                  Startup Anthology builds tools for startup employees and founders. Horizon is our flagship financial forecasting platform — purpose-built to replace fragile spreadsheets with a modeling environment that stays accurate as your business grows.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={LOGIN_URL}>
@@ -241,10 +241,10 @@ export default function Home() {
                 className="h-32 w-auto object-contain"
               />
               <h2 className="text-2xl sm:text-3xl font-bold max-w-2xl">
-                Empowering startup employees and founders with the knowledge, tools, and resources to build successful companies.
+                Built for startup employees and founders who want clearer financial understanding and better decisions.
               </h2>
               <p className="text-lg text-muted-foreground max-w-xl">
-                Startup Anthology is your partner in navigating the complex world of startup finance, equity, and growth.
+                Startup Anthology makes startup finance accessible, practical, and actionable — regardless of your financial background.
               </p>
             </div>
           </div>
@@ -413,11 +413,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── SOCIAL PROOF PLACEHOLDER ─── */}
-        <section className="py-16 border-y border-border/50">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <p className="text-sm text-muted-foreground/60 italic">
-              Social proof section — testimonials and company logos will appear here as they become available.
+        {/* ─── SUITE MENTION ─── */}
+        <section className="py-10 border-y border-border/50">
+          <div className="max-w-5xl mx-auto px-4 text-center">
+            <p className="text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <Rocket className="h-3.5 w-3.5 shrink-0" style={{ color: BRAND.gold }} />
+                <span>Horizon is part of the upcoming <span className="font-medium text-foreground">Startup Anthology Suite</span> — more tools coming soon.</span>
+              </span>
             </p>
           </div>
         </section>
@@ -441,7 +444,7 @@ export default function Home() {
               Ready to See Your Future?
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-              Take control of your financial destiny. Start building your forecast in minutes — no spreadsheet required.
+              Start building your financial model in minutes. No spreadsheet experience required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>

@@ -73,7 +73,7 @@ function FeatureGrid({ features, columns = 4 }: { features: Feature[]; columns?:
 
 export default function Features() {
   useEffect(() => {
-    document.title = "Horizon Features - Financial Modeling Tools for Startups";
+    document.title = "Horizon Features — Financial Modeling & Forecasting for Startups | Startup Anthology";
   }, []);
 
   return (
@@ -85,10 +85,10 @@ export default function Features() {
         <section className="py-24 lg:py-32">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-              Powerful Tools to Illuminate Your Financial Future
+              Every Tool You Need to Model Your Financial Future
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Horizon is more than a spreadsheet. It's a complete financial modeling and forecasting platform designed to give you clarity, control, and confidence.
+              Horizon is a purpose-built financial modeling platform for startup employees, founders, and operators. Nine business types. Full financial statements. AI-powered insights.
             </p>
           </div>
         </section>
@@ -125,7 +125,7 @@ export default function Features() {
                 <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Featured</p>
                 <h2 className="text-3xl font-bold mb-4">Scenario Planning: Prepare for Any Future</h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Don't just forecast one future — plan for three. Instantly see how changes in your assumptions impact your runway, cash flow, and profitability. Use simple multipliers to adjust traffic growth, conversion rates, churn, revenue, and expenses.
+                  Don't just forecast one future — plan for three. Instantly see how changes in your assumptions impact your runway, cash flow, and profitability. Use simple multipliers to adjust growth rates, churn, revenue, and expenses.
                 </p>
                 <p className="text-muted-foreground mb-8 leading-relaxed">
                   Make smarter strategic decisions. Understand your financial guardrails, identify key risks, and confidently answer the toughest questions from investors.
@@ -271,6 +271,9 @@ export default function Features() {
               <Link href="/methodology" className="underline" style={{ color: BRAND.gold }}>
                 Read our methodology report
               </Link>
+            </p>
+            <p className="text-xs text-muted-foreground/60 mt-3">
+              Horizon is part of the upcoming Startup Anthology Suite.
             </p>
           </div>
         </section>

@@ -42,7 +42,7 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export default function About() {
   useEffect(() => {
-    document.title = "About Startup Anthology - Empowering Startup Teams";
+    document.title = "About Startup Anthology — Financial Tools for Startup Employees & Founders";
   }, []);
 
   return (
@@ -102,7 +102,7 @@ export default function About() {
             <p className="text-sm font-medium uppercase tracking-wider mb-3" style={{ color: BRAND.gold }}>Our Flagship Product</p>
             <h2 className="text-3xl font-bold mb-6">Horizon by Startup Anthology</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Horizon is a financial modeling and forecasting platform purpose-built for startup employees, founders, and operators. It supports eight business types — from SaaS and E-Commerce to Land Development and Real Estate — with tailored revenue drivers, industry-specific KPIs, and smart defaults.
+              Horizon is a financial modeling and forecasting platform purpose-built for startup employees, founders, and operators. It supports nine business types — from SaaS and E-Commerce to Contractor/Construction and Real Estate — with tailored revenue drivers, industry-specific KPIs, and smart defaults.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
               We built Horizon because we saw too many startup teams struggling with financial planning. Complex spreadsheets break. Forecasts go stale. Teams can't align on the numbers. Horizon solves these problems by giving startup employees and founders a structured, intelligent environment to model their financial future.
@@ -113,6 +113,9 @@ export default function About() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Horizon is the first product in the upcoming <span className="font-medium text-foreground">Startup Anthology Suite</span>.
+            </p>
           </div>
         </section>
 

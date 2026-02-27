@@ -40,6 +40,7 @@ export const BUSINESS_TYPES = [
   { label: "E-Commerce", icon: "ShoppingCart" },
   { label: "Professional Services", icon: "Briefcase" },
   { label: "Marketplace", icon: "Store" },
+  { label: "Contractor/Construction", icon: "HardHat" },
   { label: "Land Development", icon: "MapPin" },
   { label: "Real Estate", icon: "Building" },
   { label: "Homestead Development", icon: "Home" },

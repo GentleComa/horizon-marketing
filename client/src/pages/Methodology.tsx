@@ -21,6 +21,12 @@ export default function Methodology() {
         <meta property="og:title" content="Methodology - Horizon Financial Health Score" />
         <meta property="og:description" content="Transparent documentation of Horizon's AI-powered Health Score methodology for startups." />
         <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:url" content="https://startupanthology.com/methodology" />
+        <meta property="og:site_name" content="Startup Anthology" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Methodology - Horizon Financial Health Score" />
+        <meta name="twitter:description" content="Transparent documentation of Horizon's AI-powered Health Score methodology for startups." />
         <link rel="canonical" href="https://startupanthology.com/methodology" />
       </Helmet>
       <Nav />
@@ -36,7 +42,7 @@ export default function Methodology() {
               How We Score Your Financial Health
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              A look inside the AI-powered methodology behind Horizon's Health Score — built to give startups honest, actionable financial insight.
+              The AI-powered methodology behind Horizon's Health Score — documented openly so you know exactly how your financial data gets evaluated.
             </p>
           </div>
         </section>

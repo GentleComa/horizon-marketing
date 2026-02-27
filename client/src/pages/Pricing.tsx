@@ -21,7 +21,7 @@ const PLANS = [
     name: "Free",
     monthly: 0,
     annual: 0,
-    tagline: "Perfect for exploring your first model.",
+    tagline: "Explore your first financial model at no cost.",
     features: [
       "1 financial model",
       "Income Statement & Cash Flow",
@@ -39,7 +39,7 @@ const PLANS = [
     name: "Pro",
     monthly: 25,
     annual: 22.50,
-    tagline: "For growing teams and multiple projects.",
+    tagline: "For founders and operators running multiple models.",
     features: [
       "Unlimited financial models",
       "All 9 business types",
@@ -59,7 +59,7 @@ const PLANS = [
     name: "Premium",
     monthly: 50,
     annual: 45,
-    tagline: "Enhanced AI for deeper insights.",
+    tagline: "Deeper AI analysis for teams that need more.",
     features: [
       "Everything in Pro",
       "Enhanced AI financial insights",
@@ -151,7 +151,7 @@ export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   useEffect(() => {
-    document.title = "Horizon Pricing - Transparent Plans for Every Stage";
+    document.title = "Horizon Pricing — Financial Modeling Plans for Startups | Startup Anthology";
   }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -253,7 +253,8 @@ export default function Pricing() {
             </div>
 
             {/* Add-on */}
-            <div className="mt-8 p-6 rounded-xl border-2 shadow-lg" style={{ borderColor: BRAND.gold, backgroundColor: `${BRAND.gold}15` }}>
+            <p className="text-xs text-muted-foreground/60 text-center mt-6 mb-3">Forecaster Pro is part of the upcoming Startup Anthology Suite.</p>
+            <div className="mt-0 p-6 rounded-xl border-2 shadow-lg" style={{ borderColor: BRAND.gold, backgroundColor: `${BRAND.gold}15` }}>
               <div className="flex flex-col md:flex-row gap-6">
                 <div className="flex items-start gap-4 md:w-1/2">
                   <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>

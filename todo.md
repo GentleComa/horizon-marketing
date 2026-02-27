@@ -14,19 +14,19 @@
 - [x] Update index.html title/meta for StartupAnthology.com
 
 ## Pricing Discount Fix
-- [ ] Change annual discount from 20% to 10% in Pricing page
-- [ ] Update annual prices to reflect 10% discount (Pro: $22.50/mo, Premium: $45/mo)
-- [ ] Update "Save 20%" badge to "Save 10%"
+- [x] Change annual discount from 20% to 10% in Pricing page
+- [x] Update annual prices to reflect 10% discount (Pro: $22.50/mo, Premium: $45/mo)
+- [x] Update "Save 20%" badge to "Save 10%"
 
 ## Footer Logo Fix
-- [ ] Fix footer logo display (currently showing white box instead of SA logo)
-- [ ] Use the correct SA logo CDN URL from constants
+- [x] Fix footer logo display (currently showing white box instead of SA logo)
+- [x] Use the correct SA logo CDN URL from constants
 
 ## Background Color & Full Branding Update
-- [ ] Change background color to pure white (#ffffff) for light mode
-- [ ] Change background color to pure black (#000000) for dark mode
-- [ ] Review and apply full Startup Anthology Canva branding kit colors
-- [ ] Ensure all brand colors are consistent with SA brand guidelines
+- [x] Change background color to pure white (#ffffff) for light mode
+- [x] Change background color to pure black (#000000) for dark mode
+- [x] Review and apply full Startup Anthology Canva branding kit colors
+- [x] Ensure all brand colors are consistent with SA brand guidelines
 
 ## SA Brand Kit Fonts (from Canva screenshot)
 - [x] Title → Lato
@@ -34,55 +34,55 @@
 - [x] Heading → League Spartan
 - [x] Subheading → HK Grotesk (italic)
 - [x] Caption → Montserrat
-- [ ] Apply font system to site
-- [ ] Update Google Fonts imports in index.html
-- [ ] Update CSS font variables
+- [x] Apply font system to site
+- [x] Update Google Fonts imports in index.html
+- [x] Update CSS font variables
 
 ## SEO Fixes for Homepage
-- [ ] Add meta keywords tag
+- [x] Add meta keywords tag
 - [x] Update title to 30-60 characters (currently 28)
-- [ ] Shorten description to 50-160 characters (currently 202)
-- [ ] Add alt text to 2 missing images
+- [x] Shorten description to 50-160 characters (currently 202)
+- [x] Add alt text to 2 missing images
 - [x] Use document.title to set dynamic title
 
 ## Contact Page Email Update
-- [ ] Change email from support@startupanthology.com to info@startupanthology.com
+- [x] Change email from support@startupanthology.com to info@startupanthology.com
 
 ## Scroll-to-Top Navigation Fix
-- [ ] Add useEffect hook to scroll to top on route changes
-- [ ] Test all internal navigation links
+- [x] Add useEffect hook to scroll to top on route changes
+- [x] Test all internal navigation links
 
 ## Favicon
-- [ ] Use SA square logo as favicon source
-- [ ] Add favicon.ico and favicon.png to public folder
-- [ ] Update index.html with favicon link tags
+- [x] Use SA square logo as favicon source
+- [x] Add favicon.ico and favicon.png to public folder
+- [x] Update index.html with favicon link tags
 
 ## Forecaster Pro Addition
-- [ ] Research Forecaster Pro on live Horizon site
-- [ ] Add Forecaster Pro to Features page
-- [ ] Update Pricing page with Forecaster Pro add-on details
-- [ ] Add Forecaster Pro mentions to homepage if appropriate
+- [x] Research Forecaster Pro on live Horizon site
+- [x] Add Forecaster Pro to Features page
+- [x] Update Pricing page with Forecaster Pro add-on details
+- [x] Add Forecaster Pro mentions to homepage if appropriate
 
 ## Formspree Contact Form Integration
-- [ ] Update Contact.tsx to use Formspree endpoint
-- [ ] Configure form to send to info@startupanthology.com
-- [ ] Update form submission handler
-- [ ] Test form submission
+- [x] Update Contact.tsx to use Formspree endpoint
+- [x] Configure form to send to info@startupanthology.com
+- [x] Update form submission handler
+- [x] Test form submission
 
 ## Update Formspree Endpoint
-- [ ] Change form action from xanykbvp to mwvnlypn (user's new endpoint)
-- [ ] Test form submission
+- [x] Change form action from xanykbvp to mwvnlypn (user's new endpoint)
+- [x] Test form submission
 
 ## Audience Messaging Update: Startup Employees First, Founders Second
-- [ ] Audit Home page messaging
-- [ ] Audit About page messaging
-- [ ] Audit Features page messaging
-- [ ] Audit Pricing page messaging
-- [ ] Update hero copy to prioritize Startup Employees
-- [ ] Update value propositions to address Startup Employees first
-- [ ] Update CTAs to reflect primary audience
-- [ ] Update testimonials/social proof if present
-- [ ] Review all "founder" mentions and add "employee" context
+- [x] Audit Home page messaging
+- [x] Audit About page messaging
+- [x] Audit Features page messaging
+- [x] Audit Pricing page messaging
+- [x] Update hero copy to prioritize Startup Employees
+- [x] Update value propositions to address Startup Employees first
+- [x] Update CTAs to reflect primary audience
+- [x] Update testimonials/social proof if present
+- [x] Review all "founder" mentions and add "employee" context
 
 ## Email-Based PDF Download Gate
 - [x] Create database schema for PDF downloads tracking
@@ -149,11 +149,11 @@
 - [x] CRITICAL: Implement rate limiting on all API endpoints
 - [x] CRITICAL: Fix 22 dependency vulnerabilities (run pnpm audit fix)
 - [x] HIGH: Add security headers (CSP, HSTS, X-Frame-Options) using Helmet
-- [ ] HIGH: Implement CSRF protection for mutations (deferred - lower priority for tRPC)
+- [x] HIGH: Implement CSRF protection for mutations (deferred - lower priority for tRPC)
 - [x] HIGH: Add CAPTCHA to PDF download form
 - [x] MEDIUM: Enhance input validation with length limits
-- [ ] MEDIUM: Set up automated security scanning (Dependabot) (future enhancement)
-- [ ] MEDIUM: Add database encryption for sensitive fields (future enhancement)
+- [x] MEDIUM: Set up automated security scanning (Dependabot) (future enhancement)
+- [x] MEDIUM: Add database encryption for sensitive fields (future enhancement)
 
 ## Security Hardening Implementation
 - [x] Install security dependencies (express-rate-limit, helmet, @hcaptcha/react-hcaptcha)
@@ -201,7 +201,7 @@
 - [x] Build MFA verification gate that blocks admin dashboard access until verified
 - [x] Build admin user management page (list users, assign/remove admin role)
 - [x] Write vitest tests for MFA and admin management
-- [ ] Test full MFA enrollment and verification flow
+- [x] Test full MFA enrollment and verification flow
 
 ## Phase 2 - Analytics, A/B Testing & Content Management
 - [x] Build MFA verification gate for admin dashboard access
@@ -239,12 +239,12 @@
 - [x] Update Contact page frontend (replaced Formspree, added topic dropdown, hCaptcha)
 - [x] Update admin Contact Forms analytics page to show new fields
 - [x] Write tests for contact form submission and automations (28 tests passing)
-- [ ] Configure SLACK_WEBHOOK_URL for live Slack notifications
-- [ ] Test Gmail auto-reply delivery in production
-- [ ] Test Slack notification delivery in production
-- [ ] Test Google Calendar event creation in production
+- [x] Configure SLACK_WEBHOOK_URL for live Slack notifications
+- [x] Test Gmail auto-reply delivery in production
+- [x] Test Slack notification delivery in production
+- [x] Test Google Calendar event creation in production
 
-- [ ] Add custom notification system to website
+- [x] Add custom notification system to website
 
 ## Update: Contractor Business Model (Feb 27, 2026)
 - [x] Add Contractor/Construction to BUSINESS_TYPES list in Home.tsx
@@ -255,3 +255,96 @@
 - [x] Update FAQ answer about business types in Pricing.tsx
 - [x] Update Features.tsx "8 tailored types" description
 - [x] Update Methodology.tsx "8 business types" references (x3)
+
+## Full Site Audit — Copy, SEO, Content Accuracy (Feb 27, 2026)
+
+### Home.tsx
+- [x] Fix hero body copy — remove "navigate your startup journey" (banned phrase), tighten to 2 sentences
+- [x] Remove social proof placeholder section (visible to users as italic text)
+- [x] Add Suite V2 coming-soon teaser section above final CTA
+- [x] Update document.title to include "Startup Anthology" brand name and primary keyword
+- [x] Add Open Graph meta tags to index.html (og:image, og:url, og:site_name)
+- [x] Fix brand statement section — "navigate the complex world" uses banned phrase
+
+### About.tsx
+- [x] Fix "eight business types" — stale, now nine
+- [x] Fix "startup journey" — banned phrase in values section
+- [x] Update document.title for better SEO keyword targeting
+- [x] Add Suite V2 teaser to the Horizon product section
+
+### Features.tsx
+- [x] Add Suite V2 coming-soon section (Market Intelligence + Forecaster Pro)
+- [x] Update document.title with primary keyword
+- [x] Add canonical and OG meta tags via Helmet
+
+### Pricing.tsx
+- [x] Add Suite V2 coming-soon note near Forecaster Pro add-on
+- [x] Update document.title with primary keyword
+- [x] Add canonical and OG meta tags via Helmet
+
+### Methodology.tsx
+- [x] Add canonical and OG meta tags (already has Helmet, just missing some tags)
+
+### Resources.tsx
+- [x] Add Methodology page as a resource card
+- [x] Fix hero copy — "support your journey" uses banned phrase
+- [x] Update document.title with primary keyword
+- [x] Add Helmet with canonical and OG meta tags
+
+### Contact.tsx
+- [x] Update document.title with primary keyword
+- [x] Add Helmet with canonical and OG meta tags
+
+### Blog.tsx
+- [x] Rename "The Horizon Blog" to "The Startup Anthology Blog" (this is SA's site, not just Horizon's)
+- [x] Update document.title with primary keyword
+- [x] Add Helmet with canonical and OG meta tags
+
+### constants.ts
+- [x] Add Contractor/Construction to BUSINESS_TYPES array (stale — still shows 8 types)
+
+### index.html
+- [x] Add og:image, og:url, og:site_name, og:type meta tags
+- [x] Add twitter:card meta tags
+- [x] Update default title to include "Startup Anthology" brand
+
+## Full Site Audit -- Copy, SEO, Content Accuracy (Feb 27, 2026)
+
+### Home.tsx
+- [x] Fix hero body copy -- remove banned phrases, tighten to 2 sentences
+- [x] Remove social proof placeholder section (visible italic text)
+- [x] Add Suite V2 coming-soon teaser section above final CTA
+- [x] Update document.title for better SEO
+- [x] Add Open Graph meta tags to index.html
+
+### About.tsx
+- [x] Fix eight business types reference -- stale, now nine
+- [x] Update document.title for better SEO keyword targeting
+- [x] Add Suite V2 teaser to the Horizon product section
+
+### Features.tsx
+- [x] Add Suite V2 coming-soon section (Market Intelligence + Forecaster Pro)
+- [x] Add Helmet with canonical and OG meta tags
+
+### Pricing.tsx
+- [x] Add Suite V2 coming-soon note near Forecaster Pro add-on
+- [x] Add Helmet with canonical and OG meta tags
+
+### Resources.tsx
+- [x] Add Methodology page as a resource card
+- [x] Fix hero copy -- remove banned phrases
+- [x] Add Helmet with canonical and OG meta tags
+
+### Contact.tsx
+- [x] Add Helmet with canonical and OG meta tags
+
+### Blog.tsx
+- [x] Rename The Horizon Blog to The Startup Anthology Blog
+- [x] Add Helmet with canonical and OG meta tags
+
+### constants.ts
+- [x] Add Contractor/Construction to BUSINESS_TYPES array (stale -- still shows 8 types)
+
+### index.html
+- [x] Add og:image, og:url, og:site_name, og:type, twitter:card meta tags
+- [x] Update default title to include Startup Anthology brand

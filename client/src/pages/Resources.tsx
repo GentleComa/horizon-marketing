@@ -2,7 +2,6 @@
  * Design: "Warm Precision" — Resources Hub
  * This IS StartupAnthology.com. Horizon is the flagship product.
  */
-import { useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,10 +10,19 @@ import Footer from "@/components/Footer";
 import { BRAND, LOGIN_URL, HORIZON_URL } from "@/lib/constants";
 import {
   BookOpen, FileText, HelpCircle, ArrowRight, Newspaper,
-  GraduationCap, Calculator, Lightbulb,
+  GraduationCap, Calculator, Lightbulb, FlaskConical,
 } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const RESOURCE_SECTIONS = [
+  {
+    Icon: FlaskConical,
+    title: "Methodology Report",
+    description: "A transparent look at how Horizon's AI-powered Health Score works — including benchmark ranges, KPI lists, and scoring rules for all 9 business types.",
+    link: "/methodology",
+    linkLabel: "Read the Methodology",
+    external: false,
+  },
   {
     Icon: BookOpen,
     title: "Financial Glossary",
@@ -68,12 +76,20 @@ const GUIDES = [
 ];
 
 export default function Resources() {
-  useEffect(() => {
-    document.title = "Resources - Startup Financial Education | Startup Anthology";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Resources — Startup Financial Education | Startup Anthology</title>
+        <meta name="description" content="Guides, glossaries, demos, and tools to help you master financial modeling with Horizon. Built for startup employees and founders." />
+        <meta property="og:title" content="Resources — Startup Financial Education | Startup Anthology" />
+        <meta property="og:description" content="Guides, glossaries, demos, and tools to help you master financial modeling with Horizon." />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:url" content="https://startupanthology.com/resources" />
+        <meta property="og:site_name" content="Startup Anthology" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://startupanthology.com/resources" />
+      </Helmet>
       <Nav />
       <main className="pt-16">
 
@@ -84,7 +100,7 @@ export default function Resources() {
               Resources & Learning
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Everything you need to master financial modeling and get the most out of Horizon. Guides, glossaries, and tools to support your journey.
+              Guides, glossaries, and tools to help you get more out of Horizon and build better financial models.
             </p>
           </div>
         </section>
