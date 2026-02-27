@@ -348,3 +348,8 @@
 ### index.html
 - [x] Add og:image, og:url, og:site_name, og:type, twitter:card meta tags
 - [x] Update default title to include Startup Anthology brand
+
+## Blog Improvements Round 2
+- [x] Wire related articles in BlogPost.tsx to show same-category posts
+- [x] Add Latest Articles section to Resources page
+- [x] Add RSS feed endpoint and link it in index.html

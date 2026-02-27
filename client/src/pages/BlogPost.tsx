@@ -543,6 +543,11 @@ export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = ARTICLES.find((a) => a.slug === slug);
 
+  // Same-category related articles (exclude current post, max 3)
+  const related = post
+    ? ARTICLES.filter((a) => a.slug !== slug && a.category === post.category).slice(0, 3)
+    : [];
+
   if (!post) {
     return (
       <div className="min-h-screen bg-background">
@@ -641,6 +646,33 @@ export default function BlogPost() {
             />
           </div>
         </section>
+
+        {/* Related Articles */}
+        {related.length > 0 && (
+          <section className="py-16 border-t border-border/50">
+            <div className="max-w-2xl mx-auto px-4">
+              <h2 className="text-lg font-bold mb-6">More in {post!.category}</h2>
+              <div className="space-y-4">
+                {related.map((r) => (
+                  <div key={r.slug} className="flex items-start justify-between gap-4">
+                    <div className="flex-1 min-w-0">
+                      <Link href={`/blog/${r.slug}`}>
+                        <span className="font-medium text-sm hover:underline cursor-pointer" style={{ color: BRAND.gold }}>
+                          {r.title}
+                        </span>
+                      </Link>
+                      <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{r.excerpt}</p>
+                    </div>
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
+                      <Clock className="h-3 w-3" />
+                      {r.readTime}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <section className="py-16 bg-secondary/30">

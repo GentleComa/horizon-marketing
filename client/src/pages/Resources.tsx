@@ -10,9 +10,44 @@ import Footer from "@/components/Footer";
 import { BRAND, LOGIN_URL, HORIZON_URL } from "@/lib/constants";
 import {
   BookOpen, FileText, HelpCircle, ArrowRight, Newspaper,
-  GraduationCap, Calculator, Lightbulb, FlaskConical,
+  GraduationCap, Calculator, Lightbulb, FlaskConical, Calendar, Clock,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+
+const LATEST_POSTS = [
+  {
+    slug: "saas-runway-bank-balance-trap",
+    title: "SaaS Runway: The Bank Balance Trap",
+    excerpt: "Your bank balance is not your runway. Here's the difference — and why it matters when you're making hiring decisions.",
+    category: "SaaS & Subscriptions",
+    date: "February 24, 2026",
+    readTime: "5 min read",
+  },
+  {
+    slug: "marketplace-gmv-vs-revenue",
+    title: "Marketplace Dynamics: GMV vs. Revenue",
+    excerpt: "GMV is not revenue. If you're building a marketplace, this distinction will come up in every investor conversation you have.",
+    category: "Marketplace & Platforms",
+    date: "February 21, 2026",
+    readTime: "5 min read",
+  },
+  {
+    slug: "service-business-cash-flow-gaps",
+    title: "Managing Cash Flow Gaps in a Service Business",
+    excerpt: "Service businesses spend money before clients pay. Here's how to model that timing gap — and avoid running out of cash while technically profitable.",
+    category: "Services & Consulting",
+    date: "February 19, 2026",
+    readTime: "5 min read",
+  },
+  {
+    slug: "scenario-planning-guide",
+    title: "Best Case, Worst Case: How to Build Scenarios",
+    excerpt: "A financial model isn't a prediction. It's a tool for stress-testing your assumptions. Here's how to set up optimistic, base, and pessimistic scenarios in Horizon.",
+    category: "Strategy",
+    date: "February 17, 2026",
+    readTime: "5 min read",
+  },
+];
 
 const RESOURCE_SECTIONS = [
   {
@@ -155,6 +190,62 @@ export default function Resources() {
                   <p className="text-xs text-muted-foreground/60 mt-3 italic">Coming soon</p>
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Latest Articles */}
+        <section className="py-20">
+          <div className="max-w-5xl mx-auto px-4">
+            <div className="flex items-center justify-between mb-10">
+              <div>
+                <h2 className="text-3xl font-bold mb-2">Latest from the Blog</h2>
+                <p className="text-muted-foreground">Recent articles on startup finance, modeling, and strategy.</p>
+              </div>
+              <Link href="/blog">
+                <Button variant="outline" size="sm" className="border-border hidden sm:flex">
+                  All Articles
+                  <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                </Button>
+              </Link>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {LATEST_POSTS.map((post) => (
+                <div key={post.slug} className="border border-border/60 rounded-xl p-5 bg-card shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    <span
+                      className="text-xs font-medium px-2.5 py-1 rounded-full"
+                      style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+                    >
+                      {post.category}
+                    </span>
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Calendar className="h-3 w-3" />
+                      {post.date}
+                    </div>
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {post.readTime}
+                    </div>
+                  </div>
+                  <h3 className="font-semibold text-base mb-1.5 font-serif">{post.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{post.excerpt}</p>
+                  <Link href={`/blog/${post.slug}`}>
+                    <Button variant="ghost" size="sm" className="p-0 h-auto hover:bg-transparent text-sm" style={{ color: BRAND.gold }}>
+                      Read Article
+                      <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                    </Button>
+                  </Link>
+                </div>
+              ))}
+            </div>
+            <div className="text-center mt-8 sm:hidden">
+              <Link href="/blog">
+                <Button variant="outline" size="sm" className="border-border">
+                  All Articles
+                  <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                </Button>
+              </Link>
             </div>
           </div>
         </section>

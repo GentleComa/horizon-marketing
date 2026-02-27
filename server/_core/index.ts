@@ -5,6 +5,7 @@ import net from "net";
 import helmet from "helmet";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
+import { registerRssRoute } from "../rss";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -104,6 +105,8 @@ async function startServer() {
   // OAuth callback under /api/oauth/callback with rate limiting
   app.use('/api/oauth', authLimiter);
   registerOAuthRoutes(app);
+  // RSS feed
+  registerRssRoute(app as any);
   
   // tRPC API with rate limiting
   app.use(
