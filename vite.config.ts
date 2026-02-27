@@ -1,4 +1,5 @@
 import { jsxLocPlugin } from "@builder.io/vite-plugin-jsx-loc";
+import { VitePWA } from "vite-plugin-pwa";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
@@ -150,7 +151,104 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+const plugins = [
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  vitePluginManusRuntime(),
+  vitePluginManusDebugCollector(),
+  VitePWA({
+    registerType: "autoUpdate",
+    includeAssets: ["favicon.ico", "apple-touch-icon.png", "pwa-icon-192.png", "pwa-icon-512.png"],
+    manifest: {
+      name: "Startup Anthology",
+      short_name: "SA",
+      description: "Financial modeling tools and resources for startup employees and founders.",
+      theme_color: "#bb935b",
+      background_color: "#ffffff",
+      display: "standalone",
+      orientation: "portrait-primary",
+      scope: "/",
+      start_url: "/",
+      icons: [
+        {
+          src: "/pwa-icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/pwa-icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
+        },
+        {
+          src: "/pwa-icon-maskable-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
+        },
+      ],
+    },
+    workbox: {
+      // Cache static assets (JS, CSS, fonts, images) with cache-first strategy
+      runtimeCaching: [
+        {
+          urlPattern: /\.(?:js|css|woff2?|ttf|otf|eot)$/i,
+          handler: "CacheFirst",
+          options: {
+            cacheName: "static-assets",
+            expiration: {
+              maxEntries: 100,
+              maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+            },
+          },
+        },
+        {
+          urlPattern: /\.(?:png|jpg|jpeg|gif|svg|ico|webp)$/i,
+          handler: "CacheFirst",
+          options: {
+            cacheName: "images",
+            expiration: {
+              maxEntries: 60,
+              maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+            },
+          },
+        },
+        {
+          // HTML pages — stale-while-revalidate so content stays fresh
+          urlPattern: /^\/(?!api\/).*/,
+          handler: "StaleWhileRevalidate",
+          options: {
+            cacheName: "pages",
+            expiration: {
+              maxEntries: 50,
+              maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
+            },
+          },
+        },
+        {
+          // External CDN assets (logos, images from manuscdn.com)
+          urlPattern: /^https:\/\/files\.manuscdn\.com\/.*/i,
+          handler: "CacheFirst",
+          options: {
+            cacheName: "cdn-assets",
+            expiration: {
+              maxEntries: 40,
+              maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
+            },
+          },
+        },
+      ],
+      // Pre-cache all app shell assets
+      globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+    },
+    devOptions: {
+      enabled: false, // Disable in dev to avoid conflicts with HMR
+    },
+  }),
+];
 
 export default defineConfig({
   plugins,

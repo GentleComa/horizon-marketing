@@ -360,3 +360,11 @@
 - [x] Fix footer copy to prioritize startup employees over founders
 - [x] Create /guides index page
 - [x] Add cross-link from Cash Flow vs. Profit blog article to Financial Statements guide
+
+## PWA Implementation
+- [x] Generate PWA icons (192x192, 512x512, maskable) from existing logo
+- [x] Install vite-plugin-pwa
+- [x] Configure web app manifest (name, colors, icons, display mode)
+- [x] Configure Workbox caching strategy (cache-first assets, stale-while-revalidate pages)
+- [x] Add install prompt UI component
+- [x] Wire install prompt into App.tsx

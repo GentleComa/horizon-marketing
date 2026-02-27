@@ -20,6 +20,7 @@ import SaasModelGuide from "./pages/SaasModelGuide";
 import FinancialStatementsGuide from "./pages/FinancialStatementsGuide";
 import Guides from "./pages/Guides";
 import { Loader2 } from "lucide-react";
+import PWAInstallPrompt from "./components/PWAInstallPrompt";
 
 // Lazy load admin pages
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
@@ -140,6 +141,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <PWAInstallPrompt />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
