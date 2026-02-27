@@ -391,3 +391,17 @@
 - [ ] Build admin help/documentation page (A/B testing, content management, user management)
 - [ ] Add help page to admin sidebar nav
 - [ ] Seed existing changelog entries into database
+
+## Round 3 Improvements + Security Audit (Feb 27, 2026)
+- [x] Add Newsletter nav item to admin sidebar (AdminDashboardLayout.tsx)
+- [x] Add type filter pills (New/Improved/Fix) to What's New page
+- [x] Migrate blog posts to database with admin CMS
+- [x] Run full security audit and fix all findings
+- [x] XSS: Add DOMPurify sanitization to BlogPost.tsx
+- [x] DoS: Reduce body parser limit from 50mb to 1mb
+- [x] Input validation: Add length/range limits to trackPageView and updateTimeOnPage
+- [x] Dependency: qs patched via pnpm override (6.13.0 -> 6.15.0, CVE high)
+- [x] Dependency: axios updated to 1.13.6 (CVE high)
+- [x] Dependency: fast-xml-parser patched via pnpm override (CVE moderate)
+- [x] Dependency: lodash-es patched via pnpm override (CVE moderate)
+- [x] Runtime audit result: 0 known vulnerabilities in production dependencies

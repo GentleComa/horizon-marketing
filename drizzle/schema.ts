@@ -202,3 +202,26 @@ export const changelogEntries = mysqlTable("changelog_entries", {
 });
 export type ChangelogEntry = typeof changelogEntries.$inferSelect;
 export type InsertChangelogEntry = typeof changelogEntries.$inferInsert;
+
+/**
+ * Blog posts table
+ * Stores all blog articles — managed from the admin dashboard
+ * Replaces the hardcoded ARTICLES array in BlogPost.tsx
+ */
+export const blogPosts = mysqlTable("blog_posts", {
+  id: int("id").autoincrement().primaryKey(),
+  slug: varchar("slug", { length: 255 }).notNull().unique(),
+  title: varchar("title", { length: 500 }).notNull(),
+  excerpt: text("excerpt").notNull(),
+  category: varchar("category", { length: 100 }).notNull(),
+  author: varchar("author", { length: 255 }).default("Startup Anthology").notNull(),
+  content: text("content").notNull(),
+  readTime: varchar("readTime", { length: 50 }).default("5 min read").notNull(),
+  publishedAt: varchar("publishedAt", { length: 50 }).notNull(), // e.g. "February 24, 2026"
+  published: int("published").default(1).notNull(), // 0 = draft, 1 = published
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type BlogPost = typeof blogPosts.$inferSelect;
+export type InsertBlogPost = typeof blogPosts.$inferInsert;

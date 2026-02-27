@@ -99,9 +99,9 @@ async function startServer() {
     },
   }));
   
-  // Configure body parser with larger size limit for file uploads
-  app.use(express.json({ limit: "50mb" }));
-  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  // Body parser — 1mb is sufficient for a marketing site (no file uploads via JSON)
+  app.use(express.json({ limit: "1mb" }));
+  app.use(express.urlencoded({ limit: "1mb", extended: true }));
   // OAuth callback under /api/oauth/callback with rate limiting
   app.use('/api/oauth', authLimiter);
   registerOAuthRoutes(app);

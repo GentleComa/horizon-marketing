@@ -152,6 +152,7 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
     { href: "/admin/users", icon: Users, label: "Users", section: "Management" },
     { href: "/admin/mfa", icon: Shield, label: "MFA Settings", section: "Security" },
     { href: "/admin/changelog", icon: Newspaper, label: "Changelog", section: "Content" },
+    { href: "/admin/blog", icon: Rss, label: "Blog CMS", section: "Content" },
     { href: "/admin/help", icon: HelpCircle, label: "Help & Docs", section: "Content" },
   ];
 

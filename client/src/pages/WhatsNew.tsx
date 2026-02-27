@@ -11,8 +11,10 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
+import { useState } from "react";
 
 type ChangeType = "new" | "improved" | "fix";
+type FilterType = ChangeType | "all";
 
 const TYPE_CONFIG: Record<ChangeType, { label: string; bg: string; text: string }> = {
   new: { label: "New", bg: "#bb935b18", text: "#bb935b" },
@@ -20,11 +22,24 @@ const TYPE_CONFIG: Record<ChangeType, { label: string; bg: string; text: string 
   fix: { label: "Fix", bg: "#22c55e18", text: "#22c55e" },
 };
 
+const FILTER_OPTIONS: { key: FilterType; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "new", label: "New" },
+  { key: "improved", label: "Improved" },
+  { key: "fix", label: "Fix" },
+];
+
 export default function WhatsNew() {
   const { data: entries = [], isLoading } = trpc.changelog.list.useQuery();
+  const [activeFilter, setActiveFilter] = useState<FilterType>("all");
+
+  // Filter entries by type before grouping
+  const filteredEntries = activeFilter === "all"
+    ? entries
+    : entries.filter(e => e.type === activeFilter);
 
   // Group entries by version, preserving insertion order (latest first)
-  const grouped = entries.reduce<Record<string, { version: string; date: string; items: typeof entries }>>((acc, entry) => {
+  const grouped = filteredEntries.reduce<Record<string, { version: string; date: string; items: typeof entries }>>((acc, entry) => {
     if (!acc[entry.version]) {
       acc[entry.version] = { version: entry.version, date: entry.date, items: [] };
     }
@@ -34,6 +49,16 @@ export default function WhatsNew() {
 
   // Sort versions: latest first (by first entry's createdAt, descending)
   const releases = Object.values(grouped).reverse();
+
+  // Count entries per type for badge counts
+  const typeCounts = entries.reduce<Record<FilterType, number>>(
+    (acc, e) => {
+      acc[e.type as ChangeType] = (acc[e.type as ChangeType] || 0) + 1;
+      acc.all = (acc.all || 0) + 1;
+      return acc;
+    },
+    { all: 0, new: 0, improved: 0, fix: 0 }
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -62,6 +87,41 @@ export default function WhatsNew() {
           </div>
         </section>
 
+        {/* Filter Pills */}
+        <section className="py-6 border-b border-border/50 bg-secondary/20">
+          <div className="max-w-3xl mx-auto px-4">
+            <div className="flex flex-wrap gap-2">
+              {FILTER_OPTIONS.map(({ key, label }) => {
+                const isActive = activeFilter === key;
+                const count = typeCounts[key] || 0;
+                return (
+                  <button
+                    key={key}
+                    onClick={() => setActiveFilter(key)}
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border ${
+                      isActive
+                        ? "border-transparent text-white shadow-sm"
+                        : "border-border/60 bg-card text-muted-foreground hover:text-foreground hover:border-border"
+                    }`}
+                    style={isActive ? { backgroundColor: BRAND.gold, borderColor: BRAND.gold } : undefined}
+                  >
+                    {label}
+                    {count > 0 && (
+                      <span
+                        className={`text-xs px-1.5 py-0.5 rounded-full font-semibold ${
+                          isActive ? "bg-white/20 text-white" : "bg-secondary text-muted-foreground"
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* Releases */}
         <section className="py-16">
           <div className="max-w-3xl mx-auto px-4">
@@ -83,7 +143,20 @@ export default function WhatsNew() {
                 ))}
               </div>
             ) : releases.length === 0 ? (
-              <p className="text-muted-foreground text-center py-12">No updates yet.</p>
+              <div className="text-center py-16">
+                <p className="text-muted-foreground text-lg mb-3">
+                  No {activeFilter !== "all" ? `"${activeFilter}" ` : ""}entries yet.
+                </p>
+                {activeFilter !== "all" && (
+                  <button
+                    onClick={() => setActiveFilter("all")}
+                    className="text-sm font-medium underline underline-offset-4"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Clear filter
+                  </button>
+                )}
+              </div>
             ) : (
               <div className="space-y-12">
                 {releases.map((release, i) => (

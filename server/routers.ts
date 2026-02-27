@@ -388,12 +388,12 @@ export const appRouter = router({
     trackPageView: publicProcedure
       .input(
         z.object({
-          sessionId: z.string(),
-          path: z.string(),
-          referrer: z.string().optional(),
-          userAgent: z.string().optional(),
-          experimentId: z.number().optional(),
-          variantId: z.number().optional(),
+          sessionId: z.string().max(128),
+          path: z.string().max(2048),
+          referrer: z.string().max(2048).optional(),
+          userAgent: z.string().max(512).optional(),
+          experimentId: z.number().int().positive().optional(),
+          variantId: z.number().int().positive().optional(),
         })
       )
       .mutation(async ({ input, ctx }) => {
@@ -416,8 +416,8 @@ export const appRouter = router({
     updateTimeOnPage: publicProcedure
       .input(
         z.object({
-          pageViewId: z.number(),
-          timeOnPage: z.number(),
+          pageViewId: z.number().int().positive(),
+          timeOnPage: z.number().min(0).max(86400), // max 24 hours in seconds
         })
       )
       .mutation(async ({ input }) => {
@@ -574,6 +574,154 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
         const { changelogEntries } = await import("../drizzle/schema");
         await db.delete(changelogEntries).where(eq(changelogEntries.id, input.id));
+        return { success: true };
+      }),
+  }),
+
+  blog: router({
+    // Public: list published posts (index page)
+    list: publicProcedure.query(async () => {
+      const { getDb } = await import("./db");
+      const db = await getDb();
+      if (!db) return [];
+      const { blogPosts } = await import("../drizzle/schema");
+      const { desc } = await import("drizzle-orm");
+      const rows = await db
+        .select({
+          id: blogPosts.id,
+          slug: blogPosts.slug,
+          title: blogPosts.title,
+          excerpt: blogPosts.excerpt,
+          category: blogPosts.category,
+          author: blogPosts.author,
+          readTime: blogPosts.readTime,
+          publishedAt: blogPosts.publishedAt,
+        })
+        .from(blogPosts)
+        .where(eq(blogPosts.published, 1))
+        .orderBy(desc(blogPosts.createdAt));
+      return rows;
+    }),
+
+    // Public: get single post by slug
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string().min(1).max(255) }))
+      .query(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) return null;
+        const { blogPosts } = await import("../drizzle/schema");
+        const rows = await db
+          .select()
+          .from(blogPosts)
+          .where(eq(blogPosts.slug, input.slug))
+          .limit(1);
+        const post = rows[0];
+        if (!post || post.published !== 1) return null;
+        return post;
+      }),
+
+    // Public: get related posts (same category, exclude current slug)
+    getRelated: publicProcedure
+      .input(z.object({ slug: z.string(), category: z.string(), limit: z.number().int().min(1).max(5).default(3) }))
+      .query(async ({ input }) => {
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) return [];
+        const { blogPosts } = await import("../drizzle/schema");
+        const { ne, desc } = await import("drizzle-orm");
+        const rows = await db
+          .select({
+            id: blogPosts.id,
+            slug: blogPosts.slug,
+            title: blogPosts.title,
+            excerpt: blogPosts.excerpt,
+            category: blogPosts.category,
+            readTime: blogPosts.readTime,
+            publishedAt: blogPosts.publishedAt,
+          })
+          .from(blogPosts)
+          .where(eq(blogPosts.published, 1))
+          .orderBy(desc(blogPosts.createdAt))
+          .limit(20);
+        return rows
+          .filter(p => p.category === input.category && p.slug !== input.slug)
+          .slice(0, input.limit);
+      }),
+
+    // Admin: list all posts (including drafts)
+    listAll: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+      const { getDb } = await import("./db");
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      const { blogPosts } = await import("../drizzle/schema");
+      const { desc } = await import("drizzle-orm");
+      const rows = await db
+        .select()
+        .from(blogPosts)
+        .orderBy(desc(blogPosts.createdAt));
+      return rows;
+    }),
+
+    // Admin: create post
+    create: protectedProcedure
+      .input(z.object({
+        slug: z.string().min(1).max(255).regex(/^[a-z0-9-]+$/, "Slug must be lowercase letters, numbers, and hyphens only"),
+        title: z.string().min(1).max(500),
+        excerpt: z.string().min(1).max(1000),
+        category: z.string().min(1).max(100),
+        author: z.string().max(255).default("Startup Anthology"),
+        content: z.string().min(1),
+        readTime: z.string().max(50).default("5 min read"),
+        publishedAt: z.string().min(1).max(50),
+        published: z.number().int().min(0).max(1).default(1),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const { blogPosts } = await import("../drizzle/schema");
+        await db.insert(blogPosts).values(input);
+        return { success: true };
+      }),
+
+    // Admin: update post
+    update: protectedProcedure
+      .input(z.object({
+        id: z.number().int(),
+        slug: z.string().min(1).max(255).regex(/^[a-z0-9-]+$/).optional(),
+        title: z.string().min(1).max(500).optional(),
+        excerpt: z.string().min(1).max(1000).optional(),
+        category: z.string().min(1).max(100).optional(),
+        author: z.string().max(255).optional(),
+        content: z.string().min(1).optional(),
+        readTime: z.string().max(50).optional(),
+        publishedAt: z.string().min(1).max(50).optional(),
+        published: z.number().int().min(0).max(1).optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const { blogPosts } = await import("../drizzle/schema");
+        const { id, ...data } = input;
+        await db.update(blogPosts).set(data).where(eq(blogPosts.id, id));
+        return { success: true };
+      }),
+
+    // Admin: delete post
+    delete: protectedProcedure
+      .input(z.object({ id: z.number().int() }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const { blogPosts } = await import("../drizzle/schema");
+        await db.delete(blogPosts).where(eq(blogPosts.id, input.id));
         return { success: true };
       }),
   }),
