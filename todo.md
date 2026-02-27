@@ -354,3 +354,4 @@
 - [x] Add Latest Articles section to Resources page
 - [x] Add RSS feed endpoint and link it in index.html
 - [x] Add RSS icon link to Footer component
+- [x] Write Getting Started guide page and wire to Resources page

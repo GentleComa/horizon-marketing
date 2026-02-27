@@ -97,6 +97,7 @@ const GUIDES = [
     Icon: GraduationCap,
     title: "Getting Started with Financial Modeling",
     description: "New to financial forecasting? This guide walks you through the fundamentals — from choosing a business type to interpreting your first projections.",
+    link: "/guides/getting-started",
   },
   {
     Icon: Lightbulb,
@@ -187,7 +188,16 @@ export default function Resources() {
                   <g.Icon className="h-6 w-6 mb-4" style={{ color: BRAND.gold }} />
                   <h3 className="text-base font-semibold font-sans mb-2">{g.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{g.description}</p>
-                  <p className="text-xs text-muted-foreground/60 mt-3 italic">Coming soon</p>
+                  {(g as any).link ? (
+                    <Link href={(g as any).link}>
+                      <Button variant="ghost" size="sm" className="p-0 h-auto mt-3 hover:bg-transparent text-sm" style={{ color: BRAND.gold }}>
+                        Read Guide
+                        <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                      </Button>
+                    </Link>
+                  ) : (
+                    <p className="text-xs text-muted-foreground/60 mt-3 italic">Coming soon</p>
+                  )}
                 </Card>
               ))}
             </div>
