@@ -405,3 +405,10 @@
 - [x] Dependency: fast-xml-parser patched via pnpm override (CVE moderate)
 - [x] Dependency: lodash-es patched via pnpm override (CVE moderate)
 - [x] Runtime audit result: 0 known vulnerabilities in production dependencies
+
+## Database-Driven RSS Feed (Feb 27, 2026)
+- [x] Rewrite server/rss.ts to query blog_posts table instead of hardcoded POSTS array
+- [x] Derive pubDate from createdAt timestamp (RFC 2822 format)
+- [x] Only include published=1 posts, ordered by createdAt DESC
+- [x] Add graceful fallback if DB is unavailable
+- [x] Write vitest for RSS XML generation (11 tests passing)
