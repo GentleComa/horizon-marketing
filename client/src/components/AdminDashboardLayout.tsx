@@ -19,6 +19,8 @@ import {
   Loader2,
   ShieldAlert,
   Rss,
+  Newspaper,
+  HelpCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { BRAND } from "@/lib/constants";
@@ -149,6 +151,8 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
     { href: "/admin/content", icon: Settings, label: "Content Manager", section: "Management" },
     { href: "/admin/users", icon: Users, label: "Users", section: "Management" },
     { href: "/admin/mfa", icon: Shield, label: "MFA Settings", section: "Security" },
+    { href: "/admin/changelog", icon: Newspaper, label: "Changelog", section: "Content" },
+    { href: "/admin/help", icon: HelpCircle, label: "Help & Docs", section: "Content" },
   ];
 
   // Group nav items by section

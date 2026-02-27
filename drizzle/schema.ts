@@ -184,3 +184,21 @@ export const newsletterSubscribers = mysqlTable("newsletter_subscribers", {
 
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+
+/**
+ * Changelog entries table
+ * Powers the What's New page — managed from the admin dashboard
+ */
+export const changelogEntries = mysqlTable("changelog_entries", {
+  id: int("id").autoincrement().primaryKey(),
+  version: varchar("version", { length: 20 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  date: varchar("date", { length: 50 }).notNull(), // e.g. "February 27, 2026"
+  type: mysqlEnum("type", ["new", "improved", "fix"]).default("new").notNull(),
+  description: text("description").notNull(),
+  published: int("published").default(1).notNull(), // 0 = draft, 1 = published
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type ChangelogEntry = typeof changelogEntries.$inferSelect;
+export type InsertChangelogEntry = typeof changelogEntries.$inferInsert;

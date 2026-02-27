@@ -378,3 +378,16 @@
 - [x] Add newsletter subscribers view to admin dashboard
 - [x] Add What's New to Resources nav dropdown
 - [x] Add error state UI to blog subscribe form
+
+## What's New Page Automation
+- [ ] Add changelog_entries table to schema and push migration
+- [ ] Add tRPC procedures for listing, creating, updating, and deleting changelog entries
+- [ ] Update WhatsNew.tsx to fetch from database
+- [ ] Build admin UI for managing changelog entries
+- [ ] Seed existing changelog entries into the database
+
+## Admin Help/Documentation Page
+- [ ] Build admin changelog management UI page
+- [ ] Build admin help/documentation page (A/B testing, content management, user management)
+- [ ] Add help page to admin sidebar nav
+- [ ] Seed existing changelog entries into database

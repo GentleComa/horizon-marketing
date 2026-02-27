@@ -33,6 +33,8 @@ const ContactFormAnalytics = lazy(() => import("./pages/admin/ContactFormAnalyti
 const AbTestingManagement = lazy(() => import("./pages/admin/AbTestingManagement"));
 const ContentManager = lazy(() => import("./pages/admin/ContentManager"));
 const NewsletterSubscribers = lazy(() => import("./pages/admin/NewsletterSubscribers"));
+const ChangelogManager = lazy(() => import("./pages/admin/ChangelogManager"));
+const AdminHelp = lazy(() => import("./pages/admin/AdminHelp"));
 
 // Loading fallback for lazy-loaded admin pages
 function AdminLoading() {
@@ -131,6 +133,12 @@ function Router() {
         </Route>
         <Route path="/admin/users">
           <AdminPage><Suspense fallback={<AdminLoading />}><UserManagement /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/changelog">
+          <AdminPage><Suspense fallback={<AdminLoading />}><ChangelogManager /></Suspense></AdminPage>
+        </Route>
+        <Route path="/admin/help">
+          <AdminPage><Suspense fallback={<AdminLoading />}><AdminHelp /></Suspense></AdminPage>
         </Route>
 
         <Route path="/404" component={NotFound} />
