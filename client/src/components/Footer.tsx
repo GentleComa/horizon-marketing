@@ -5,7 +5,7 @@
  */
 import { Link } from "wouter";
 import { BRAND, HORIZON_URL } from "@/lib/constants";
-import { Instagram, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Instagram, Facebook, Linkedin, Youtube, Rss } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -66,7 +66,12 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li><Link href="/about" className="text-sm text-white/60 hover:text-white transition-colors no-underline">About</Link></li>
               <li><Link href="/resources" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Resources</Link></li>
-              <li><Link href="/blog" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Blog</Link></li>
+              <li className="flex items-center gap-2">
+                <Link href="/blog" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Blog</Link>
+                <a href="/feed.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed" title="Subscribe via RSS" className="text-white/40 hover:text-white transition-colors">
+                  <Rss className="h-3.5 w-3.5" style={{ color: 'inherit' }} />
+                </a>
+              </li>
               <li><Link href="/contact" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Contact</Link></li>
             </ul>
           </div>

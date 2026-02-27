@@ -353,3 +353,4 @@
 - [x] Wire related articles in BlogPost.tsx to show same-category posts
 - [x] Add Latest Articles section to Resources page
 - [x] Add RSS feed endpoint and link it in index.html
+- [x] Add RSS icon link to Footer component
