@@ -18,6 +18,7 @@ import {
   Lock,
   Loader2,
   ShieldAlert,
+  Rss,
 } from "lucide-react";
 import { useState } from "react";
 import { BRAND } from "@/lib/constants";
@@ -143,6 +144,7 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
     { href: "/admin", icon: BarChart3, label: "Overview", section: "Analytics" },
     { href: "/admin/pdf-downloads", icon: FileDown, label: "PDF Downloads", section: "Analytics" },
     { href: "/admin/contact-forms", icon: Mail, label: "Contact Forms", section: "Analytics" },
+    { href: "/admin/newsletter", icon: Rss, label: "Newsletter", section: "Analytics" },
     { href: "/admin/ab-testing", icon: FlaskConical, label: "A/B Testing", section: "Optimization" },
     { href: "/admin/content", icon: Settings, label: "Content Manager", section: "Management" },
     { href: "/admin/users", icon: Users, label: "Users", section: "Management" },

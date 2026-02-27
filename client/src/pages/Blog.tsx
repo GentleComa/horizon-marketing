@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, LOGIN_URL } from "@/lib/constants";
-import { ArrowRight, Calendar, Clock, Mail, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Calendar, Clock, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
 
@@ -125,6 +125,10 @@ function BlogSubscribeForm() {
     },
   });
 
+  const errorMessage = subscribe.isError
+    ? "Something went wrong. Please try again."
+    : null;
+
   if (submitted) {
     return (
       <div className="flex items-center justify-center gap-2 text-sm font-medium" style={{ color: BRAND.gold }}>
@@ -135,6 +139,7 @@ function BlogSubscribeForm() {
   }
 
   return (
+    <>
     <form
       onSubmit={(e) => {
         e.preventDefault();
@@ -160,6 +165,13 @@ function BlogSubscribeForm() {
         {subscribe.isPending ? "Subscribing..." : "Subscribe"}
       </Button>
     </form>
+    {errorMessage && (
+      <div className="flex items-center justify-center gap-1.5 mt-2 text-sm text-destructive">
+        <AlertCircle className="h-4 w-4 shrink-0" />
+        {errorMessage}
+      </div>
+    )}
+    </>  
   );
 }
 

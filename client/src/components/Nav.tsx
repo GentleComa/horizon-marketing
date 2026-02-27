@@ -6,7 +6,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, BookOpen, FileText, Newspaper, Layers } from "lucide-react";
+import { Menu, X, ChevronDown, BookOpen, FileText, Newspaper, Layers, Sparkles } from "lucide-react";
 import { BRAND, LOGIN_URL } from "@/lib/constants";
 
 const MAIN_LINKS = [
@@ -23,6 +23,7 @@ const RESOURCES_DROPDOWN = [
   { href: "/guides", label: "Guides", Icon: BookOpen, desc: "Step-by-step modeling guides" },
   { href: "/blog", label: "Blog", Icon: Newspaper, desc: "Articles and insights" },
   { href: "/methodology", label: "Methodology", Icon: FileText, desc: "Our financial modeling approach" },
+  { href: "/whats-new", label: "What's New", Icon: Sparkles, desc: "Latest updates and releases" },
 ];
 
 export default function Nav() {

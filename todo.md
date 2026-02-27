@@ -373,3 +373,8 @@
 - [x] Add Guides link to Resources nav dropdown in Nav.tsx
 - [x] Add email subscribe form to Blog index page
 - [x] Create What's New changelog page and add to nav/footer
+
+## Post-PWA Follow-ups Round 2
+- [x] Add newsletter subscribers view to admin dashboard
+- [x] Add What's New to Resources nav dropdown
+- [x] Add error state UI to blog subscribe form

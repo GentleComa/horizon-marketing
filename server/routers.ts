@@ -494,6 +494,20 @@ export const appRouter = router({
   }),
 
   newsletter: router({
+    listSubscribers: protectedProcedure
+      .query(async ({ ctx }) => {
+        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        const { getDb } = await import("./db");
+        const db = await getDb();
+        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        const { newsletterSubscribers } = await import("../drizzle/schema");
+        const rows = await db
+          .select()
+          .from(newsletterSubscribers)
+          .orderBy(newsletterSubscribers.createdAt);
+        return rows;
+      }),
+
     subscribe: publicProcedure
       .input(z.object({
         email: z.string().email("Please enter a valid email address"),
