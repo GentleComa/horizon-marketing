@@ -103,6 +103,7 @@ const GUIDES = [
     Icon: Lightbulb,
     title: "How to Build a SaaS Financial Model",
     description: "A practical walkthrough of modeling subscription revenue, churn, customer acquisition costs, and unit economics using Horizon.",
+    link: "/guides/saas-financial-model",
   },
   {
     Icon: FileText,
