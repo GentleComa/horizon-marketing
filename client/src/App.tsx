@@ -11,6 +11,7 @@ import Pricing from "./pages/Pricing";
 import About from "./pages/About";
 import Resources from "./pages/Resources";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
 import Legal from "./pages/Legal";
 import Methodology from "./pages/Methodology";
@@ -84,6 +85,7 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/resources" component={Resources} />
         <Route path="/blog" component={Blog} />
+        <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/contact" component={Contact} />
         <Route path="/methodology" component={Methodology} />
         <Route path="/legal/privacy-policy" component={Legal} />

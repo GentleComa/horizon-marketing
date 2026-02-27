@@ -19,6 +19,7 @@ const HCAPTCHA_SITE_KEY = import.meta.env.VITE_HCAPTCHA_SITE_KEY || "";
 const TOPICS = [
   { value: "demo_request", label: "Request a Demo" },
   { value: "pricing_question", label: "Pricing Question" },
+  { value: "contractor_construction", label: "Contractor/Construction Model" },
   { value: "partnership", label: "Partnership Inquiry" },
   { value: "support", label: "Support" },
   { value: "feedback", label: "Feedback" },

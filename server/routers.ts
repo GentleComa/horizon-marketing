@@ -432,7 +432,7 @@ export const appRouter = router({
           name: z.string().min(1, "Name is required").max(255),
           email: z.string().email("Please enter a valid email").max(320),
           message: z.string().min(1, "Message is required").max(5000),
-          topic: z.enum(["demo_request", "pricing_question", "partnership", "support", "feedback", "other"]).default("other"),
+          topic: z.enum(["demo_request", "pricing_question", "contractor_construction", "partnership", "support", "feedback", "other"]).default("other"),
           company: z.string().max(255).optional(),
           phone: z.string().max(50).optional(),
           captchaToken: z.string().min(1, "CAPTCHA verification is required"),
