@@ -245,3 +245,13 @@
 - [ ] Test Google Calendar event creation in production
 
 - [ ] Add custom notification system to website
+
+## Update: Contractor Business Model (Feb 27, 2026)
+- [x] Add Contractor/Construction to BUSINESS_TYPES list in Home.tsx
+- [x] Add Contractor to MODEL_CONTENT in Home.tsx (under Services tab)
+- [x] Update "Eight business types" text to "Nine business types" in Home.tsx
+- [x] Update "All 8 business types" in Pricing.tsx Pro features list
+- [x] Update "All 8" in Pricing.tsx feature comparison table
+- [x] Update FAQ answer about business types in Pricing.tsx
+- [x] Update Features.tsx "8 tailored types" description
+- [x] Update Methodology.tsx "8 business types" references (x3)

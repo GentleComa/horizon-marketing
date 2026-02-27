@@ -42,7 +42,7 @@ const PLANS = [
     tagline: "For growing teams and multiple projects.",
     features: [
       "Unlimited financial models",
-      "All 8 business types",
+      "All 9 business types",
       "Complete financial statements",
       "Full KPIs (CAC, LTV, Runway, and more)",
       "TAM/SAM/SOM market sizing",
@@ -91,7 +91,7 @@ const ADDON = {
 
 const COMPARISON_ROWS = [
   { feature: "Financial Models", free: "1", pro: "Unlimited", premium: "Unlimited" },
-  { feature: "Business Types", free: "All 8", pro: "All 8", premium: "All 8" },
+  { feature: "Business Types", free: "All 9", pro: "All 9", premium: "All 9" },
   { feature: "Income Statement", free: true, pro: true, premium: true },
   { feature: "Cash Flow Statement", free: true, pro: true, premium: true },
   { feature: "Balance Sheet", free: true, pro: true, premium: true },
@@ -130,11 +130,11 @@ const FAQ = [
   },
   {
     q: "What business types are supported?",
-    a: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Land Development, Real Estate, Homestead Development, and Custom/Hybrid models.",
+    a: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Contractor/Construction, Land Development, Real Estate, Homestead Development, and Custom/Hybrid models.",
   },
   {
     q: "What's included in the methodology report?",
-    a: "Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 8 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Visit our <a href='/methodology' class='underline' style='color: #bb935b'>Methodology page</a> to learn more and download the report.",
+    a: "Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 9 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Visit our <a href='/methodology' class='underline' style='color: #bb935b'>Methodology page</a> to learn more and download the report.",
   },
 ];
 

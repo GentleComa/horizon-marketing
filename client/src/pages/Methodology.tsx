@@ -16,7 +16,7 @@ export default function Methodology() {
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Methodology - Horizon Financial Health Score | Startup Anthology</title>
-        <meta name="description" content="Transparent documentation of Horizon's AI-powered Health Score methodology. Learn how we evaluate startup financial health across 8 business types with industry-specific benchmarks and data-driven scoring." />
+        <meta name="description" content="Transparent documentation of Horizon's AI-powered Health Score methodology. Learn how we evaluate startup financial health across 9 business types with industry-specific benchmarks and data-driven scoring." />
         <meta name="keywords" content="financial health score, startup methodology, financial scoring system, AI financial analysis, startup benchmarks, financial transparency, Horizon methodology" />
         <meta property="og:title" content="Methodology - Horizon Financial Health Score" />
         <meta property="og:description" content="Transparent documentation of Horizon's AI-powered Health Score methodology for startups." />
@@ -85,14 +85,14 @@ export default function Methodology() {
           <div className="max-w-4xl mx-auto px-4">
             <h2 className="text-3xl font-bold mb-4">Industry-Specific Evaluation</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Tailored analysis for 8 business types
+              Tailored analysis for 9 business types
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
               Different businesses have different definitions of "healthy." A SaaS company's key metrics look nothing like a real estate project's. That's why the AI analyst is given industry-specific context, benchmarks, and focus areas for each model type:
             </p>
 
             <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-              {["SaaS", "E-Commerce", "Professional Services", "Marketplace", "Land Development", "Homestead Development", "Real Estate", "Custom"].map((type) => (
+              {["SaaS", "E-Commerce", "Professional Services", "Marketplace", "Contractor / Construction", "Land Development", "Homestead Development", "Real Estate", "Custom"].map((type) => (
                 <div key={type} className="px-4 py-3 rounded-lg border border-border bg-secondary/50 text-center font-medium">
                   {type}
                 </div>
@@ -250,7 +250,7 @@ export default function Methodology() {
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold mb-4">Download the Complete Methodology Report</h2>
               <p className="text-lg text-muted-foreground">
-                Get the full PDF with exact benchmark ranges for all 8 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates.
+                Get the full PDF with exact benchmark ranges for all 9 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates.
               </p>
             </div>
             <DownloadForm />

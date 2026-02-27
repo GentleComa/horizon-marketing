@@ -24,7 +24,7 @@ interface Feature {
 }
 
 const MODELING_FEATURES: Feature[] = [
-  { Icon: Layers, title: "Multi-Business Support", description: "From SaaS to Real Estate, the platform adapts to your specific business model with 8 tailored types and smart defaults." },
+  { Icon: Layers, title: "Multi-Business Support", description: "From SaaS to Contractor/Construction, the platform adapts to your specific business model with 9 tailored types and smart defaults." },
   { Icon: FileText, title: "Dynamic Financial Statements", description: "Live-updating Income Statements, Balance Sheets, and Cash Flow statements that reflect every change you make instantly." },
   { Icon: BarChart3, title: "Custom Revenue Drivers", description: "Model subscriptions, transactions, retainers, marketplace fees, lot sales, and more with precision and flexibility." },
   { Icon: Users, title: "Staff & Expense Planning", description: "Plan your team with revenue-based scaling triggers and create custom expense categories that grow with your business." },
