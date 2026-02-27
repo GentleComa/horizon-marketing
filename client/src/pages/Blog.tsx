@@ -46,7 +46,7 @@ const BLOG_POSTS = [
   },
   {
     slug: "hiring-budget-guide",
-    title: "Budgeting for Heads: Salary vs. Fully Loaded Cost",
+    title: "Budgeting for Teams: Salary vs. Fully Loaded Cost",
     excerpt: "A $100K salary doesn't cost $100K. Here's how to calculate what an employee actually costs — and why it matters for your financial model.",
     category: "Expenses",
     date: "February 2026",
