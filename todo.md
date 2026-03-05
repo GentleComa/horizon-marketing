@@ -462,3 +462,9 @@
 - [x] Test locally — 200 OK confirmed
 - [x] Root cause: live site running old checkpoint 4cc3b644, RSS added in 36b198ea but never published
 - [x] Save checkpoint so user can publish and get RSS live
+
+## RSS Feed 404 — Production Build Fix (Mar 5, 2026)
+- [ ] Diagnose why /feed.xml returns 404 in production but 200 in dev
+- [ ] Fix route ordering so RSS handler runs before SPA catch-all in production
+- [ ] Test production build locally to confirm fix
+- [ ] Save checkpoint and publish
