@@ -464,7 +464,10 @@
 - [x] Save checkpoint so user can publish and get RSS live
 
 ## RSS Feed 404 — Production Build Fix (Mar 5, 2026)
-- [ ] Diagnose why /feed.xml returns 404 in production but 200 in dev
-- [ ] Fix route ordering so RSS handler runs before SPA catch-all in production
-- [ ] Test production build locally to confirm fix
-- [ ] Save checkpoint and publish
+- [x] Diagnosed: Manus hosting routes non-/api paths to static SPA layer, bypassing Express
+- [x] Moved RSS route from /feed.xml to /api/feed.xml
+- [x] Added static redirect file at client/public/feed.xml -> /api/feed.xml
+- [x] Updated Footer RSS link, RSS self-link, and rebuilt production bundle
+- [x] Tested production build locally — /api/feed.xml returns RSS XML, /feed.xml redirects
+- [x] 44 tests passing
+- [x] Save checkpoint and publish

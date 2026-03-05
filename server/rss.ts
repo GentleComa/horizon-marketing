@@ -78,7 +78,7 @@ export function buildRssXml(
     <description>Financial modeling tips, startup planning guides, and fundraising strategy for startup employees and founders.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
-    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${SITE_URL}/api/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png</url>
       <title>Startup Anthology Blog</title>
@@ -90,7 +90,7 @@ ${items}
 }
 
 export function registerRssRoute(app: ReturnType<typeof Router>): void {
-  (app as any).get("/feed.xml", async (req: any, res: any) => {
+  (app as any).get("/api/feed.xml", async (req: any, res: any) => {
     try {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");

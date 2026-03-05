@@ -68,7 +68,7 @@ export default function Footer() {
               <li><Link href="/resources" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Resources</Link></li>
               <li className="flex items-center gap-2">
                 <Link href="/blog" className="text-sm text-white/60 hover:text-white transition-colors no-underline">Blog</Link>
-                <a href="/feed.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed" title="Subscribe via RSS" className="text-white/40 hover:text-white transition-colors">
+                <a href="/api/feed.xml" target="_blank" rel="noopener noreferrer" aria-label="RSS Feed" title="Subscribe via RSS" className="text-white/40 hover:text-white transition-colors">
                   <Rss className="h-3.5 w-3.5" style={{ color: 'inherit' }} />
                 </a>
               </li>
