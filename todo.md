@@ -448,7 +448,7 @@
 - [ ] Rewrite Features.tsx to match Horizon messaging
 - [ ] Rewrite Pricing.tsx to match Horizon messaging
 - [ ] Rewrite About.tsx to match Horizon messaging
-- [ ] Rewrite Methodology.tsx to match Horizon messaging
+- [x] Rewrite Methodology.tsx to match Horizon messaging and broader-audience positioning (March 2026)
 - [ ] Update any shared copy in constants.ts / Nav / Footer
 
 ## Messaging Rewrite — Broader Audience, Spreadsheet Pain Focus (Mar 5, 2026)
