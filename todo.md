@@ -471,3 +471,9 @@
 - [x] Tested production build locally — /api/feed.xml returns RSS XML, /feed.xml redirects
 - [x] 44 tests passing
 - [x] Save checkpoint and publish
+
+## Content Sync — Match Horizon Updates (Mar 5, 2026)
+- [x] Home.tsx: Update hero headline, subhead, dashboard section, feature cards, business model count
+- [x] Features.tsx: New hero, new sections (Forecast Flow, Financial Statements, Funding, KPIs, Beta)
+- [x] About.tsx: Full rewrite to match Horizon's new structure (Spreadsheet Trap, Clarity, Every Stage)
+- [x] Pricing.tsx: Update plan feature lists to match Horizon

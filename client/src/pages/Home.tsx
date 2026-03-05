@@ -33,7 +33,7 @@ const CORE_FEATURES = [
   {
     Icon: BarChart3,
     title: "Custom Revenue Models",
-    description: "Configure revenue drivers that match your business — subscriptions, transactions, retainers, marketplace fees, lot sales, rental income, or multi-stream revenue.",
+    description: "Configure revenue drivers that match how you actually make money — subscriptions, transactions, retainers, project fees, rental income, or any combination of revenue streams.",
   },
   {
     Icon: Wallet,
@@ -48,7 +48,7 @@ const CORE_FEATURES = [
   {
     Icon: Brain,
     title: "AI-Powered Insights",
-    description: "Get guidance from an AI assistant that explains your KPIs, flags risks, and suggests next steps — in plain language.",
+    description: "Get supportive guidance from our AI assistant that explains KPIs, metrics, and actionable next steps.",
   },
 ];
 
@@ -82,8 +82,8 @@ const MODEL_TABS: { key: Tab; label: string }[] = [
 const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]> = {
   digital: [
     { title: "SaaS", desc: "Subscription-based revenue with MRR, ARR, churn, and customer acquisition metrics. Built for recurring revenue businesses.", best: "Software companies, apps, subscription platforms" },
-    { title: "E-Commerce", desc: "Transaction-based revenue with order value, purchase frequency, and seasonal adjustments for product-based businesses.", best: "Online stores, DTC brands, product businesses" },
-    { title: "Marketplace", desc: "GMV-based revenue with take rates, buyer-seller dynamics, and network effects modeling for two-sided platforms.", best: "Two-sided platforms, peer-to-peer, gig economy" },
+    { title: "E-Commerce", desc: "Transaction-based revenue with order value, purchase frequency, and seasonal adjustments for product-based businesses.", best: "Online stores, DTC brands, product businesses, retail operators" },
+    { title: "Marketplace", desc: "GMV-based revenue with take rates, buyer-seller dynamics, and network effects modeling for two-sided platforms.", best: "Two-sided platforms, peer-to-peer, gig economy, booking platforms" },
   ],
   services: [
     { title: "Professional Services", desc: "Retainer and project-based revenue modeling with utilization rates and billing structures for service businesses.", best: "Consulting firms, agencies, freelancers, law firms" },
@@ -118,11 +118,11 @@ export default function Home() {
                   Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Financial modeling.<br />
-                  <span style={{ color: BRAND.gold }}>Without the spreadsheet.</span>
+                  Stop Building Spreadsheets.<br />
+                  <span style={{ color: BRAND.gold }}>Start Building Your Business.</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Horizon builds your financial model for you. Pick your business type, configure a few inputs, and get a complete forecast — income statement, cash flow, balance sheet, and KPIs — in minutes. No formulas. No version control nightmares. No spreadsheet skills required.
+                  Horizon is the financial modeling tool for people who'd rather run their business than wrestle with formulas. Get clear forecasts, actionable KPIs, and professional financial statements — without the spreadsheet headache.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={LOGIN_URL}>
@@ -140,7 +140,7 @@ export default function Home() {
                 <div className="flex items-center gap-6 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-green-600" />
-                    <span>Free plan available</span>
+                    <span>Free forever plan</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />
@@ -176,7 +176,7 @@ export default function Home() {
                 height="256"
               />
             </div>
-            <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Works for 9 business types out of the box</p>
+            <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Built for every business type</p>
             <div className="flex flex-wrap justify-center gap-3">
               {BUSINESS_TYPES.map(({ label, Icon }) => (
                 <div
@@ -224,10 +224,10 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                See Your Financials at a Glance
+                Your Financial Dashboard, Not a Spreadsheet
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Track the metrics that matter most — MRR, LTV/CAC ratio, runway, burn rate, and more — all in one customizable dashboard.
+                See the numbers that matter at a glance — revenue, margins, cash runway, break-even, and more — all in one customizable dashboard built for decision-making.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -432,7 +432,7 @@ export default function Home() {
               />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              Stop building spreadsheets. Start modeling.
+              Stop guessing. Start modeling.
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
               Get a complete financial forecast in minutes — no formulas, no version control, no spreadsheet skills required.
