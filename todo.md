@@ -456,3 +456,9 @@
 - [x] Rewrite Features.tsx: lead with what Horizon does, not who uses it
 - [x] Rewrite About.tsx: broader audience framing, less startup-specific
 - [x] Rewrite Pricing.tsx: update taglines to match new positioning
+
+## RSS Feed 404 Fix (Mar 5, 2026)
+- [x] Verify /feed.xml route is registered in Express server (confirmed, line 109 in index.ts)
+- [x] Test locally — 200 OK confirmed
+- [x] Root cause: live site running old checkpoint 4cc3b644, RSS added in 36b198ea but never published
+- [x] Save checkpoint so user can publish and get RSS live
