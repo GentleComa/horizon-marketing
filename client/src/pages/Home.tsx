@@ -1,6 +1,7 @@
 /*
  * Design: "Warm Precision" — Homepage
- * This IS StartupAnthology.com. Horizon is the flagship product.
+ * Positioning: Stop building spreadsheets. Start modeling.
+ * Audience: Anyone who needs financial modeling — owners, operators, builders.
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { useState, useEffect } from "react";
@@ -12,8 +13,8 @@ import Footer from "@/components/Footer";
 import { IMAGES, BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
 import {
   Layers, ShoppingCart, Briefcase, Store, MapPin, Building, Home as HomeIcon, Target,
-  BarChart3, TrendingUp, Shield, Brain, Wallet, GitCompare,
-  FileText, Users, Download, ArrowRight, CheckCircle2, Sparkles, HardHat, Rocket, BarChart2,
+  BarChart3, Brain, Wallet, GitCompare,
+  ArrowRight, CheckCircle2, HardHat, Shield, Users,
 } from "lucide-react";
 
 const BUSINESS_TYPES = [
@@ -32,7 +33,7 @@ const CORE_FEATURES = [
   {
     Icon: BarChart3,
     title: "Custom Revenue Models",
-    description: "Configure revenue drivers that match your business — subscriptions, transactions, retainers, marketplace fees, lot sales, or rental income.",
+    description: "Configure revenue drivers that match your business — subscriptions, transactions, retainers, marketplace fees, lot sales, rental income, or multi-stream revenue.",
   },
   {
     Icon: Wallet,
@@ -47,26 +48,26 @@ const CORE_FEATURES = [
   {
     Icon: Brain,
     title: "AI-Powered Insights",
-    description: "Get supportive guidance from our AI assistant that explains KPIs, metrics, and actionable next steps.",
+    description: "Get guidance from an AI assistant that explains your KPIs, flags risks, and suggests next steps — in plain language.",
   },
 ];
 
-const OBJECTION_BLOCKS = [
+const PAIN_BLOCKS = [
   {
-    problem: "Spreadsheets break when your model gets complex.",
-    solution: "Horizon handles the formulas, cross-references, and financial statement linkages automatically.",
+    problem: "You're spending hours fixing broken formulas.",
+    solution: "Horizon handles every formula, cross-reference, and financial statement linkage automatically.",
   },
   {
-    problem: "Forecasts go stale because they're too hard to update.",
-    solution: "Change one assumption and watch every metric, chart, and statement update in real time.",
+    problem: "Your forecast is out of date the moment you finish it.",
+    solution: "Change one assumption and every metric, chart, and statement updates in real time.",
   },
   {
-    problem: "Your team can't align on the numbers.",
-    solution: "One source of truth with scenario comparisons, model changelogs, and exportable reports.",
+    problem: "You need a financial model but not a finance degree.",
+    solution: "Choose your business type, answer a few questions, and get a complete forecast in minutes.",
   },
   {
-    problem: "Building a usable financial model takes weeks.",
-    solution: "Choose your business type, configure a few settings, and get a complete forecast in minutes.",
+    problem: "You can't get a clear answer on runway or burn rate.",
+    solution: "Horizon calculates the numbers that matter and shows them on a single dashboard — no digging required.",
   },
 ];
 
@@ -86,13 +87,13 @@ const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]
   ],
   services: [
     { title: "Professional Services", desc: "Retainer and project-based revenue modeling with utilization rates and billing structures for service businesses.", best: "Consulting firms, agencies, freelancers, law firms" },
-    { title: "Contractor / Construction", desc: "Job pipeline management with per-job cost tracking, deposit and progress payment recognition, and overhead modeling for project-based businesses.", best: "General contractors, construction companies, subcontractors" },
-    { title: "Hybrid & Custom", desc: "Combine multiple revenue streams or create a completely custom model flexible enough for any business structure.", best: "Unique business models, multi-revenue companies" },
+    { title: "Contractor / Construction", desc: "Job pipeline management with per-job cost tracking, deposit and progress payment recognition, and overhead modeling.", best: "General contractors, construction companies, subcontractors" },
+    { title: "Hybrid & Custom", desc: "Combine multiple revenue streams or build a completely custom model for any business structure.", best: "Unique business models, multi-revenue companies" },
   ],
   property: [
     { title: "Land Development", desc: "Project-based lot sale modeling with entitlement timelines, absorption rates, and development phase tracking.", best: "Land developers, subdivision projects, lot sales" },
     { title: "Real Estate", desc: "Rental unit modeling with vacancy rates, lease-up periods, rent escalation, and property management costs.", best: "Rental properties, commercial real estate, REITs" },
-    { title: "Homestead Development", desc: "Dual-purpose facilities with phased construction, memberships, events, and multi-stream revenue modeling.", best: "Homestead communities, mixed-use developments" },
+    { title: "Homestead Development", desc: "Phased construction with memberships, events, and multi-stream revenue modeling for mixed-use developments.", best: "Homestead communities, mixed-use developments" },
   ],
 };
 
@@ -100,7 +101,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("digital");
 
   useEffect(() => {
-    document.title = "Startup Anthology — Financial Modeling Software for Startups";
+    document.title = "Horizon — Financial Modeling Without the Spreadsheet";
   }, []);
 
   return (
@@ -113,24 +114,20 @@ export default function Home() {
           <div className="relative max-w-6xl mx-auto px-4">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
               <div className="space-y-8">
-                                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-secondary/50 text-sm mb-6">
-                  <Sparkles className="h-4 w-4" style={{ color: BRAND.gold }} />
-                  Startup Anthology presents Horizon
-                </div>
-                <p className="text-sm font-medium uppercase tracking-wider mb-4" style={{ color: BRAND.gold }}>
-                  Financial Modeling Software to...
+                <p className="text-sm font-medium uppercase tracking-wider" style={{ color: BRAND.gold }}>
+                  Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Educate. Equip.<br />
-                  <span style={{ color: BRAND.gold }}>Elevate.</span>
+                  Financial modeling.<br />
+                  <span style={{ color: BRAND.gold }}>Without the spreadsheet.</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Startup Anthology builds tools for startup employees and founders. Horizon is our flagship financial forecasting platform — purpose-built to replace fragile spreadsheets with a modeling environment that stays accurate as your business grows.
+                  Horizon builds your financial model for you. Pick your business type, configure a few inputs, and get a complete forecast — income statement, cash flow, balance sheet, and KPIs — in minutes. No formulas. No version control nightmares. No spreadsheet skills required.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={LOGIN_URL}>
                     <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
-                      Try Horizon Free
+                      Start Free Today
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
@@ -170,7 +167,6 @@ export default function Home() {
         {/* ─── BUSINESS TYPES STRIP ─── */}
         <section className="py-8 border-y border-border/50 bg-secondary/30">
           <div className="max-w-6xl mx-auto px-4">
-            {/* SA Logo */}
             <div className="flex justify-center mb-6">
               <img
                 src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/RwJghGaGGtvuGXfL.webp"
@@ -180,7 +176,7 @@ export default function Home() {
                 height="256"
               />
             </div>
-            <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Horizon supports every business type</p>
+            <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Works for 9 business types out of the box</p>
             <div className="flex flex-wrap justify-center gap-3">
               {BUSINESS_TYPES.map(({ label, Icon }) => (
                 <div
@@ -189,6 +185,34 @@ export default function Home() {
                 >
                   <Icon className="h-4 w-4 shrink-0" style={{ color: BRAND.gold }} />
                   <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── PAIN / SOLUTION ─── */}
+        <section className="py-24 bg-secondary/30">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Your job isn't building spreadsheets.
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+                Horizon handles the financial modeling so you can focus on running your business.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {PAIN_BLOCKS.map((o, i) => (
+                <div key={i} className="bg-card rounded-xl p-6 border border-border/60 shadow-sm">
+                  <p className="text-sm font-medium text-destructive/80 mb-3 flex items-start gap-2">
+                    <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-destructive/10 flex items-center justify-center text-xs text-destructive">✕</span>
+                    {o.problem}
+                  </p>
+                  <p className="text-sm text-foreground flex items-start gap-2">
+                    <CheckCircle2 className="shrink-0 mt-0.5 h-5 w-5 text-green-600" />
+                    {o.solution}
+                  </p>
                 </div>
               ))}
             </div>
@@ -231,47 +255,29 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── BRAND STATEMENT ─── */}
+        {/* ─── WHO IT'S FOR ─── */}
         <section className="py-20 border-y border-border/50">
-          <div className="max-w-4xl mx-auto px-4">
-            <div className="flex flex-col items-center text-center space-y-6">
-              <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
-                alt="Startup Anthology Logo"
-                className="h-32 w-auto object-contain"
-              />
-              <h2 className="text-2xl sm:text-3xl font-bold max-w-2xl">
-                Built for startup employees and founders who want clearer financial understanding and better decisions.
+          <div className="max-w-5xl mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                If you need a financial model, Horizon is for you.
               </h2>
-              <p className="text-lg text-muted-foreground max-w-xl">
-                Startup Anthology makes startup finance accessible, practical, and actionable — regardless of your financial background.
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                You don't need to be a finance expert. You just need to know your business.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* ─── OBJECTION HANDLING ─── */}
-        <section className="py-24 bg-secondary/30">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Stop Fighting Your Spreadsheet
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Horizon replaces fragile spreadsheets with a purpose-built modeling environment that stays accurate as your business grows.
-              </p>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2">
-              {OBJECTION_BLOCKS.map((o, i) => (
-                <div key={i} className="bg-card rounded-xl p-6 border border-border/60 shadow-sm">
-                  <p className="text-sm font-medium text-destructive/80 mb-3 flex items-start gap-2">
-                    <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-destructive/10 flex items-center justify-center text-xs text-destructive">✕</span>
-                    {o.problem}
-                  </p>
-                  <p className="text-sm text-foreground flex items-start gap-2">
-                    <CheckCircle2 className="shrink-0 mt-0.5 h-5 w-5 text-green-600" />
-                    {o.solution}
-                  </p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { title: "Business Owners", desc: "Get a clear picture of revenue, expenses, and runway without hiring a CFO or learning Excel." },
+                { title: "Founders & Operators", desc: "Model growth, plan fundraising, and answer investor questions with confidence." },
+                { title: "Contractors & Builders", desc: "Track job pipeline, costs, and cash flow across multiple projects without a custom spreadsheet." },
+                { title: "Real Estate Investors", desc: "Model rental income, vacancy rates, debt service, and property-level returns in one place." },
+                { title: "Land Developers", desc: "Forecast lot sales, absorption rates, and development phases with purpose-built inputs." },
+                { title: "Pre-Revenue Teams", desc: "Model runway and burn rate before you've earned your first dollar. Know how long you have." },
+              ].map((item) => (
+                <div key={item.title} className="p-5 rounded-xl border border-border/60 bg-card">
+                  <h4 className="font-semibold font-sans mb-2" style={{ color: BRAND.gold }}>{item.title}</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -286,11 +292,10 @@ export default function Home() {
                 Find the Right Model for Your Business
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Nine business types organized by category. Each model comes with tailored revenue drivers, industry-specific KPIs, and smart defaults.
+                Nine business types organized by category. Each comes with tailored revenue drivers, industry-specific KPIs, and smart defaults to get you started fast.
               </p>
             </div>
 
-            {/* Tabs */}
             <div className="flex justify-center gap-2 mb-10">
               {MODEL_TABS.map((t) => (
                 <button
@@ -308,7 +313,6 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Tab content */}
             <div className="grid gap-6 md:grid-cols-3">
               {MODEL_CONTENT[activeTab].map((m) => (
                 <Card key={m.title} className="p-6 space-y-4 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow">
@@ -340,7 +344,7 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$0</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Perfect for exploring your first model.</p>
+                <p className="text-sm text-muted-foreground mb-6">Try it with one model. No card required.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
                   {["1 financial model", "Income Statement & Cash Flow", "Balance Sheet projections", "Core KPIs (MRR, ARR, Burn Rate)", "3 scenario comparisons", "Basic AI assistance"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
@@ -367,9 +371,9 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$25</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">For growing teams and multiple projects.</p>
+                <p className="text-sm text-muted-foreground mb-6">Unlimited models. All 9 business types.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["Unlimited models", "All 9 business types", "Complete financial statements", "Full KPIs (CAC, LTV, Runway)", "TAM/SAM/SOM market sizing", "Staff team planning", "Custom branding"].map((f) => (
+                  {["Unlimited financial models", "All 9 business types", "Complete financial statements", "Full KPIs (CAC, LTV, Runway)", "TAM/SAM/SOM market sizing", "Staff team planning", "Custom branding"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
@@ -388,7 +392,7 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$50</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Enhanced AI for deeper insights.</p>
+                <p className="text-sm text-muted-foreground mb-6">Enhanced AI for deeper analysis.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
                   {["Everything in Pro", "Enhanced AI insights", "Deep financial analysis", "Strategic recommendations", "Industry benchmarking", "Risk assessment guidance", "Priority support"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
@@ -413,26 +417,13 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── SUITE MENTION ─── */}
-        <section className="py-10 border-y border-border/50">
-          <div className="max-w-5xl mx-auto px-4 text-center">
-            <p className="text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <Rocket className="h-3.5 w-3.5 shrink-0" style={{ color: BRAND.gold }} />
-                <span>Horizon is part of the upcoming <span className="font-medium text-foreground">Startup Anthology Suite</span> — more tools coming soon.</span>
-              </span>
-            </p>
-          </div>
-        </section>
-
         {/* ─── FINAL CTA ─── */}
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
-            <img src={IMAGES.ctaBackground} alt="Warm abstract background with soft gradients" className="w-full h-full object-cover opacity-40" />
+            <img src={IMAGES.ctaBackground} alt="" className="w-full h-full object-cover opacity-40" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/50" />
           </div>
           <div className="relative max-w-3xl mx-auto px-4 text-center">
-            {/* SA Logo */}
             <div className="flex justify-center mb-8">
               <img
                 src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
@@ -441,15 +432,15 @@ export default function Home() {
               />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              Ready to See Your Future?
+              Stop building spreadsheets. Start modeling.
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-              Start building your financial model in minutes. No spreadsheet experience required.
+              Get a complete financial forecast in minutes — no formulas, no version control, no spreadsheet skills required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>
                 <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
-                  Try Horizon Free
+                  Start Free Today
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>

@@ -21,7 +21,7 @@ const PLANS = [
     name: "Free",
     monthly: 0,
     annual: 0,
-    tagline: "Explore your first financial model at no cost.",
+    tagline: "Try it with one model. No card required.",
     features: [
       "1 financial model",
       "Income Statement & Cash Flow",
@@ -39,7 +39,7 @@ const PLANS = [
     name: "Pro",
     monthly: 25,
     annual: 22.50,
-    tagline: "For founders and operators running multiple models.",
+    tagline: "Unlimited models. All 9 business types.",
     features: [
       "Unlimited financial models",
       "All 9 business types",
@@ -59,7 +59,7 @@ const PLANS = [
     name: "Premium",
     monthly: 50,
     annual: 45,
-    tagline: "Deeper AI analysis for teams that need more.",
+    tagline: "Enhanced AI for deeper analysis.",
     features: [
       "Everything in Pro",
       "Enhanced AI financial insights",
@@ -80,7 +80,7 @@ const ADDON = {
   name: "Hire Forecaster Pro",
   badge: "AI Agent",
   price: "+$50/month",
-  description: "Add an AI financial modeling agent to your team. Build and modify forecast models through natural conversation. Forecaster Pro understands your business and handles the complexity for you—like hiring a financial analyst who works 24/7.",
+  description: "Add an AI financial modeling agent to your plan. Describe your business in plain language and Forecaster Pro builds the model for you. Modify it through conversation. No spreadsheet skills required — it handles the complexity so you don't have to.",
   features: [
     "Conversational model building",
     "AI-powered modifications",
@@ -151,7 +151,7 @@ export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   useEffect(() => {
-    document.title = "Horizon Pricing — Financial Modeling Plans for Startups | Startup Anthology";
+    document.title = "Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup Anthology";
   }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -167,7 +167,7 @@ export default function Pricing() {
               Simple, Transparent Pricing
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
-              Start free and upgrade when you're ready. No surprises, no hidden fees, no credit card required to begin.
+              Start free. Upgrade when you need more. No surprises, no hidden fees, no credit card required to begin.
             </p>
 
             {/* Billing toggle */}
@@ -349,9 +349,9 @@ export default function Pricing() {
                 className="h-20 w-auto object-contain opacity-90"
               />
             </div>
-            <h2 className="text-3xl font-bold mb-4">Start Modeling Your Future Today</h2>
+            <h2 className="text-3xl font-bold mb-4">Stop building spreadsheets. Start modeling.</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Join startup employees and founders who use Horizon to plan with confidence. Start free — no credit card required.
+              Get a complete financial forecast in minutes. Free to start, no credit card required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>

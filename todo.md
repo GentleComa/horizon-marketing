@@ -436,3 +436,23 @@
 - [x] Show slug preview below the slug field with live URL preview
 - [x] "Reset to auto" button to restore auto-generated slug after manual edit
 - [x] Existing posts open with slug locked (no auto-overwrite)
+
+## Login Redirect Bug (Feb 27, 2026)
+- [ ] Diagnose why login at horizon.startupanthology.com redirects to startupanthology.com
+- [ ] Fix OAuth redirect URL construction to use the correct origin
+- [ ] Verify login works correctly on both domains
+
+## Messaging Rewrite — Match horizon.startupanthology.com (Feb 27, 2026)
+- [ ] Scrape all pages on horizon.startupanthology.com
+- [ ] Rewrite Home.tsx to match Horizon messaging
+- [ ] Rewrite Features.tsx to match Horizon messaging
+- [ ] Rewrite Pricing.tsx to match Horizon messaging
+- [ ] Rewrite About.tsx to match Horizon messaging
+- [ ] Rewrite Methodology.tsx to match Horizon messaging
+- [ ] Update any shared copy in constants.ts / Nav / Footer
+
+## Messaging Rewrite — Broader Audience, Spreadsheet Pain Focus (Mar 5, 2026)
+- [x] Rewrite Home.tsx: focus on "stop building spreadsheets, start modeling" positioning
+- [x] Rewrite Features.tsx: lead with what Horizon does, not who uses it
+- [x] Rewrite About.tsx: broader audience framing, less startup-specific
+- [x] Rewrite Pricing.tsx: update taglines to match new positioning
