@@ -118,8 +118,8 @@ export default function Home() {
                   Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Stop Building Spreadsheets.<br />
-                  <span style={{ color: BRAND.gold }}>Start Building Your Business.</span>
+                  Financial Modeling,<br />
+                  <span style={{ color: BRAND.gold }}>without the spreadsheets.</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
                   Horizon is the financial modeling tool for people who'd rather run their business than wrestle with formulas. Get clear forecasts, actionable KPIs, and professional financial statements — without the spreadsheet headache.

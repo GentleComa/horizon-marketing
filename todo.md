@@ -477,3 +477,4 @@
 - [x] Features.tsx: New hero, new sections (Forecast Flow, Financial Statements, Funding, KPIs, Beta)
 - [x] About.tsx: Full rewrite to match Horizon's new structure (Spreadsheet Trap, Clarity, Every Stage)
 - [x] Pricing.tsx: Update plan feature lists to match Horizon
+- [x] Change homepage H1 to "Financial Modeling, without the spreadsheets."
