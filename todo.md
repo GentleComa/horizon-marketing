@@ -478,3 +478,5 @@
 - [x] About.tsx: Full rewrite to match Horizon's new structure (Spreadsheet Trap, Clarity, Every Stage)
 - [x] Pricing.tsx: Update plan feature lists to match Horizon
 - [x] Change homepage H1 to "Financial Modeling, without the spreadsheets."
+- [x] Fix homepage meta description: shorten from 184 chars to under 160 (now 143 chars)
+- [x] Fix homepage: add alt text to 1 image missing it (CTA background image)
