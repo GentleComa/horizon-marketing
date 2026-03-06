@@ -140,7 +140,7 @@ export default function Home() {
                 <div className="flex items-center gap-6 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-green-600" />
-                    <span>Free forever plan</span>
+                    <span>Free forever plan · Beta open now</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />
