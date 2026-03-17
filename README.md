@@ -1,6 +1,6 @@
 # StartupAnthology.com — Marketing Site
 
-The public marketing website for [Startup Anthology](https://startupanthology.com) and its flagship product, **Horizon** — a financial forecasting platform for startup employees and founders.
+The public marketing website for [Startup Anthology](https://startupanthology.com) and its flagship product, **Horizon** — a financial modeling platform for startups and small businesses.
 
 **Live site:** [startupanthology.com](https://startupanthology.com)
 **Horizon app:** [horizon.startupanthology.com](https://horizon.startupanthology.com)
@@ -11,12 +11,46 @@ The public marketing website for [Startup Anthology](https://startupanthology.co
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 19 + TypeScript + Vite |
+| Frontend | React 19 + TypeScript + Vite 7 |
 | Styling | Tailwind CSS 4 + shadcn/ui |
-| Backend | Express 4 + tRPC 11 |
-| Database | MySQL (Drizzle ORM) |
-| Auth | Manus OAuth |
-| Hosting | Manus (custom domain: startupanthology.com) |
+| Backend | Express 4 + tRPC 11 + SuperJSON |
+| Database | Neon PostgreSQL (Drizzle ORM) |
+| Auth | Email/password + bcrypt + JWT sessions, TOTP MFA for admin |
+| Hosting | Render (Node.js web service) |
+| Assets | Cloudflare R2 (`assets.startupanthology.com`) |
+| DNS | Cloudflare |
+
+---
+
+## Getting Started
+
+```bash
+pnpm install
+pnpm dev          # Dev server with HMR on port 3000
+pnpm build        # Production build (Vite frontend + esbuild server)
+pnpm start        # Run production server
+pnpm check        # TypeScript type checking
+pnpm format       # Prettier formatting
+pnpm test         # Run all Vitest tests
+pnpm db:push      # Generate and run Drizzle migrations
+```
+
+---
+
+## URL Scheme
+
+All signup/login URLs are defined in `client/src/lib/constants.ts`:
+
+| Constant | Value | Usage |
+|----------|-------|-------|
+| `LOGIN_URL` | `horizon.startupanthology.com/auth` | Log In buttons |
+| `SIGNUP_URL("beta")` | `horizon.startupanthology.com/auth?plan=beta` | Join Beta CTAs |
+| `SIGNUP_URL("free")` | `horizon.startupanthology.com/auth?plan=free` | Free plan CTAs |
+| `SIGNUP_URL("pro")` | `horizon.startupanthology.com/auth?plan=pro` | Pro plan CTAs |
+| `SIGNUP_URL("premium")` | `horizon.startupanthology.com/auth?plan=premium` | Premium plan CTAs |
+| `DEMO_URL` | `horizon.startupanthology.com/demo` | iframe src for embedded demo |
+
+With `?plan=X`, the user lands directly on registration with that plan pre-selected. Without a plan param, they go through the normal login → "Create account" → plan-select flow.
 
 ---
 
@@ -26,99 +60,73 @@ The public marketing website for [Startup Anthology](https://startupanthology.co
 
 | Route | Page | Description |
 |---|---|---|
-| `/` | Home | Hero, business type strip, core features, model explorer, objection handling, pricing CTA |
-| `/features` | Features | Full feature breakdown, business model support, AI tools |
-| `/pricing` | Pricing | Free / Pro / Premium tiers, Forecaster Pro add-on |
-| `/methodology` | Methodology | Calculus-based forecasting approach, downloadable PDF report |
+| `/` | Home | Hero, beta banners, business types, features, model explorer, pricing summary |
+| `/features` | Features | Full feature breakdown, beta access section |
+| `/pricing` | Pricing | Free / Pro / Premium tiers with beta framing, Forecaster Pro add-on |
+| `/demo` | Live Demo | Embedded iframe of `horizon.startupanthology.com/demo` |
+| `/methodology` | Methodology | Health Score transparency report, downloadable PDF |
 | `/about` | About | Mission, team, Startup Anthology story |
-| `/resources` | Resources | Educational guides, blog articles, Methodology PDF download |
-| `/blog` | Blog | 12 original articles on financial modeling and startup finance |
-| `/blog/:slug` | Blog Post | Individual article pages with related articles, SEO meta |
-| `/contact` | Contact | Contact form with topic routing |
-| `/guides` | Guides Index | All three Educational Guides listed |
-| `/guides/getting-started` | Getting Started Guide | 7-step intro to financial modeling with Horizon |
-| `/guides/saas-financial-model` | SaaS Model Guide | SaaS-specific modeling: MRR, churn, LTV:CAC, NRR |
-| `/guides/financial-statements` | Financial Statements Guide | Income Statement, Balance Sheet, Cash Flow Statement |
+| `/resources` | Resources | Educational guides, blog articles, glossary, demo |
+| `/blog` | Blog | Articles on financial modeling and startup finance (from DB) |
+| `/blog/:slug` | Blog Post | Individual article with related articles, SEO meta |
+| `/contact` | Contact | Contact form with demo, scheduling, and support cards |
+| `/guides` | Guides Index | All educational guides |
+| `/guides/getting-started` | Getting Started | 7-step intro to financial modeling |
+| `/guides/saas-financial-model` | SaaS Guide | SaaS-specific modeling walkthrough |
+| `/guides/financial-statements` | Statements Guide | Income Statement, Balance Sheet, Cash Flow |
+| `/whats-new` | Changelog | Product updates (from DB) |
 | `/legal/privacy-policy` | Privacy Policy | — |
 | `/legal/terms-of-service` | Terms of Service | — |
 
-### Admin Pages (authenticated)
+### Admin Pages (MFA-gated)
 
 | Route | Description |
 |---|---|
-| `/admin` | Overview dashboard |
-| `/admin/users` | User management |
-| `/admin/pdf-downloads` | PDF download analytics |
-| `/admin/contact-forms` | Contact form submissions |
-| `/admin/ab-testing` | A/B test management |
+| `/admin` | Dashboard overview |
+| `/admin/mfa` | MFA setup |
+| `/admin/blog` | Blog CMS |
+| `/admin/changelog` | Changelog manager |
+| `/admin/contacts` | Contact form submissions |
 
 ---
 
-## Business Types Supported
+## Business Types
 
-Horizon supports **9 business types**. All are reflected across the marketing site (Home, Features, Pricing, Methodology, Contact form):
+Horizon supports **11 business types** in 4 categories:
 
-1. SaaS
-2. E-Commerce
-3. Professional Services
-4. Marketplace
-5. Land Development
-6. Real Estate
-7. Homestead Development
-8. Contractor/Construction *(added Feb 22, 2026)*
-9. Custom
+| Category | Types |
+|----------|-------|
+| Digital & Tech | SaaS, E-Commerce, Marketplace |
+| Services | Professional Services, Hybrid & Custom, Pre-Revenue |
+| Property & Development | Land Development, Real Estate, Homestead Development |
+| Specialty | Contractor, Equipment Leasing, Insurance Broker |
 
 ---
 
-## Blog Articles
+## Beta Program
 
-12 original articles at `/blog`, each with a dedicated detail page, category tag, read time, and related articles:
+Horizon is currently in beta with 100 total spots at 75% off regular pricing.
 
-| Slug | Title | Category |
-|---|---|---|
-| `saas-runway-bank-balance-trap` | SaaS Runway: The Bank Balance Trap | SaaS |
-| `marketplace-gmv-vs-revenue` | Marketplace Dynamics: GMV vs. Revenue | Business Models |
-| `service-business-cash-flow-gaps` | Managing Cash Flow Gaps in a Service Business | Business Models |
-| `scenario-planning-guide` | Best Case, Worst Case: How to Build Scenarios | Strategy |
-| `hiring-budget-guide` | Budgeting for Teams: Salary vs. Fully Loaded Cost | Strategy |
-| `ltv-cac-explained` | LTV:CAC Ratio — The Metric Investors Obsess Over | SaaS |
-| `understanding-forecast-logic-flow` | Understanding Your Forecast's Flow: From Inputs to Net Income | Getting Started |
-| `guided-setup-wizard-tutorial` | Build Your First Financial Model in Minutes | Getting Started |
-| `comparing-financial-scenarios` | Reading Your Scenario Results: What the Numbers Are Telling You | Strategy |
-| `job-costing-for-contractors` | Understanding Job Costing for Contractors | Business Models |
-| `real-estate-noi-cap-rate` | Real Estate NOI and Cap Rate Analysis | Business Models |
-| `land-development-absorption-rate` | Managing Absorption Rate in Land Development | Business Models |
-
----
-
-## Educational Guides
-
-Three full-length guides at `/guides`:
-
-| Route | Title |
-|---|---|
-| `/guides/getting-started` | Getting Started with Financial Modeling |
-| `/guides/saas-financial-model` | How to Build a SaaS Financial Model |
-| `/guides/financial-statements` | Understanding Your Financial Statements |
-
----
-
-## RSS Feed
-
-Live at `/feed.xml` — all 12 blog posts in RSS 2.0 format. Autodiscovery link tag in `index.html`.
+The marketing site reflects this across all pages:
+- All primary CTAs say "Join Beta" and link to `SIGNUP_URL("beta")`
+- Homepage has a top notification bar and CTA strip between hero and business types
+- Pricing page has a beta banner pill below the hero
+- Pricing cards link to plan-specific signup URLs (`?plan=free`, `?plan=pro`, `?plan=premium`)
+- Trust badge reads "Beta open now · Free plan available"
 
 ---
 
 ## Key Files
 
 ```
-client/src/pages/          ← All public page components
-client/src/components/     ← Nav, Footer, shared UI
-client/src/lib/constants.ts ← BUSINESS_TYPES, BRAND colors, URLs
-client/public/             ← Static assets (Methodology PDF, images)
-server/rss.ts              ← RSS feed Express route
-server/routers.ts          ← tRPC procedures (contact form, admin, analytics)
-drizzle/schema.ts          ← Database schema
+client/src/pages/              All public page components
+client/src/components/         Nav, Footer, shared UI
+client/src/lib/constants.ts    BUSINESS_TYPES, BRAND colors, URLs, SIGNUP_URL
+client/src/App.tsx             Route definitions (Wouter)
+server/routers.ts              tRPC procedures (contact, blog, changelog, analytics)
+server/db.ts                   All database operations
+drizzle/schema.ts              Database schema
+render.yaml                    Render hosting config
 ```
 
 ---
@@ -126,58 +134,26 @@ drizzle/schema.ts          ← Database schema
 ## Brand
 
 - **Primary color:** Gold `#bb935b`
-- **Font:** Inter (body), system serif (headings)
-- **Logo:** Startup Anthology wordmark + icon
-- **Tone:** Direct, informative, no jargon. Startup employees first, founders second.
+- **Secondary:** Black `#1a1a1a`
+- **Logo:** Startup Anthology wordmark + icon (stored in Cloudflare R2)
+- **Tagline:** Educate. Equip. Elevate.
+- **Tone:** Direct, informative, no jargon. Written for startup employees and founders.
 
 ---
 
-## Development
+## RSS Feed
 
-```bash
-pnpm install
-pnpm dev          # Start dev server on :3000
-pnpm build        # Production build
-pnpm db:push      # Push schema changes to database
-pnpm test         # Run Vitest tests
-```
+Live at `/feed.xml` — all blog posts in RSS 2.0 format. Autodiscovery link tag in `index.html`.
 
 ---
 
-## Changelog
+## Environment Variables
 
-### Feb 27, 2026
-- Added `/guides` index page
-- Fixed footer copy to prioritize startup employees over founders
-- Added cross-links between blog articles and Educational Guides
-- Fixed broken blog link in Financial Statements guide
-
-### Feb 26, 2026
-- Created "Understanding Your Financial Statements" guide (`/guides/financial-statements`)
-- Created "How to Build a SaaS Financial Model" guide (`/guides/saas-financial-model`)
-- Created "Getting Started with Financial Modeling" guide (`/guides/getting-started`)
-- Added Latest Articles section to Resources page
-- Added RSS feed at `/feed.xml` with autodiscovery
-- Added same-category related articles to all blog post pages
-- Added category filter pill bar to blog index
-- Added specific publish dates to all 12 blog posts
-
-### Feb 25, 2026
-- Added 12 original blog articles replacing placeholder content
-- Renamed blog from "The Horizon Blog" to "The Startup Anthology Blog"
-- Created BlogPost detail page with SEO meta, related articles, CTA
-- Added Contractor/Construction to Contact form topic options (UI + tRPC validation)
-- Regenerated Methodology PDF to include Contractor/Construction as 9th business type
-
-### Feb 24, 2026
-- Full site copy and SEO audit
-- Added Open Graph and Twitter Card meta to all pages
-- Added react-helmet-async for per-page SEO
-- Removed placeholder social proof section from Home page
-- Removed banned phrases from hero and brand statement copy
-- Added brief Startup Anthology Suite mention across Home, About, Features, Pricing
-
-### Feb 22, 2026
-- Added Contractor/Construction as 9th business type across all pages (Home, Features, Pricing, Methodology)
-- Updated `constants.ts` BUSINESS_TYPES array
-- Updated Methodology PDF reference count from 8 to 9
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` | Neon PostgreSQL connection string |
+| `JWT_SECRET` | Secret for signing JWT session tokens |
+| `NODE_ENV` | `production` or `development` |
+| `HCAPTCHA_SECRET_KEY` | hCaptcha server-side secret |
+| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time) |
+| `ADMIN_EMAIL` | Email that gets auto-promoted to admin on registration |
