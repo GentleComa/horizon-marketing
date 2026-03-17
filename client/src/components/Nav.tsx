@@ -128,7 +128,7 @@ export default function Nav() {
           </a>
           <a href={LOGIN_URL} className="no-underline">
             <Button size="sm" className="text-white" style={{ backgroundColor: BRAND.gold }}>
-              Try Horizon Free
+              Join Beta
             </Button>
           </a>
         </div>
@@ -187,7 +187,7 @@ export default function Nav() {
               </a>
               <a href={LOGIN_URL} className="no-underline flex-1">
                 <Button size="sm" className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
-                  Try Horizon Free
+                  Join Beta
                 </Button>
               </a>
             </div>

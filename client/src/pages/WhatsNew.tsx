@@ -221,12 +221,12 @@ export default function WhatsNew() {
           <div className="max-w-2xl mx-auto px-4 text-center">
             <h2 className="text-2xl font-bold mb-3">Ready to try Horizon?</h2>
             <p className="text-muted-foreground mb-6 text-sm">
-              Free plan available. No credit card required.
+              Beta open now. Free plan available. No credit card required.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <a href="https://horizon.startupanthology.com" className="no-underline">
                 <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
-                  Try Horizon Free
+                  Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>

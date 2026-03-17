@@ -280,6 +280,20 @@ export default function Contact() {
                   </div>
                 </div>
 
+                {/* Schedule a Demo */}
+                <div className="bg-card rounded-xl border border-border/60 shadow-sm p-8">
+                  <h3 className="text-xl font-bold mb-3">Schedule a Demo</h3>
+                  <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
+                    Want a personalized walkthrough of Horizon? Select "Request a Demo" in the contact form or book a time directly.
+                  </p>
+                  <a href="mailto:info@startupanthology.com?subject=Demo%20Request">
+                    <Button variant="outline" className="w-full border-border">
+                      Book a Time
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </a>
+                </div>
+
                 {/* Direct Contact */}
                 <div className="bg-card rounded-xl border border-border/60 shadow-sm p-8">
                   <h3 className="text-xl font-bold mb-4">Other Ways to Reach Us</h3>

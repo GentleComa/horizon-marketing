@@ -327,7 +327,7 @@ export default function Methodology() {
             <div className="flex flex-wrap gap-4 justify-center">
               <a href={LOGIN_URL}>
                 <Button size="lg" style={{ backgroundColor: BRAND.gold }} className="text-white">
-                  Try Horizon Free
+                  Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>

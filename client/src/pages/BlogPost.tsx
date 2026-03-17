@@ -180,7 +180,7 @@ export default function BlogPost() {
             </p>
             <a href={LOGIN_URL}>
               <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
-                Try Horizon Free
+                Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>

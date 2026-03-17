@@ -33,7 +33,7 @@ const PLANS = [
       "Help center",
       "PDF export",
     ],
-    cta: "Get Started",
+    cta: "Join Beta — Free",
     highlight: false,
   },
   {
@@ -54,7 +54,7 @@ const PLANS = [
       "Model changelog & versioning",
       "In-app support chat",
     ],
-    cta: "Upgrade to Pro",
+    cta: "Join Beta — Pro",
     highlight: true,
   },
   {
@@ -73,7 +73,7 @@ const PLANS = [
       "Complete methodology report (PDF)",
       "Priority support",
     ],
-    cta: "Go Premium",
+    cta: "Join Beta — Premium",
     highlight: false,
   },
 ];
@@ -169,8 +169,11 @@ export default function Pricing() {
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
               Simple, Transparent Pricing
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-10">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
               Start free. Upgrade when you need more. No surprises, no hidden fees, no credit card required to begin.
+            </p>
+            <p className="text-sm font-medium px-4 py-2 rounded-full inline-block mb-10" style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}>
+              Horizon is currently in beta. All plans are live — start building today.
             </p>
 
             {/* Billing toggle */}
@@ -359,7 +362,7 @@ export default function Pricing() {
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>
                 <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
-                  Get Started for Free
+                  Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>

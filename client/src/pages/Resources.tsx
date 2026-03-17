@@ -279,7 +279,7 @@ export default function Resources() {
             </p>
             <a href={LOGIN_URL}>
               <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
-                Try Horizon Free
+                Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>

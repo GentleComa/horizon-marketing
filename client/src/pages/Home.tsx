@@ -127,7 +127,7 @@ export default function Home() {
                 <div className="flex flex-wrap gap-4">
                   <a href={LOGIN_URL}>
                     <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
-                      Start Free Today
+                      Join Beta
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
@@ -140,7 +140,7 @@ export default function Home() {
                 <div className="flex items-center gap-6 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-green-600" />
-                    <span>Free forever plan · Beta open now</span>
+                    <span>Beta open now · Free plan available</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />
@@ -354,7 +354,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <a href={LOGIN_URL}>
-                  <Button variant="outline" className="w-full border-border">Get Started</Button>
+                  <Button variant="outline" className="w-full border-border">Join Beta — Free</Button>
                 </a>
               </Card>
 
@@ -381,7 +381,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <a href={LOGIN_URL}>
-                  <Button className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>Upgrade to Pro</Button>
+                  <Button className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>Join Beta — Pro</Button>
                 </a>
               </Card>
 
@@ -402,7 +402,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <a href={LOGIN_URL}>
-                  <Button variant="outline" className="w-full border-border">Go Premium</Button>
+                  <Button variant="outline" className="w-full border-border">Join Beta — Premium</Button>
                 </a>
               </Card>
             </div>
@@ -440,7 +440,7 @@ export default function Home() {
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>
                 <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
-                  Start Free Today
+                  Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>

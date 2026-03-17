@@ -223,7 +223,7 @@ export default function Blog() {
             </p>
             <a href={LOGIN_URL}>
               <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
-                Get Started for Free
+                Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>

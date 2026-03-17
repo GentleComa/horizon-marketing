@@ -351,7 +351,7 @@ export default function Features() {
             <div className="flex flex-wrap justify-center gap-4">
               <a href={LOGIN_URL}>
                 <Button size="lg" className="text-white" style={{ backgroundColor: BRAND.gold }}>
-                  Start Free Today
+                  Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
