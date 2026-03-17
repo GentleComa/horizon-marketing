@@ -117,6 +117,17 @@ export default function Home() {
       <Nav />
       <main className="pt-16">
 
+        {/* ─── BETA BANNER (TOP) ─── */}
+        <div className="border-b border-border/50" style={{ backgroundColor: `${BRAND.gold}10` }}>
+          <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-center gap-3 text-sm">
+            <span className="font-semibold px-2 py-0.5 rounded-full text-xs text-white" style={{ backgroundColor: BRAND.gold }}>Beta</span>
+            <span className="text-foreground">Horizon is now in beta — 75% off regular pricing. 100 spots available.</span>
+            <a href={LOGIN_URL} className="font-medium no-underline hover:underline" style={{ color: BRAND.gold }}>
+              Join Beta <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
         {/* ─── HERO ─── */}
         <section className="relative overflow-hidden py-24 lg:py-36">
           <div className="relative max-w-6xl mx-auto px-4">
@@ -169,6 +180,22 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ─── BETA CTA STRIP ─── */}
+        <section className="py-6" style={{ backgroundColor: `${BRAND.gold}08` }}>
+          <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+            <div>
+              <p className="text-base font-semibold text-foreground">Join the Horizon Beta</p>
+              <p className="text-sm text-muted-foreground">75% off regular pricing. Free plan available. Limited spots.</p>
+            </div>
+            <a href={LOGIN_URL} className="shrink-0">
+              <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
+                Join Beta
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </a>
           </div>
         </section>
 
