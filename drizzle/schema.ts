@@ -2,7 +2,7 @@ import { boolean, integer, pgEnum, pgTable, serial, text, timestamp, varchar } f
 
 // ─── Enums ───
 export const roleEnum = pgEnum("role", ["user", "admin"]);
-export const topicEnum = pgEnum("topic", ["demo_request", "pricing_question", "partnership", "support", "feedback", "other"]);
+export const topicEnum = pgEnum("topic", ["demo_request", "pricing_question", "contractor_construction", "partnership", "support", "feedback", "other"]);
 export const priorityEnum = pgEnum("priority", ["low", "medium", "high", "urgent"]);
 export const statusEnum = pgEnum("status", ["new", "read", "replied", "archived"]);
 export const experimentStatusEnum = pgEnum("experiment_status", ["draft", "running", "paused", "completed"]);

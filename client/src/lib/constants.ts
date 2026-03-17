@@ -41,5 +41,7 @@ export const BUSINESS_TYPES = [
   { label: "Land Development", icon: "MapPin" },
   { label: "Real Estate", icon: "Building" },
   { label: "Homestead Development", icon: "Home" },
+  { label: "Equipment Leasing", icon: "Truck" },
+  { label: "Insurance Broker", icon: "Shield" },
   { label: "Custom", icon: "Target" },
 ] as const;

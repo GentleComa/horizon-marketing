@@ -19,7 +19,7 @@ import { ENV } from "./_core/env";
 import { sendPasswordResetEmail } from "./_core/email";
 import crypto from "crypto";
 import { METHODOLOGY_PDF_URL } from "../shared/const";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 
@@ -28,8 +28,8 @@ export const appRouter = router({
   auth: router({
     me: publicProcedure.query(opts => {
       if (!opts.ctx.user) return null;
-      // Don't send passwordHash to the client
-      const { passwordHash, ...safeUser } = opts.ctx.user;
+      // Don't send sensitive fields to the client
+      const { passwordHash, mfaSecret, resetToken, resetTokenExpiresAt, ...safeUser } = opts.ctx.user;
       return safeUser;
     }),
     logout: publicProcedure.mutation(({ ctx }) => {
@@ -570,7 +570,7 @@ export const appRouter = router({
         .select()
         .from(changelogEntries)
         .where(eq(changelogEntries.published, true))
-        .orderBy(changelogEntries.createdAt);
+        .orderBy(desc(changelogEntries.createdAt));
       return rows;
     }),
 

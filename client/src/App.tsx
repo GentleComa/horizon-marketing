@@ -5,25 +5,27 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-import Features from "./pages/Features";
-import Pricing from "./pages/Pricing";
-import About from "./pages/About";
-import Resources from "./pages/Resources";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import Contact from "./pages/Contact";
-import Legal from "./pages/Legal";
-import Methodology from "./pages/Methodology";
-import GettingStartedGuide from "./pages/GettingStartedGuide";
-import SaasModelGuide from "./pages/SaasModelGuide";
-import FinancialStatementsGuide from "./pages/FinancialStatementsGuide";
-import Guides from "./pages/Guides";
-import WhatsNew from "./pages/WhatsNew";
-import Demo from "./pages/Demo";
-import ResetPassword from "./pages/ResetPassword";
 import { Loader2 } from "lucide-react";
 import PWAInstallPrompt from "./components/PWAInstallPrompt";
+
+// Lazy load public pages
+const Home = lazy(() => import("./pages/Home"));
+const Features = lazy(() => import("./pages/Features"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const About = lazy(() => import("./pages/About"));
+const Resources = lazy(() => import("./pages/Resources"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Legal = lazy(() => import("./pages/Legal"));
+const Methodology = lazy(() => import("./pages/Methodology"));
+const GettingStartedGuide = lazy(() => import("./pages/GettingStartedGuide"));
+const SaasModelGuide = lazy(() => import("./pages/SaasModelGuide"));
+const FinancialStatementsGuide = lazy(() => import("./pages/FinancialStatementsGuide"));
+const Guides = lazy(() => import("./pages/Guides"));
+const WhatsNew = lazy(() => import("./pages/WhatsNew"));
+const Demo = lazy(() => import("./pages/Demo"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 
 // Lazy load admin pages
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
@@ -33,14 +35,16 @@ const ChangelogManager = lazy(() => import("./pages/admin/ChangelogManager"));
 const AdminBlog = lazy(() => import("./pages/admin/AdminBlog"));
 const ContactSubmissions = lazy(() => import("./pages/admin/ContactSubmissions"));
 
-// Loading fallback for lazy-loaded admin pages
-function AdminLoading() {
+// Shared loading fallback
+function PageLoading() {
   return (
     <div className="flex items-center justify-center min-h-screen">
       <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
     </div>
   );
 }
+
+const AdminLoading = PageLoading;
 
 // Admin wrapper that applies MFA gate + layout
 function AdminPage({ children }: { children: React.ReactNode }) {
@@ -83,6 +87,7 @@ function Router() {
   return (
     <>
       <ScrollToTop />
+      <Suspense fallback={<PageLoading />}>
       <Switch>
         {/* Public pages */}
         <Route path="/" component={Home} />
@@ -128,6 +133,7 @@ function Router() {
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
+      </Suspense>
     </>
   );
 }

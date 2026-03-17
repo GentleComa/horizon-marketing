@@ -148,7 +148,7 @@ export default function FinancialStatementsGuide() {
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://startupanthology.com/guides/financial-statements" />
         <meta property="og:site_name" content="Startup Anthology" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href="https://startupanthology.com/guides/financial-statements" />
       </Helmet>
@@ -158,14 +158,14 @@ export default function FinancialStatementsGuide() {
         {/* Header */}
         <section className="py-16 lg:py-20 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <Link href="/resources">
+            <Link href="/guides">
               <Button
                 variant="ghost"
                 size="sm"
                 className="mb-8 p-0 h-auto text-muted-foreground hover:bg-transparent hover:text-foreground"
               >
                 <ArrowLeft className="mr-1.5 h-4 w-4" />
-                Back to Resources
+                Back to Guides
               </Button>
             </Link>
 

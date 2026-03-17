@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND } from "@/lib/constants";
 import { useRoute } from "wouter";
+import { useEffect } from "react";
 
 const PRIVACY_POLICY = {
   title: "Privacy Policy",
@@ -88,6 +89,12 @@ const TERMS_OF_SERVICE = {
 export default function Legal() {
   const [isPrivacy] = useRoute("/legal/privacy-policy");
   const doc = isPrivacy ? PRIVACY_POLICY : TERMS_OF_SERVICE;
+
+  useEffect(() => {
+    document.title = isPrivacy
+      ? "Privacy Policy | Startup Anthology"
+      : "Terms of Service | Startup Anthology";
+  }, [isPrivacy]);
 
   return (
     <div className="min-h-screen bg-background">

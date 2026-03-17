@@ -209,6 +209,8 @@ export default function Home() {
                 className="h-16 w-auto object-contain"
                 width="256"
                 height="256"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Built for every business type</p>
@@ -455,7 +457,7 @@ export default function Home() {
         {/* ─── FINAL CTA ─── */}
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
-            <img src={IMAGES.ctaBackground} alt="Abstract background pattern" className="w-full h-full object-cover opacity-40" />
+            <img src={IMAGES.ctaBackground} alt="Abstract background pattern" className="w-full h-full object-cover opacity-40" loading="lazy" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/50" />
           </div>
           <div className="relative max-w-3xl mx-auto px-4 text-center">
@@ -464,6 +466,10 @@ export default function Home() {
                 src={BRAND.logoSquare}
                 alt="Startup Anthology Logo"
                 className="h-20 w-auto object-contain opacity-90"
+                width="256"
+                height="256"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">

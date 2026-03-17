@@ -3,7 +3,7 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * All pricing verified from codebase: seed-stripe-products.ts
  */
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -137,9 +137,9 @@ const FAQ = [
   },
   {
     q: "What's included in the methodology report?",
-    a: "Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 11 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Visit our <a href='/methodology' class='underline' style='color: #bb935b'>Methodology page</a> to learn more and download the report.",
+    a: <>Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 11 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Visit our{" "}<Link href="/methodology" className="underline" style={{ color: BRAND.gold }}>Methodology page</Link>{" "}to learn more and download the report.</>,
   },
-];
+] satisfies { q: string; a: React.ReactNode }[];
 
 function CellValue({ val }: { val: boolean | string }) {
   if (typeof val === "string") return <span className="text-sm text-foreground">{val}</span>;

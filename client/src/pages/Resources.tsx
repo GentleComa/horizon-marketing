@@ -122,7 +122,7 @@ export default function Resources() {
         <meta property="og:title" content="Resources — Startup Financial Education | Startup Anthology" />
         <meta property="og:description" content="Guides, glossaries, demos, and tools to help you master financial modeling with Horizon." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta property="og:url" content="https://startupanthology.com/resources" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />

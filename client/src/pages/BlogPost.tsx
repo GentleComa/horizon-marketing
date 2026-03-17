@@ -81,7 +81,7 @@ export default function BlogPost() {
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://startupanthology.com/blog/${post.slug}`} />
         <meta property="og:site_name" content="Startup Anthology" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={`https://startupanthology.com/blog/${post.slug}`} />
       </Helmet>

@@ -97,7 +97,7 @@ export default function About() {
             <p className="text-sm font-medium uppercase tracking-wider mb-3" style={{ color: BRAND.gold }}>For You</p>
             <h2 className="text-3xl font-bold mb-6">Built for Every Stage of Business</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Whether you're launching a side project, managing a growing team, or planning your next expansion, Horizon grows with you. We support 9 business model types — SaaS, E-Commerce, Professional Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, and Custom — so your forecast fits how your business actually works.
+              Whether you're launching a side project, managing a growing team, or planning your next expansion, Horizon grows with you. We support 11 business model types — SaaS, E-Commerce, Professional Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom — so your forecast fits how your business actually works.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               We're built for the operators, the planners, and the decision-makers who keep the business moving forward.

@@ -93,7 +93,7 @@ export default function Blog() {
         <meta property="og:title" content="Blog — Startup Finance Insights | Startup Anthology" />
         <meta property="og:description" content="Financial modeling tips, startup planning guides, and fundraising strategy from the Startup Anthology team." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta property="og:url" content="https://startupanthology.com/blog" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />

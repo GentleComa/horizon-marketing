@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
@@ -10,6 +10,10 @@ export default function ResetPassword() {
   const params = new URLSearchParams(search);
   const token = params.get("token") ?? "";
   const email = params.get("email") ?? "";
+
+  useEffect(() => {
+    document.title = "Reset Password | Startup Anthology";
+  }, []);
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -80,6 +84,7 @@ export default function ResetPassword() {
               <input
                 type="password"
                 placeholder="New password"
+                aria-label="New password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -89,6 +94,7 @@ export default function ResetPassword() {
               <input
                 type="password"
                 placeholder="Confirm new password"
+                aria-label="Confirm new password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 required

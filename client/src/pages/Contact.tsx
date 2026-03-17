@@ -85,7 +85,7 @@ export default function Contact() {
         <meta property="og:title" content="Contact Startup Anthology" />
         <meta property="og:description" content="Get in touch with the Startup Anthology team. Request a demo of Horizon, ask a pricing question, or reach out about partnerships." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta property="og:url" content="https://startupanthology.com/contact" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />

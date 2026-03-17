@@ -54,7 +54,7 @@ export default function Guides() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://startupanthology.com/guides" />
         <meta property="og:site_name" content="Startup Anthology" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href="https://startupanthology.com/guides" />
       </Helmet>

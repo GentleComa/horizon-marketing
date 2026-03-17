@@ -54,7 +54,7 @@ export default function Methodology() {
         <meta property="og:title" content="Methodology — How Horizon Scores Your Financial Health" />
         <meta property="og:description" content="Transparent documentation of Horizon's Health Score methodology. AI-driven analysis calibrated for 11 business types." />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta property="og:url" content="https://startupanthology.com/methodology" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />
