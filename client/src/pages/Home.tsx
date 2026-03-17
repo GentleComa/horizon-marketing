@@ -14,7 +14,7 @@ import { IMAGES, BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
 import {
   Layers, ShoppingCart, Briefcase, Store, MapPin, Building, Home as HomeIcon, Target,
   BarChart3, Brain, Wallet, GitCompare,
-  ArrowRight, CheckCircle2, HardHat, Shield, Users,
+  ArrowRight, CheckCircle2, HardHat, Shield, Users, Truck, ShieldCheck, Rocket,
 } from "lucide-react";
 
 const BUSINESS_TYPES = [
@@ -22,10 +22,12 @@ const BUSINESS_TYPES = [
   { label: "E-Commerce", Icon: ShoppingCart },
   { label: "Professional Services", Icon: Briefcase },
   { label: "Marketplace", Icon: Store },
-  { label: "Contractor / Construction", Icon: HardHat },
   { label: "Land Development", Icon: MapPin },
   { label: "Real Estate", Icon: Building },
   { label: "Homestead Development", Icon: HomeIcon },
+  { label: "Contractor", Icon: HardHat },
+  { label: "Equipment Leasing", Icon: Truck },
+  { label: "Insurance Broker", Icon: ShieldCheck },
   { label: "Custom", Icon: Target },
 ];
 
@@ -71,12 +73,13 @@ const PAIN_BLOCKS = [
   },
 ];
 
-type Tab = "digital" | "services" | "property";
+type Tab = "digital" | "services" | "property" | "specialty";
 
 const MODEL_TABS: { key: Tab; label: string }[] = [
   { key: "digital", label: "Digital & Tech" },
   { key: "services", label: "Services" },
   { key: "property", label: "Property & Development" },
+  { key: "specialty", label: "Specialty" },
 ];
 
 const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]> = {
@@ -87,13 +90,18 @@ const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]
   ],
   services: [
     { title: "Professional Services", desc: "Retainer and project-based revenue modeling with utilization rates and billing structures for service businesses.", best: "Consulting firms, agencies, freelancers, law firms" },
-    { title: "Contractor / Construction", desc: "Job pipeline management with per-job cost tracking, deposit and progress payment recognition, and overhead modeling.", best: "General contractors, construction companies, subcontractors" },
     { title: "Hybrid & Custom", desc: "Combine multiple revenue streams or build a completely custom model for any business structure.", best: "Unique business models, multi-revenue companies" },
+    { title: "Pre-Revenue", desc: "Model your runway, burn rate, and projected growth even before you've earned your first dollar.", best: "Pre-launch startups, early-stage companies, fundraising teams" },
   ],
   property: [
     { title: "Land Development", desc: "Project-based lot sale modeling with entitlement timelines, absorption rates, and development phase tracking.", best: "Land developers, subdivision projects, lot sales" },
     { title: "Real Estate", desc: "Rental unit modeling with vacancy rates, lease-up periods, rent escalation, and property management costs.", best: "Rental properties, commercial real estate, REITs" },
     { title: "Homestead Development", desc: "Phased construction with memberships, events, and multi-stream revenue modeling for mixed-use developments.", best: "Homestead communities, mixed-use developments" },
+  ],
+  specialty: [
+    { title: "Contractor", desc: "Job-based revenue modeling with bid pipeline tracking, win rates, and job costing for materials, labor, and overhead.", best: "General contractors, construction companies, subcontractors" },
+    { title: "Equipment Leasing", desc: "Fleet-based revenue modeling with fleet utilization, lease terms, maintenance costs, and depreciation tracking.", best: "Equipment rental companies, fleet operators, leasing firms" },
+    { title: "Insurance Broker", desc: "Commission-based revenue modeling with policy renewals, carrier bonuses, and multi-line portfolio management.", best: "Insurance brokers, agencies, independent agents" },
   ],
 };
 
@@ -292,7 +300,7 @@ export default function Home() {
                 Find the Right Model for Your Business
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Nine business types organized by category. Each comes with tailored revenue drivers, industry-specific KPIs, and smart defaults to get you started fast.
+                Eleven business types organized by category. Each comes with tailored revenue drivers, industry-specific KPIs, and smart defaults to get you started fast.
               </p>
             </div>
 
@@ -371,9 +379,9 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$25</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Unlimited models. All 9 business types.</p>
+                <p className="text-sm text-muted-foreground mb-6">Unlimited models. All 11 business types.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["Unlimited financial models", "All 9 business types", "Complete financial statements", "Full KPIs (CAC, LTV, Runway)", "TAM/SAM/SOM market sizing", "Staff team planning", "Custom branding"].map((f) => (
+                  {["Unlimited financial models", "All 11 business types", "Complete financial statements", "Full KPIs (CAC, LTV, Runway)", "TAM/SAM/SOM market sizing", "Staff team planning", "Custom branding"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>

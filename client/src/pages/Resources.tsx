@@ -53,7 +53,7 @@ const RESOURCE_SECTIONS = [
   {
     Icon: FlaskConical,
     title: "Methodology Report",
-    description: "A transparent look at how Horizon's AI-powered Health Score works — including benchmark ranges, KPI lists, and scoring rules for all 9 business types.",
+    description: "A transparent look at how Horizon's AI-powered Health Score works — including benchmark ranges, KPI lists, and scoring rules for all 11 business types.",
     link: "/methodology",
     linkLabel: "Read the Methodology",
     external: false,

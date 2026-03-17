@@ -24,7 +24,7 @@ interface Feature {
 }
 
 const MODELING_FEATURES: Feature[] = [
-  { Icon: Layers, title: "9 Business Types, Built In", description: "SaaS, E-Commerce, Professional Services, Marketplace, Contractor/Construction, Land Development, Real Estate, Homestead Development, and Custom. Each comes with tailored revenue drivers and smart defaults." },
+  { Icon: Layers, title: "11 Business Types, Built In", description: "SaaS, E-Commerce, Professional Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom. Each comes with tailored revenue drivers and smart defaults." },
   { Icon: FileText, title: "Live Financial Statements", description: "Income Statement, Balance Sheet, and Cash Flow Statement that update instantly as you change any input. No formulas to write or maintain." },
   { Icon: BarChart3, title: "Custom Revenue Drivers", description: "Model subscriptions, transactions, retainers, marketplace fees, lot sales, job pipelines, and more — with inputs that match how your business actually earns money." },
   { Icon: Users, title: "Staff & Expense Planning", description: "Plan your team with revenue-based scaling triggers. Build expense categories that grow with your business automatically." },
@@ -99,7 +99,7 @@ export default function Features() {
             <div className="mb-12">
               <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Core Modeling</p>
               <h2 className="text-3xl font-bold mb-3">Business Models That Fit Your Business</h2>
-              <p className="text-muted-foreground max-w-xl">Whether you're running a SaaS company, an e-commerce store, a services firm, a marketplace, a contracting business, a land or real estate development, a homestead project, or a custom model — we've got you covered with tailored revenue drivers.</p>
+              <p className="text-muted-foreground max-w-xl">Whether you're running a SaaS company, an e-commerce store, a services firm, a marketplace, a contracting business, a land or real estate development, a homestead project, an equipment leasing operation, an insurance brokerage, or a custom model — we've got you covered with tailored revenue drivers.</p>
             </div>
             <FeatureGrid features={MODELING_FEATURES} />
           </div>
@@ -190,7 +190,7 @@ export default function Features() {
                 </Card>
               ))}
             </div>
-            <p className="text-sm text-muted-foreground text-center mt-8">Available for all business types: SaaS, E-Commerce, Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, and Custom.</p>
+            <p className="text-sm text-muted-foreground text-center mt-8">Available for all business types: SaaS, E-Commerce, Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom.</p>
           </div>
         </section>
 

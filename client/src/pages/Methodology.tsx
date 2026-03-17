@@ -37,8 +37,8 @@ const AI_OUTPUTS = [
 
 const BUSINESS_TYPES = [
   "SaaS", "E-Commerce", "Professional Services", "Marketplace",
-  "Contractor / Construction", "Land Development", "Homestead Development",
-  "Real Estate", "Custom",
+  "Contractor", "Land Development", "Homestead Development",
+  "Real Estate", "Equipment Leasing", "Insurance Broker", "Custom",
 ];
 
 export default function Methodology() {
@@ -49,17 +49,17 @@ export default function Methodology() {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <meta name="description" content="How Horizon's Health Score works: a two-path scoring system with AI-driven analysis and deterministic fallback, calibrated for 9 business types with industry-specific benchmarks." />
+        <meta name="description" content="How Horizon's Health Score works: a two-path scoring system with AI-driven analysis and deterministic fallback, calibrated for 11 business types with industry-specific benchmarks." />
         <meta name="keywords" content="financial health score, financial scoring methodology, AI financial analysis, business benchmarks, financial transparency, Horizon methodology" />
         <meta property="og:title" content="Methodology — How Horizon Scores Your Financial Health" />
-        <meta property="og:description" content="Transparent documentation of Horizon's Health Score methodology. AI-driven analysis calibrated for 9 business types." />
+        <meta property="og:description" content="Transparent documentation of Horizon's Health Score methodology. AI-driven analysis calibrated for 11 business types." />
         <meta property="og:type" content="article" />
         <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
         <meta property="og:url" content="https://startupanthology.com/methodology" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Methodology — How Horizon Scores Your Financial Health" />
-        <meta name="twitter:description" content="Transparent documentation of Horizon's Health Score methodology. AI-driven analysis calibrated for 9 business types." />
+        <meta name="twitter:description" content="Transparent documentation of Horizon's Health Score methodology. AI-driven analysis calibrated for 11 business types." />
         <link rel="canonical" href="https://startupanthology.com/methodology" />
       </Helmet>
       <Nav />
@@ -168,7 +168,7 @@ export default function Methodology() {
         <section className="py-16">
           <div className="max-w-4xl mx-auto px-4">
             <p className="text-sm font-medium uppercase tracking-wider mb-3" style={{ color: BRAND.gold }}>Calibrated by Business Type</p>
-            <h2 className="text-3xl font-bold mb-4">9 Business Types, 9 Sets of Benchmarks</h2>
+            <h2 className="text-3xl font-bold mb-4">11 Business Types, 11 Sets of Benchmarks</h2>
             <p className="text-muted-foreground mb-8 leading-relaxed">
               "Healthy" looks different for every business. A SaaS company's gross margin target has nothing in common with a land developer's absorption rate. The AI analyst receives industry-specific context, benchmarks, and focus areas for each model type.
             </p>
@@ -310,7 +310,7 @@ export default function Methodology() {
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold mb-4">Download the Complete Methodology Report</h2>
               <p className="text-lg text-muted-foreground">
-                The full PDF includes exact benchmark ranges for all 9 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates.
+                The full PDF includes exact benchmark ranges for all 11 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates.
               </p>
             </div>
             <DownloadForm />

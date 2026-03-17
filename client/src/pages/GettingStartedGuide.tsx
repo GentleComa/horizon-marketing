@@ -18,7 +18,7 @@ const STEPS = [
     number: "01",
     title: "Choose your business type",
     Icon: Target,
-    content: `Horizon supports nine business types: SaaS, E-Commerce, Marketplace, Professional Services, Contractor/Construction, Land Development, Real Estate, Homestead Development, and Custom. Your choice determines which revenue drivers, KPIs, and benchmark ranges apply to your model.
+    content: `Horizon supports eleven business types: SaaS, E-Commerce, Marketplace, Professional Services, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom. Your choice determines which revenue drivers, KPIs, and benchmark ranges apply to your model.
 
 Pick the type that most closely matches how your business earns money — not what industry you're in. A software consulting firm that charges retainers is a Professional Services model, not SaaS. A property management company that earns rental income is a Real Estate model. If your business spans multiple revenue streams, start with your primary one and use the Custom type to layer in secondary sources.`,
     tip: "Not sure which type fits? The Live Demo shows a working example for each. Spend five minutes there before committing to a type.",
