@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: horizon-marketing
+    runtime: node
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: HCAPTCHA_SECRET_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false

@@ -25,7 +25,7 @@ interface EntryFormData {
   date: string;
   type: EntryType;
   description: string;
-  published: number;
+  published: boolean;
 }
 
 const EMPTY_FORM: EntryFormData = {
@@ -34,7 +34,7 @@ const EMPTY_FORM: EntryFormData = {
   date: "",
   type: "new",
   description: "",
-  published: 1,
+  published: true,
 };
 
 export default function ChangelogManager() {
@@ -111,7 +111,7 @@ export default function ChangelogManager() {
   }
 
   function togglePublish(entry: typeof entries[0]) {
-    updateMutation.mutate({ id: entry.id, published: entry.published === 1 ? 0 : 1 });
+    updateMutation.mutate({ id: entry.id, published: !entry.published });
   }
 
   const isSaving = createMutation.isPending || updateMutation.isPending;
@@ -195,8 +195,8 @@ export default function ChangelogManager() {
               <div className="space-y-1">
                 <label className="text-sm font-medium">Status</label>
                 <Select
-                  value={form.published === 1 ? "published" : "draft"}
-                  onValueChange={(v) => setForm({ ...form, published: v === "published" ? 1 : 0 })}
+                  value={form.published ? "published" : "draft"}
+                  onValueChange={(v) => setForm({ ...form, published: v === "published" })}
                 >
                   <SelectTrigger>
                     <SelectValue />
@@ -264,7 +264,7 @@ export default function ChangelogManager() {
                     return (
                       <Card
                         key={entry.id}
-                        className={`p-4 border-border/60 ${entry.published === 0 ? "opacity-60" : ""}`}
+                        className={`p-4 border-border/60 ${!entry.published ? "opacity-60" : ""}`}
                       >
                         <div className="flex items-start gap-3">
                           <span
@@ -275,18 +275,18 @@ export default function ChangelogManager() {
                           </span>
                           <p className="text-sm flex-1 leading-relaxed">{entry.description}</p>
                           <div className="flex items-center gap-1 shrink-0">
-                            {entry.published === 0 && (
+                            {!entry.published && (
                               <Badge variant="outline" className="text-xs text-muted-foreground">Draft</Badge>
                             )}
                             <Button
                               variant="ghost"
                               size="sm"
                               className="h-7 w-7 p-0"
-                              title={entry.published === 1 ? "Unpublish" : "Publish"}
+                              title={entry.published ? "Unpublish" : "Publish"}
                               onClick={() => togglePublish(entry)}
                               disabled={updateMutation.isPending}
                             >
-                              {entry.published === 1
+                              {entry.published
                                 ? <Eye className="h-3.5 w-3.5 text-muted-foreground" />
                                 : <EyeOff className="h-3.5 w-3.5 text-muted-foreground" />
                               }

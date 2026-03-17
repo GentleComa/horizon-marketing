@@ -51,7 +51,7 @@ export default function Nav() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0">
           <img
-            src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/OPThZVaElscXCrel.webp"
+            src={BRAND.logoHorizontalLight}
             alt="Startup Anthology"
             className="h-12 object-contain"
             width="240"

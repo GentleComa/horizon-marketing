@@ -73,7 +73,7 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
     console.error("[Automation] Lead scoring failed:", error);
   }
 
-  // 2. Owner Notification (built-in Manus notification)
+  // 2. Owner Notification
   try {
     const topicLabel = submission.topic.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
     const priorityEmoji = results.priority === "urgent" ? "🔴" : results.priority === "high" ? "🟠" : results.priority === "medium" ? "🟡" : "🟢";
@@ -99,7 +99,7 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
       const db = await getDb();
       if (db) {
         await db.update(contactFormSubmissions)
-          .set({ ownerNotified: 1 })
+          .set({ ownerNotified: true })
           .where(eq(contactFormSubmissions.id, submission.id));
       }
     }
@@ -115,7 +115,7 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
     const db = await getDb();
     if (db) {
       await db.update(contactFormSubmissions)
-        .set({ autoReplySent: 1 })
+        .set({ autoReplySent: true })
         .where(eq(contactFormSubmissions.id, submission.id));
     }
     results.autoReplyPrepared = true;
@@ -181,7 +181,7 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
         const db = await getDb();
         if (db) {
           await db.update(contactFormSubmissions)
-            .set({ slackNotified: 1 })
+            .set({ slackNotified: true })
             .where(eq(contactFormSubmissions.id, submission.id));
         }
       }
@@ -203,7 +203,7 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
       const db = await getDb();
       if (db) {
         await db.update(contactFormSubmissions)
-          .set({ calendarEventCreated: 1 })
+          .set({ calendarEventCreated: true })
           .where(eq(contactFormSubmissions.id, submission.id));
       }
       results.calendarCreated = calendarEventCreated;

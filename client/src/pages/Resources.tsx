@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, LOGIN_URL, HORIZON_URL } from "@/lib/constants";
+import { BRAND, IMAGES, LOGIN_URL, HORIZON_URL } from "@/lib/constants";
 import {
   BookOpen, FileText, HelpCircle, ArrowRight, Newspaper,
   GraduationCap, Calculator, Lightbulb, FlaskConical, Calendar, Clock,
@@ -122,7 +122,7 @@ export default function Resources() {
         <meta property="og:title" content="Resources — Startup Financial Education | Startup Anthology" />
         <meta property="og:description" content="Guides, glossaries, demos, and tools to help you master financial modeling with Horizon." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
         <meta property="og:url" content="https://startupanthology.com/resources" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -268,7 +268,7 @@ export default function Resources() {
             {/* SA Logo */}
             <div className="flex justify-center mb-8">
               <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                src={BRAND.logoSquare}
                 alt="Startup Anthology Logo"
                 className="h-20 w-auto object-contain opacity-90"
               />

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
 import { ArrowRight, Calendar, Clock, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
@@ -93,7 +93,7 @@ export default function Blog() {
         <meta property="og:title" content="Blog — Startup Finance Insights | Startup Anthology" />
         <meta property="og:description" content="Financial modeling tips, startup planning guides, and fundraising strategy from the Startup Anthology team." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
         <meta property="og:url" content="https://startupanthology.com/blog" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -212,7 +212,7 @@ export default function Blog() {
           <div className="max-w-3xl mx-auto px-4 text-center">
             <div className="flex justify-center mb-8">
               <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                src={BRAND.logoSquare}
                 alt="Startup Anthology Logo"
                 className="h-20 w-auto object-contain opacity-90"
               />

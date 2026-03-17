@@ -27,15 +27,9 @@ import PWAInstallPrompt from "./components/PWAInstallPrompt";
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
 const MfaSetup = lazy(() => import("./pages/admin/MfaSetup"));
 const MfaGate = lazy(() => import("./pages/admin/MfaGate"));
-const UserManagement = lazy(() => import("./pages/admin/UserManagement"));
-const PdfDownloadsAnalytics = lazy(() => import("./pages/admin/PdfDownloadsAnalytics"));
-const ContactFormAnalytics = lazy(() => import("./pages/admin/ContactFormAnalytics"));
-const AbTestingManagement = lazy(() => import("./pages/admin/AbTestingManagement"));
-const ContentManager = lazy(() => import("./pages/admin/ContentManager"));
-const NewsletterSubscribers = lazy(() => import("./pages/admin/NewsletterSubscribers"));
 const ChangelogManager = lazy(() => import("./pages/admin/ChangelogManager"));
-const AdminHelp = lazy(() => import("./pages/admin/AdminHelp"));
 const AdminBlog = lazy(() => import("./pages/admin/AdminBlog"));
+const ContactSubmissions = lazy(() => import("./pages/admin/ContactSubmissions"));
 
 // Loading fallback for lazy-loaded admin pages
 function AdminLoading() {
@@ -75,11 +69,11 @@ function AdminMfaPage() {
 // Scroll to top on route change
 function ScrollToTop() {
   const [location] = useLocation();
-  
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
-  
+
   return null;
 }
 
@@ -117,32 +111,14 @@ function Router() {
         <Route path="/admin">
           <AdminPage><Suspense fallback={<AdminLoading />}><AdminOverview /></Suspense></AdminPage>
         </Route>
-        <Route path="/admin/pdf-downloads">
-          <AdminPage><Suspense fallback={<AdminLoading />}><PdfDownloadsAnalytics /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/contact-forms">
-          <AdminPage><Suspense fallback={<AdminLoading />}><ContactFormAnalytics /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/newsletter">
-          <AdminPage><Suspense fallback={<AdminLoading />}><NewsletterSubscribers /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/ab-testing">
-          <AdminPage><Suspense fallback={<AdminLoading />}><AbTestingManagement /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/content">
-          <AdminPage><Suspense fallback={<AdminLoading />}><ContentManager /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/users">
-          <AdminPage><Suspense fallback={<AdminLoading />}><UserManagement /></Suspense></AdminPage>
-        </Route>
         <Route path="/admin/changelog">
           <AdminPage><Suspense fallback={<AdminLoading />}><ChangelogManager /></Suspense></AdminPage>
         </Route>
         <Route path="/admin/blog">
           <AdminPage><Suspense fallback={<AdminLoading />}><AdminBlog /></Suspense></AdminPage>
         </Route>
-        <Route path="/admin/help">
-          <AdminPage><Suspense fallback={<AdminLoading />}><AdminHelp /></Suspense></AdminPage>
+        <Route path="/admin/contacts">
+          <AdminPage><Suspense fallback={<AdminLoading />}><ContactSubmissions /></Suspense></AdminPage>
         </Route>
 
         <Route path="/404" component={NotFound} />

@@ -18,26 +18,19 @@ vi.mock("./db", () => ({
     {
       id: 1, name: "CTA Button Test", page: "/", status: "running",
       variants: [
-        { id: 1, name: "Control", visitors: 100, conversions: 10, isControl: 1 },
-        { id: 2, name: "Variant B", visitors: 100, conversions: 15, isControl: 0 },
+        { id: 1, name: "Control", visitors: 100, conversions: 10, isControl: true },
+        { id: 2, name: "Variant B", visitors: 100, conversions: 15, isControl: false },
       ],
     },
   ]),
   createExperiment: vi.fn().mockResolvedValue({ id: 2 }),
   toggleExperimentStatus: vi.fn().mockResolvedValue({ success: true }),
   deleteExperiment: vi.fn().mockResolvedValue({ success: true }),
-  getAllUsers: vi.fn().mockResolvedValue([
-    { id: 1, openId: "owner1", name: "Owner", email: "owner@test.com", role: "admin", mfaEnabled: 1 },
-    { id: 2, openId: "user2", name: "Regular", email: "regular@test.com", role: "user", mfaEnabled: 0 },
-  ]),
-  updateUserRole: vi.fn().mockResolvedValue({}),
-  disableMfa: vi.fn().mockResolvedValue({}),
 }));
 
 import {
   getAllPdfDownloads, getAllContactSubmissions, getAllPageViews,
   listExperiments, createExperiment, toggleExperimentStatus, deleteExperiment,
-  getAllUsers, updateUserRole, disableMfa,
 } from "./db";
 
 describe("Analytics Data Retrieval", () => {
@@ -113,33 +106,7 @@ describe("A/B Testing Management", () => {
   });
 });
 
-describe("Admin User Management", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("should list all users with roles", async () => {
-    const users = await getAllUsers();
-    expect(users).toHaveLength(2);
-    expect(users[0]).toHaveProperty("role", "admin");
-    expect(users[1]).toHaveProperty("role", "user");
-  });
-
-  it("should promote a user to admin", async () => {
-    await updateUserRole(2, "admin");
-    expect(updateUserRole).toHaveBeenCalledWith(2, "admin");
-  });
-
-  it("should demote an admin and disable MFA", async () => {
-    await updateUserRole(1, "user");
-    await disableMfa(1);
-    expect(updateUserRole).toHaveBeenCalledWith(1, "user");
-    expect(disableMfa).toHaveBeenCalledWith(1);
-  });
-});
-
 describe("Statistical Significance Calculation", () => {
-  // Z-test for two proportions (used in A/B testing)
   function calculateZScore(
     visitorsA: number, conversionsA: number,
     visitorsB: number, conversionsB: number
@@ -149,7 +116,6 @@ describe("Statistical Significance Calculation", () => {
     const pPool = (conversionsA + conversionsB) / (visitorsA + visitorsB);
     const se = Math.sqrt(pPool * (1 - pPool) * (1 / visitorsA + 1 / visitorsB));
     const zScore = se === 0 ? 0 : (pB - pA) / se;
-    // Approximate p-value using normal distribution
     const pValue = 2 * (1 - normalCDF(Math.abs(zScore)));
     return { zScore, pValue, significant: pValue < 0.05 };
   }
@@ -165,14 +131,12 @@ describe("Statistical Significance Calculation", () => {
   }
 
   it("should detect statistically significant difference with large sample", () => {
-    // 10% vs 15% conversion rate with 1000 visitors each
     const result = calculateZScore(1000, 100, 1000, 150);
     expect(result.zScore).toBeGreaterThan(0);
     expect(result.significant).toBe(true);
   });
 
   it("should not flag significance with small sample", () => {
-    // 10% vs 12% with only 50 visitors each
     const result = calculateZScore(50, 5, 50, 6);
     expect(result.significant).toBe(false);
   });

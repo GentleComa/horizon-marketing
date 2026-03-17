@@ -5,23 +5,31 @@ import { publicProcedure, protectedProcedure, adminProcedure, router } from "./_
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import axios from "axios";
+import bcrypt from "bcryptjs";
 import {
   recordPdfDownload, recordPageView, updatePageViewTime, recordContactFormSubmission,
-  getAllUsers, updateUserRole, saveMfaSecret, enableMfa, disableMfa,
-  updateMfaVerifiedAt, getUserById,
+  saveMfaSecret, enableMfa, disableMfa,
+  updateMfaVerifiedAt, getUserById, getUserByEmail,
   getAllPdfDownloads, getAllContactSubmissions, getAllPageViews,
   listExperiments, createExperiment, toggleExperimentStatus, deleteExperiment,
+  upsertUser,
 } from "./db";
+import { createSessionToken } from "./_core/auth";
+import { ENV } from "./_core/env";
 import { METHODOLOGY_PDF_URL } from "../shared/const";
 import { eq } from "drizzle-orm";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
   auth: router({
-    me: publicProcedure.query(opts => opts.ctx.user),
+    me: publicProcedure.query(opts => {
+      if (!opts.ctx.user) return null;
+      // Don't send passwordHash to the client
+      const { passwordHash, ...safeUser } = opts.ctx.user;
+      return safeUser;
+    }),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
@@ -29,6 +37,61 @@ export const appRouter = router({
         success: true,
       } as const;
     }),
+    register: publicProcedure
+      .input(z.object({
+        email: z.string().email().max(320),
+        password: z.string().min(8).max(128),
+        name: z.string().max(255).optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const existing = await getUserByEmail(input.email.toLowerCase().trim());
+        if (existing) {
+          throw new TRPCError({ code: "CONFLICT", message: "An account with this email already exists" });
+        }
+
+        const passwordHash = await bcrypt.hash(input.password, 12);
+        const role = ENV.adminEmail && input.email.toLowerCase() === ENV.adminEmail.toLowerCase()
+          ? "admin" as const
+          : "user" as const;
+
+        const { id } = await upsertUser({
+          email: input.email.toLowerCase().trim(),
+          passwordHash,
+          name: input.name || null,
+          role,
+          lastSignedIn: new Date(),
+        });
+
+        const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
+        const sessionToken = await createSessionToken(id, input.email);
+        const cookieOptions = getSessionCookieOptions(ctx.req);
+        ctx.res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+
+        return { success: true };
+      }),
+    login: publicProcedure
+      .input(z.object({
+        email: z.string().email().max(320),
+        password: z.string().min(1).max(128),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const user = await getUserByEmail(input.email.toLowerCase().trim());
+        if (!user) {
+          throw new TRPCError({ code: "UNAUTHORIZED", message: "Invalid email or password" });
+        }
+
+        const valid = await bcrypt.compare(input.password, user.passwordHash);
+        if (!valid) {
+          throw new TRPCError({ code: "UNAUTHORIZED", message: "Invalid email or password" });
+        }
+
+        const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
+        const sessionToken = await createSessionToken(user.id, user.email);
+        const cookieOptions = getSessionCookieOptions(ctx.req);
+        ctx.res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+
+        return { success: true };
+      }),
   }),
 
   pdf: router({
@@ -40,7 +103,6 @@ export const appRouter = router({
             .max(320, "Email address is too long")
             .refine(
               (email) => {
-                // Block common disposable email domains
                 const disposableDomains = [
                   'tempmail.com',
                   '10minutemail.com',
@@ -67,7 +129,6 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ input }) => {
-        // Verify hCaptcha token
         try {
           const verifyResponse = await axios.post(
             'https://hcaptcha.com/siteverify',
@@ -98,13 +159,12 @@ export const appRouter = router({
           });
         }
 
-        // Record download
         await recordPdfDownload({
           email: input.email.toLowerCase().trim(),
           name: input.name,
           company: input.company,
         });
-        
+
         return {
           success: true,
           downloadUrl: METHODOLOGY_PDF_URL,
@@ -114,35 +174,30 @@ export const appRouter = router({
 
   // ─── MFA ───
   mfa: router({
-    /** Get MFA status for the current user */
     status: protectedProcedure.query(async ({ ctx }) => {
       const user = await getUserById(ctx.user.id);
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
       return {
-        mfaEnabled: user.mfaEnabled === 1,
+        mfaEnabled: user.mfaEnabled,
         mfaVerifiedAt: user.mfaVerifiedAt,
       };
     }),
 
-    /** Generate a new TOTP secret and QR code for enrollment */
     setup: protectedProcedure.mutation(async ({ ctx }) => {
       const user = await getUserById(ctx.user.id);
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
 
-      // Generate a new TOTP secret
       const totp = new OTPAuth.TOTP({
         issuer: "Horizon Admin",
-        label: user.email || user.name || user.openId,
+        label: user.email || user.name || String(user.id),
         algorithm: "SHA1",
         digits: 6,
         period: 30,
         secret: new OTPAuth.Secret({ size: 20 }),
       });
 
-      // Save the secret to the database (not yet enabled)
       await saveMfaSecret(user.id, totp.secret.base32);
 
-      // Generate QR code as data URL
       const otpauthUrl = totp.toString();
       const qrCodeDataUrl = await QRCode.toDataURL(otpauthUrl);
 
@@ -153,7 +208,6 @@ export const appRouter = router({
       };
     }),
 
-    /** Verify a TOTP code and enable MFA */
     verify: protectedProcedure
       .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
       .mutation(async ({ ctx, input }) => {
@@ -164,7 +218,7 @@ export const appRouter = router({
 
         const totp = new OTPAuth.TOTP({
           issuer: "Horizon Admin",
-          label: user.email || user.name || user.openId,
+          label: user.email || user.name || String(user.id),
           algorithm: "SHA1",
           digits: 6,
           period: 30,
@@ -176,23 +230,21 @@ export const appRouter = router({
           throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid verification code. Please try again." });
         }
 
-        // Enable MFA
         await enableMfa(user.id);
         return { success: true };
       }),
 
-    /** Verify MFA code for admin dashboard access (session gate) */
     verifySession: protectedProcedure
       .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
-        if (!user || !user.mfaSecret || user.mfaEnabled !== 1) {
+        if (!user || !user.mfaSecret || !user.mfaEnabled) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "MFA is not enabled for this account." });
         }
 
         const totp = new OTPAuth.TOTP({
           issuer: "Horizon Admin",
-          label: user.email || user.name || user.openId,
+          label: user.email || user.name || String(user.id),
           algorithm: "SHA1",
           digits: 6,
           period: 30,
@@ -204,23 +256,21 @@ export const appRouter = router({
           throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid verification code." });
         }
 
-        // Update verified timestamp
         await updateMfaVerifiedAt(user.id);
         return { success: true, verifiedAt: new Date() };
       }),
 
-    /** Disable MFA (requires current TOTP code for security) */
     disable: protectedProcedure
       .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
-        if (!user || !user.mfaSecret || user.mfaEnabled !== 1) {
+        if (!user || !user.mfaSecret || !user.mfaEnabled) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "MFA is not enabled." });
         }
 
         const totp = new OTPAuth.TOTP({
           issuer: "Horizon Admin",
-          label: user.email || user.name || user.openId,
+          label: user.email || user.name || String(user.id),
           algorithm: "SHA1",
           digits: 6,
           period: 30,
@@ -237,37 +287,8 @@ export const appRouter = router({
       }),
   }),
 
-  // ─── ADMIN USER MANAGEMENT & CONTENT ───
+  // ─── ADMIN ───
   admin: router({
-    /** List all users */
-    listUsers: adminProcedure.query(async () => {
-      return await getAllUsers();
-    }),
-
-    /** Promote a user to admin */
-    promoteUser: adminProcedure
-      .input(z.object({ userId: z.number() }))
-      .mutation(async ({ input, ctx }) => {
-        if (input.userId === ctx.user.id) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot modify your own role." });
-        }
-        await updateUserRole(input.userId, "admin");
-        return { success: true };
-      }),
-
-    /** Demote an admin to regular user */
-    demoteUser: adminProcedure
-      .input(z.object({ userId: z.number() }))
-      .mutation(async ({ input, ctx }) => {
-        if (input.userId === ctx.user.id) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot demote yourself." });
-        }
-        await updateUserRole(input.userId, "user");
-        // Also disable MFA when demoting
-        await disableMfa(input.userId);
-        return { success: true };
-      }),
-
     /** List all content items */
     listContent: adminProcedure.query(async () => {
       const { getDb } = await import("./db");
@@ -303,8 +324,8 @@ export const appRouter = router({
           section: input.section,
           value: input.value,
           label: input.label,
-        });
-        return { id: result.insertId };
+        }).returning({ id: siteContent.id });
+        return { id: result.id };
       }),
 
     /** Update a content item */
@@ -318,7 +339,7 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
         const { siteContent } = await import("../drizzle/schema");
-        await db.update(siteContent).set({ value: input.value }).where(eq(siteContent.id, input.id));
+        await db.update(siteContent).set({ value: input.value, updatedAt: new Date() }).where(eq(siteContent.id, input.id));
         return { success: true };
       }),
 
@@ -399,17 +420,17 @@ export const appRouter = router({
       .mutation(async ({ input, ctx }) => {
         const result = await recordPageView({
           sessionId: input.sessionId,
-          userId: ctx.user?.openId,
+          userId: ctx.user?.email ?? undefined,
           path: input.path,
           referrer: input.referrer,
           userAgent: input.userAgent,
           experimentId: input.experimentId,
           variantId: input.variantId,
         });
-        
+
         return {
           success: true,
-          pageViewId: result?.[0]?.insertId || 0,
+          pageViewId: result?.id || 0,
         };
       }),
 
@@ -417,7 +438,7 @@ export const appRouter = router({
       .input(
         z.object({
           pageViewId: z.number().int().positive(),
-          timeOnPage: z.number().min(0).max(86400), // max 24 hours in seconds
+          timeOnPage: z.number().min(0).max(86400),
         })
       )
       .mutation(async ({ input }) => {
@@ -461,7 +482,6 @@ export const appRouter = router({
           throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to verify CAPTCHA.' });
         }
 
-        // Record submission
         const result = await recordContactFormSubmission({
           sessionId: input.sessionId,
           name: input.name,
@@ -474,8 +494,7 @@ export const appRouter = router({
           variantId: input.variantId,
         });
 
-        // Run automations asynchronously (don't block the response)
-        const submissionId = (result as any)?.[0]?.insertId;
+        const submissionId = result?.id;
         if (submissionId) {
           const { runContactAutomations } = await import("./contactAutomation");
           runContactAutomations({
@@ -494,7 +513,6 @@ export const appRouter = router({
   }),
 
   changelog: router({
-    // Public: list published entries
     list: publicProcedure.query(async () => {
       const { getDb } = await import("./db");
       const db = await getDb();
@@ -503,12 +521,11 @@ export const appRouter = router({
       const rows = await db
         .select()
         .from(changelogEntries)
-        .where(eq(changelogEntries.published, 1))
+        .where(eq(changelogEntries.published, true))
         .orderBy(changelogEntries.createdAt);
       return rows;
     }),
 
-    // Admin: list all entries (including drafts)
     listAll: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
       const { getDb } = await import("./db");
@@ -522,7 +539,6 @@ export const appRouter = router({
       return rows;
     }),
 
-    // Admin: create entry
     create: protectedProcedure
       .input(z.object({
         version: z.string().min(1).max(20),
@@ -530,7 +546,7 @@ export const appRouter = router({
         date: z.string().min(1).max(50),
         type: z.enum(["new", "improved", "fix"]),
         description: z.string().min(1),
-        published: z.number().int().min(0).max(1).default(1),
+        published: z.boolean().default(true),
       }))
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
@@ -542,7 +558,6 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    // Admin: update entry
     update: protectedProcedure
       .input(z.object({
         id: z.number().int(),
@@ -551,7 +566,7 @@ export const appRouter = router({
         date: z.string().min(1).max(50).optional(),
         type: z.enum(["new", "improved", "fix"]).optional(),
         description: z.string().min(1).optional(),
-        published: z.number().int().min(0).max(1).optional(),
+        published: z.boolean().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
@@ -560,11 +575,10 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
         const { changelogEntries } = await import("../drizzle/schema");
         const { id, ...data } = input;
-        await db.update(changelogEntries).set(data).where(eq(changelogEntries.id, id));
+        await db.update(changelogEntries).set({ ...data, updatedAt: new Date() }).where(eq(changelogEntries.id, id));
         return { success: true };
       }),
 
-    // Admin: delete entry
     delete: protectedProcedure
       .input(z.object({ id: z.number().int() }))
       .mutation(async ({ ctx, input }) => {
@@ -579,7 +593,6 @@ export const appRouter = router({
   }),
 
   blog: router({
-    // Public: list published posts (index page)
     list: publicProcedure.query(async () => {
       const { getDb } = await import("./db");
       const db = await getDb();
@@ -598,12 +611,11 @@ export const appRouter = router({
           publishedAt: blogPosts.publishedAt,
         })
         .from(blogPosts)
-        .where(eq(blogPosts.published, 1))
+        .where(eq(blogPosts.published, true))
         .orderBy(desc(blogPosts.createdAt));
       return rows;
     }),
 
-    // Public: get single post by slug
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string().min(1).max(255) }))
       .query(async ({ input }) => {
@@ -617,11 +629,10 @@ export const appRouter = router({
           .where(eq(blogPosts.slug, input.slug))
           .limit(1);
         const post = rows[0];
-        if (!post || post.published !== 1) return null;
+        if (!post || !post.published) return null;
         return post;
       }),
 
-    // Public: get related posts (same category, exclude current slug)
     getRelated: publicProcedure
       .input(z.object({ slug: z.string(), category: z.string(), limit: z.number().int().min(1).max(5).default(3) }))
       .query(async ({ input }) => {
@@ -629,7 +640,7 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) return [];
         const { blogPosts } = await import("../drizzle/schema");
-        const { ne, desc } = await import("drizzle-orm");
+        const { desc } = await import("drizzle-orm");
         const rows = await db
           .select({
             id: blogPosts.id,
@@ -641,7 +652,7 @@ export const appRouter = router({
             publishedAt: blogPosts.publishedAt,
           })
           .from(blogPosts)
-          .where(eq(blogPosts.published, 1))
+          .where(eq(blogPosts.published, true))
           .orderBy(desc(blogPosts.createdAt))
           .limit(20);
         return rows
@@ -649,7 +660,6 @@ export const appRouter = router({
           .slice(0, input.limit);
       }),
 
-    // Admin: list all posts (including drafts)
     listAll: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
       const { getDb } = await import("./db");
@@ -664,7 +674,6 @@ export const appRouter = router({
       return rows;
     }),
 
-    // Admin: create post
     create: protectedProcedure
       .input(z.object({
         slug: z.string().min(1).max(255).regex(/^[a-z0-9-]+$/, "Slug must be lowercase letters, numbers, and hyphens only"),
@@ -675,7 +684,7 @@ export const appRouter = router({
         content: z.string().min(1),
         readTime: z.string().max(50).default("5 min read"),
         publishedAt: z.string().min(1).max(50),
-        published: z.number().int().min(0).max(1).default(1),
+        published: z.boolean().default(true),
       }))
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
@@ -687,7 +696,6 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    // Admin: update post
     update: protectedProcedure
       .input(z.object({
         id: z.number().int(),
@@ -699,7 +707,7 @@ export const appRouter = router({
         content: z.string().min(1).optional(),
         readTime: z.string().max(50).optional(),
         publishedAt: z.string().min(1).max(50).optional(),
-        published: z.number().int().min(0).max(1).optional(),
+        published: z.boolean().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
         if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
@@ -708,11 +716,10 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
         const { blogPosts } = await import("../drizzle/schema");
         const { id, ...data } = input;
-        await db.update(blogPosts).set(data).where(eq(blogPosts.id, id));
+        await db.update(blogPosts).set({ ...data, updatedAt: new Date() }).where(eq(blogPosts.id, id));
         return { success: true };
       }),
 
-    // Admin: delete post
     delete: protectedProcedure
       .input(z.object({ id: z.number().int() }))
       .mutation(async ({ ctx, input }) => {
@@ -753,7 +760,6 @@ export const appRouter = router({
 
         const { newsletterSubscribers } = await import("../drizzle/schema");
 
-        // Check if already subscribed
         const existing = await db
           .select()
           .from(newsletterSubscribers)
@@ -761,7 +767,6 @@ export const appRouter = router({
           .limit(1);
 
         if (existing.length > 0) {
-          // Already subscribed — return success silently (no info leak)
           return { success: true, alreadySubscribed: true };
         }
 
@@ -769,13 +774,6 @@ export const appRouter = router({
           email: input.email.toLowerCase().trim(),
           source: input.source,
         });
-
-        // Notify owner of new subscriber
-        const { notifyOwner } = await import("./_core/notification");
-        await notifyOwner({
-          title: "New Newsletter Subscriber",
-          content: `${input.email} subscribed via ${input.source}.`,
-        }).catch(() => {});
 
         return { success: true, alreadySubscribed: false };
       }),

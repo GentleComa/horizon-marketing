@@ -33,7 +33,7 @@ interface PostForm {
   content: string;
   readTime: string;
   publishedAt: string;
-  published: number;
+  published: boolean;
 }
 
 const EMPTY_FORM: PostForm = {
@@ -49,7 +49,7 @@ const EMPTY_FORM: PostForm = {
     month: "long",
     day: "numeric",
   }),
-  published: 1,
+  published: true,
 };
 
 /** Convert a title string into a URL-safe slug. */
@@ -112,7 +112,7 @@ export default function AdminBlog() {
   });
 
   const togglePublished = (post: (typeof posts)[number]) => {
-    updateMutation.mutate({ id: post.id, published: post.published === 1 ? 0 : 1 });
+    updateMutation.mutate({ id: post.id, published: !post.published });
   };
 
   const handleSave = () => {
@@ -315,20 +315,20 @@ export default function AdminBlog() {
               <button
                 type="button"
                 onClick={() =>
-                  setEditing({ ...editing, published: editing.published === 1 ? 0 : 1 })
+                  setEditing({ ...editing, published: !editing.published })
                 }
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  editing.published === 1 ? "bg-green-600" : "bg-border"
+                  editing.published ? "bg-green-600" : "bg-border"
                 }`}
               >
                 <span
                   className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    editing.published === 1 ? "translate-x-6" : "translate-x-1"
+                    editing.published ? "translate-x-6" : "translate-x-1"
                   }`}
                 />
               </button>
               <span className="text-sm font-medium">
-                {editing.published === 1 ? "Published" : "Draft"}
+                {editing.published ? "Published" : "Draft"}
               </span>
             </div>
 
@@ -394,7 +394,7 @@ export default function AdminBlog() {
             <h1 className="text-2xl font-bold">Blog CMS</h1>
             <p className="text-muted-foreground text-sm mt-1">
               {posts.length} article{posts.length !== 1 ? "s" : ""} —{" "}
-              {posts.filter((p) => p.published === 1).length} published
+              {posts.filter((p) => p.published).length} published
             </p>
           </div>
           <Button
@@ -438,13 +438,13 @@ export default function AdminBlog() {
             {posts.map((post) => (
               <Card
                 key={post.id}
-                className={`p-4 border-border/60 ${post.published === 0 ? "opacity-60" : ""}`}
+                className={`p-4 border-border/60 ${!post.published ? "opacity-60" : ""}`}
               >
                 <div className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-medium text-sm truncate">{post.title}</span>
-                      {post.published === 0 && (
+                      {!post.published && (
                         <span className="text-xs px-1.5 py-0.5 rounded bg-secondary text-muted-foreground shrink-0">
                           Draft
                         </span>
@@ -473,11 +473,11 @@ export default function AdminBlog() {
                       variant="ghost"
                       size="sm"
                       className="h-8 w-8 p-0"
-                      title={post.published === 1 ? "Unpublish" : "Publish"}
+                      title={post.published ? "Unpublish" : "Publish"}
                       onClick={() => togglePublished(post)}
                       disabled={updateMutation.isPending}
                     >
-                      {post.published === 1 ? (
+                      {post.published ? (
                         <EyeOff className="h-4 w-4 text-muted-foreground" />
                       ) : (
                         <Eye className="h-4 w-4 text-muted-foreground" />

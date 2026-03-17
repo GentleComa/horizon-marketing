@@ -347,7 +347,7 @@ export default function Pricing() {
             {/* SA Logo */}
             <div className="flex justify-center mb-8">
               <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                src={BRAND.logoSquare}
                 alt="Startup Anthology Logo"
                 className="h-20 w-auto object-contain opacity-90"
               />

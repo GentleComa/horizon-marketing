@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import DownloadForm from "@/components/DownloadForm";
-import { BRAND, DEMO_URL, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, DEMO_URL, LOGIN_URL } from "@/lib/constants";
 import {
   ArrowRight, CheckCircle2, TrendingUp, Shield, Activity,
   BarChart3, AlertTriangle, Layers, Target, Brain,
@@ -54,7 +54,7 @@ export default function Methodology() {
         <meta property="og:title" content="Methodology — How Horizon Scores Your Financial Health" />
         <meta property="og:description" content="Transparent documentation of Horizon's Health Score methodology. AI-driven analysis calibrated for 9 business types." />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
         <meta property="og:url" content="https://startupanthology.com/methodology" />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />

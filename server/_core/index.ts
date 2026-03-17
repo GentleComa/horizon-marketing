@@ -4,7 +4,7 @@ import { createServer } from "http";
 import net from "net";
 import helmet from "helmet";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerOAuthRoutes } from "./oauth";
+import { registerAuthRoutes } from "./oauth";
 import { registerRssRoute } from "../rss";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
@@ -36,7 +36,7 @@ async function startServer() {
 
   // Trust proxy - required for rate limiting behind reverse proxy
   app.set('trust proxy', 1);
-  
+
   // Security headers with Helmet
   app.use(helmet({
     contentSecurityPolicy: {
@@ -44,7 +44,7 @@ async function startServer() {
         defaultSrc: ["'self'"],
         scriptSrc: [
           "'self'",
-          "'unsafe-inline'", // Required for Vite HMR and inline scripts
+          "'unsafe-inline'",
           "https://formspree.io",
           "https://fonts.googleapis.com",
           "https://js.hcaptcha.com",
@@ -52,7 +52,7 @@ async function startServer() {
         ],
         styleSrc: [
           "'self'",
-          "'unsafe-inline'", // Required for styled components and Tailwind
+          "'unsafe-inline'",
           "https://fonts.googleapis.com",
           "https://hcaptcha.com",
           "https://*.hcaptcha.com",
@@ -65,12 +65,10 @@ async function startServer() {
           "'self'",
           "data:",
           "https:",
-          "https://files.manuscdn.com",
         ],
         connectSrc: [
           "'self'",
           "https://formspree.io",
-          "https://api.manus.im",
           "https://hcaptcha.com",
           "https://*.hcaptcha.com",
           process.env.NODE_ENV === 'development' ? 'ws://localhost:*' : '',
@@ -85,12 +83,12 @@ async function startServer() {
       },
     },
     hsts: {
-      maxAge: 31536000, // 1 year
+      maxAge: 31536000,
       includeSubDomains: true,
       preload: true,
     },
     frameguard: {
-      action: 'deny', // Prevent clickjacking
+      action: 'deny',
     },
     xssFilter: true,
     noSniff: true,
@@ -98,16 +96,18 @@ async function startServer() {
       policy: 'strict-origin-when-cross-origin',
     },
   }));
-  
-  // Body parser — 1mb is sufficient for a marketing site (no file uploads via JSON)
+
+  // Body parser
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ limit: "1mb", extended: true }));
-  // OAuth callback under /api/oauth/callback with rate limiting
-  app.use('/api/oauth', authLimiter);
-  registerOAuthRoutes(app);
+
+  // Auth routes with rate limiting
+  app.use('/api/auth', authLimiter);
+  registerAuthRoutes(app);
+
   // RSS feed
   registerRssRoute(app as any);
-  
+
   // tRPC API with rate limiting
   app.use(
     "/api/trpc",
@@ -117,6 +117,7 @@ async function startServer() {
       createContext,
     })
   );
+
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
     await setupVite(app, server);

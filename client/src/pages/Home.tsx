@@ -151,7 +151,7 @@ export default function Home() {
               <div className="relative hidden lg:block">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/50">
                   <img
-                    src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp"
+                    src={IMAGES.dashboardShowcase}
                     alt="Horizon dashboard showing financial KPIs including MRR, Runway, and Burn Rate"
                     className="w-full h-auto"
                     width="600"
@@ -169,7 +169,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex justify-center mb-6">
               <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/RwJghGaGGtvuGXfL.webp"
+                src={BRAND.logoSquare}
                 alt="Startup Anthology Logo"
                 className="h-16 w-auto object-contain"
                 width="256"
@@ -426,7 +426,7 @@ export default function Home() {
           <div className="relative max-w-3xl mx-auto px-4 text-center">
             <div className="flex justify-center mb-8">
               <img
-                src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
+                src={BRAND.logoSquare}
                 alt="Startup Anthology Logo"
                 className="h-20 w-auto object-contain opacity-90"
               />

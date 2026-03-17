@@ -80,7 +80,7 @@ export function buildRssXml(
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/api/feed.xml" rel="self" type="application/rss+xml" />
     <image>
-      <url>https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png</url>
+      <url>${SITE_URL}/favicon-32x32.png</url>
       <title>Startup Anthology Blog</title>
       <link>${SITE_URL}/blog</link>
     </image>
@@ -107,7 +107,7 @@ export function registerRssRoute(app: ReturnType<typeof Router>): void {
           updatedAt: blogPosts.updatedAt,
         })
         .from(blogPosts)
-        .where(eq(blogPosts.published, 1))
+        .where(eq(blogPosts.published, true))
         .orderBy(desc(blogPosts.createdAt));
 
       // Derive cache validators from the data

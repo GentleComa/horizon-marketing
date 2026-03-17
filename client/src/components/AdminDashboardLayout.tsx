@@ -1,30 +1,24 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { 
-  BarChart3, 
-  FileDown, 
-  Mail, 
-  FlaskConical,
+import {
+  BarChart3,
   Home,
   LogOut,
   Menu,
   X,
-  Users,
   Shield,
-  Settings,
   Lock,
   Loader2,
   ShieldAlert,
   Rss,
   Newspaper,
-  HelpCircle,
+  Mail,
 } from "lucide-react";
-import { useState } from "react";
 import { BRAND } from "@/lib/constants";
-import { getLoginUrl } from "@/const";
+import { LoginDialog } from "@/components/LoginDialog";
 
 interface AdminDashboardLayoutProps {
   children: ReactNode;
@@ -34,6 +28,7 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
   const { user, loading, logout } = useAuth();
   const [location] = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
 
   // ─── Loading state ───
   if (loading) {
@@ -49,16 +44,10 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
 
   // ─── Not logged in — show admin login prompt ───
   if (!user) {
-    const loginUrl = getLoginUrl();
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md p-8 space-y-6 shadow-lg border-border/60">
           <div className="flex flex-col items-center text-center space-y-4">
-            <img 
-              src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
-              alt="Startup Anthology Logo"
-              className="h-16 w-auto"
-            />
             <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ backgroundColor: `${BRAND.gold}15` }}>
               <Lock className="h-7 w-7" style={{ color: BRAND.gold }} />
             </div>
@@ -70,21 +59,13 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
             </div>
           </div>
 
-          <a href={loginUrl} className="block">
-            <Button 
-              className="w-full text-white font-medium py-5" 
-              style={{ backgroundColor: BRAND.gold }}
-            >
-              Sign In to Continue
-            </Button>
-          </a>
-
-          <div className="flex items-center gap-2 justify-center">
-            <Shield className="h-3.5 w-3.5 text-muted-foreground/60" />
-            <p className="text-xs text-muted-foreground/60">
-              Secured with Manus OAuth
-            </p>
-          </div>
+          <Button
+            className="w-full text-white font-medium py-5"
+            style={{ backgroundColor: BRAND.gold }}
+            onClick={() => setLoginOpen(true)}
+          >
+            Sign In to Continue
+          </Button>
 
           <div className="border-t border-border pt-4 text-center">
             <Link href="/">
@@ -95,6 +76,7 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
             </Link>
           </div>
         </Card>
+        <LoginDialog open={loginOpen} onOpenChange={setLoginOpen} />
       </div>
     );
   }
@@ -127,8 +109,8 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
                 Go to Homepage
               </Button>
             </Link>
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               className="w-full text-muted-foreground"
               onClick={() => logout()}
             >
@@ -143,17 +125,11 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
 
   // ─── Authorized admin — show dashboard ───
   const navItems = [
-    { href: "/admin", icon: BarChart3, label: "Overview", section: "Analytics" },
-    { href: "/admin/pdf-downloads", icon: FileDown, label: "PDF Downloads", section: "Analytics" },
-    { href: "/admin/contact-forms", icon: Mail, label: "Contact Forms", section: "Analytics" },
-    { href: "/admin/newsletter", icon: Rss, label: "Newsletter", section: "Analytics" },
-    { href: "/admin/ab-testing", icon: FlaskConical, label: "A/B Testing", section: "Optimization" },
-    { href: "/admin/content", icon: Settings, label: "Content Manager", section: "Management" },
-    { href: "/admin/users", icon: Users, label: "Users", section: "Management" },
+    { href: "/admin", icon: BarChart3, label: "Overview", section: "Dashboard" },
     { href: "/admin/mfa", icon: Shield, label: "MFA Settings", section: "Security" },
+    { href: "/admin/contacts", icon: Mail, label: "Contact Forms", section: "Content" },
     { href: "/admin/changelog", icon: Newspaper, label: "Changelog", section: "Content" },
     { href: "/admin/blog", icon: Rss, label: "Blog CMS", section: "Content" },
-    { href: "/admin/help", icon: HelpCircle, label: "Help & Docs", section: "Content" },
   ];
 
   // Group nav items by section
@@ -168,11 +144,6 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
       {/* Mobile header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-card border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <img 
-            src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
-            alt="Startup Anthology Logo"
-            className="h-8 w-auto"
-          />
           <span className="font-semibold">Admin</span>
         </div>
         <Button
@@ -191,16 +162,9 @@ export default function AdminDashboardLayout({ children }: AdminDashboardLayoutP
         } lg:translate-x-0`}
       >
         <div className="p-6 border-b border-border">
-          <div className="flex items-center gap-3">
-            <img 
-              src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/xMAcqDsYLelxJDsQ.png"
-              alt="Startup Anthology Logo"
-              className="h-10 w-auto"
-            />
-            <div>
-              <h2 className="font-bold text-lg">Admin Dashboard</h2>
-              <p className="text-xs text-muted-foreground">Horizon Analytics</p>
-            </div>
+          <div>
+            <h2 className="font-bold text-lg">Admin Dashboard</h2>
+            <p className="text-xs text-muted-foreground">Startup Anthology</p>
           </div>
         </div>
 

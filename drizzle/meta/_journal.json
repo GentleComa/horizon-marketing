@@ -1,68 +1,12 @@
 {
   "version": "7",
-  "dialect": "mysql",
+  "dialect": "postgresql",
   "entries": [
     {
       "idx": 0,
-      "version": "5",
-      "when": 1771093367576,
-      "tag": "0000_third_sunfire",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "5",
-      "when": 1771093456765,
-      "tag": "0001_fat_havok",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "5",
-      "when": 1771122974972,
-      "tag": "0002_magenta_meteorite",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "5",
-      "when": 1771124237957,
-      "tag": "0003_glamorous_callisto",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "5",
-      "when": 1771125465250,
-      "tag": "0004_living_sabra",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "5",
-      "when": 1771126746689,
-      "tag": "0005_modern_squirrel_girl",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "5",
-      "when": 1772225252446,
-      "tag": "0006_unusual_stature",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "5",
-      "when": 1772227012177,
-      "tag": "0007_shocking_vin_gonzales",
-      "breakpoints": true
-    },
-    {
-      "idx": 8,
-      "version": "5",
-      "when": 1772227881367,
-      "tag": "0008_abandoned_nick_fury",
+      "version": "7",
+      "when": 1773705573438,
+      "tag": "0000_mute_mattie_franklin",
       "breakpoints": true
     }
   ]

@@ -7,7 +7,7 @@ import { Link, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
@@ -81,7 +81,7 @@ export default function BlogPost() {
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://startupanthology.com/blog/${post.slug}`} />
         <meta property="og:site_name" content="Startup Anthology" />
-        <meta property="og:image" content="https://files.manuscdn.com/user_upload_by_module/session_file/310519663348395478/AYpGtHRonMwcfibX.webp" />
+        <meta property="og:image" content={`https://startupanthology.com${IMAGES.dashboardShowcase}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href={`https://startupanthology.com/blog/${post.slug}`} />
       </Helmet>
