@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import { ArrowRight, Calendar, Clock, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Helmet } from "react-helmet-async";
@@ -221,7 +221,7 @@ export default function Blog() {
             <p className="text-muted-foreground mb-6">
               Start building your financial model today — it's the best way to learn.
             </p>
-            <a href={LOGIN_URL}>
+            <a href={SIGNUP_URL("beta")}>
               <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
                 Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />

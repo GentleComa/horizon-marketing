@@ -7,7 +7,7 @@ import { Link, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
@@ -178,7 +178,7 @@ export default function BlogPost() {
             <p className="text-muted-foreground mb-6">
               Horizon applies these principles automatically. Build your first forecast free — no credit card required.
             </p>
-            <a href={LOGIN_URL}>
+            <a href={SIGNUP_URL("beta")}>
               <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
                 Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />

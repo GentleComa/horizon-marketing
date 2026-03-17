@@ -7,7 +7,7 @@ import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown, BookOpen, FileText, Newspaper, Layers, Sparkles } from "lucide-react";
-import { BRAND, LOGIN_URL } from "@/lib/constants";
+import { BRAND, LOGIN_URL, SIGNUP_URL } from "@/lib/constants";
 
 const MAIN_LINKS = [
   { href: "/", label: "Home" },
@@ -126,7 +126,7 @@ export default function Nav() {
               Log In
             </Button>
           </a>
-          <a href={LOGIN_URL} className="no-underline">
+          <a href={SIGNUP_URL("beta")} className="no-underline">
             <Button size="sm" className="text-white" style={{ backgroundColor: BRAND.gold }}>
               Join Beta
             </Button>
@@ -185,7 +185,7 @@ export default function Nav() {
                   Log In
                 </Button>
               </a>
-              <a href={LOGIN_URL} className="no-underline flex-1">
+              <a href={SIGNUP_URL("beta")} className="no-underline flex-1">
                 <Button size="sm" className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
                   Join Beta
                 </Button>

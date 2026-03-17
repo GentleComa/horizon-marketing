@@ -24,7 +24,9 @@ export const BRAND = {
 
 // Horizon app URLs (the product, hosted at horizon.startupanthology.com)
 export const HORIZON_URL = "https://horizon.startupanthology.com";
-export const LOGIN_URL = `${HORIZON_URL}/api/login`;
+export const AUTH_URL = `${HORIZON_URL}/auth`;
+export const LOGIN_URL = AUTH_URL;
+export const SIGNUP_URL = (plan: "beta" | "free" | "pro" | "premium") => `${AUTH_URL}?plan=${plan}`;
 export const DEMO_URL = `${HORIZON_URL}/demo`;
 
 // Methodology PDF

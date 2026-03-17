@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { IMAGES, BRAND, LOGIN_URL } from "@/lib/constants";
+import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
 import {
   Layers, ShoppingCart, Briefcase, Store, MapPin, Building, Home as HomeIcon, Target,
   BarChart3, Brain, Wallet, GitCompare,
@@ -122,7 +122,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-center gap-3 text-sm">
             <span className="font-semibold px-2 py-0.5 rounded-full text-xs text-white" style={{ backgroundColor: BRAND.gold }}>Beta</span>
             <span className="text-foreground">Horizon is now in beta — 75% off regular pricing. 100 spots available.</span>
-            <a href={LOGIN_URL} className="font-medium no-underline hover:underline" style={{ color: BRAND.gold }}>
+            <a href={SIGNUP_URL("beta")} className="font-medium no-underline hover:underline" style={{ color: BRAND.gold }}>
               Join Beta <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -144,7 +144,7 @@ export default function Home() {
                   Horizon is the financial modeling tool for people who'd rather run their business than wrestle with formulas. Get clear forecasts, actionable KPIs, and professional financial statements — without the spreadsheet headache.
                 </p>
                 <div className="flex flex-wrap gap-4">
-                  <a href={LOGIN_URL}>
+                  <a href={SIGNUP_URL("beta")}>
                     <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
                       Join Beta
                       <ArrowRight className="ml-2 h-4 w-4" />
@@ -190,7 +190,7 @@ export default function Home() {
               <p className="text-base font-semibold text-foreground">Join the Horizon Beta</p>
               <p className="text-sm text-muted-foreground">75% off regular pricing. Free plan available. Limited spots.</p>
             </div>
-            <a href={LOGIN_URL} className="shrink-0">
+            <a href={SIGNUP_URL("beta")} className="shrink-0">
               <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
                 Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -388,7 +388,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <a href={LOGIN_URL}>
+                <a href={SIGNUP_URL("free")}>
                   <Button variant="outline" className="w-full border-border">Join Beta — Free</Button>
                 </a>
               </Card>
@@ -415,7 +415,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <a href={LOGIN_URL}>
+                <a href={SIGNUP_URL("pro")}>
                   <Button className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>Join Beta — Pro</Button>
                 </a>
               </Card>
@@ -436,7 +436,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <a href={LOGIN_URL}>
+                <a href={SIGNUP_URL("premium")}>
                   <Button variant="outline" className="w-full border-border">Join Beta — Premium</Button>
                 </a>
               </Card>
@@ -473,7 +473,7 @@ export default function Home() {
               Get a complete financial forecast in minutes — no formulas, no version control, no spreadsheet skills required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href={LOGIN_URL}>
+              <a href={SIGNUP_URL("beta")}>
                 <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />

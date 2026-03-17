@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { IMAGES, BRAND, LOGIN_URL } from "@/lib/constants";
+import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
 import {
   BarChart3, TrendingUp, Brain, Wallet, GitCompare, Target,
   FileText, Users, Download, ArrowRight, Sparkles, Layers,
@@ -349,7 +349,7 @@ export default function Features() {
               Join the business owners, operators, and finance teams who trust Horizon to model their growth and plan their next moves.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href={LOGIN_URL}>
+              <a href={SIGNUP_URL("beta")}>
                 <Button size="lg" className="text-white" style={{ backgroundColor: BRAND.gold }}>
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />

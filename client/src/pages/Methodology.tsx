@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import DownloadForm from "@/components/DownloadForm";
-import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
   ArrowRight, CheckCircle2, TrendingUp, Shield, Activity,
   BarChart3, AlertTriangle, Layers, Target, Brain,
@@ -325,7 +325,7 @@ export default function Methodology() {
               Build a model, run the Health Score, and see the full report. Free plan includes everything you need to get started.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={LOGIN_URL}>
+              <a href={SIGNUP_URL("beta")}>
                 <Button size="lg" style={{ backgroundColor: BRAND.gold }} className="text-white">
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />

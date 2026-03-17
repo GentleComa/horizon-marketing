@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
   ArrowRight, ArrowLeft, ChevronRight,
   Users, TrendingDown, DollarSign, BarChart3,
@@ -320,7 +320,7 @@ export default function SaasModelGuide() {
               Horizon's SaaS model handles MRR, churn, LTV:CAC, and all your financial statements automatically. Free plan available.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={LOGIN_URL}>
+              <a href={SIGNUP_URL("free")}>
                 <Button className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
                   Start Building Free
                   <ArrowRight className="ml-2 h-4 w-4" />

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, LOGIN_URL, HORIZON_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL, HORIZON_URL } from "@/lib/constants";
 import {
   BookOpen, FileText, HelpCircle, ArrowRight, Newspaper,
   GraduationCap, Calculator, Lightbulb, FlaskConical, Calendar, Clock,
@@ -277,7 +277,7 @@ export default function Resources() {
             <p className="text-lg text-muted-foreground mb-8">
               Start building your financial model today. The best way to learn is by doing.
             </p>
-            <a href={LOGIN_URL}>
+            <a href={SIGNUP_URL("beta")}>
               <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
                 Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />

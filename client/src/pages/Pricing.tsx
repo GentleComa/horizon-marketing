@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, LOGIN_URL } from "@/lib/constants";
+import { BRAND, SIGNUP_URL } from "@/lib/constants";
 import {
   CheckCircle2, ArrowRight, Sparkles, HelpCircle, X as XIcon,
 } from "lucide-react";
@@ -242,7 +242,7 @@ export default function Pricing() {
                         </li>
                       ))}
                     </ul>
-                    <a href={LOGIN_URL}>
+                    <a href={SIGNUP_URL(plan.name.toLowerCase() as "free" | "pro" | "premium")}>
                       <Button
                         className={`w-full ${
                           plan.highlight ? "text-white" : ""
@@ -360,7 +360,7 @@ export default function Pricing() {
               Get a complete financial forecast in minutes. Free to start, no credit card required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href={LOGIN_URL}>
+              <a href={SIGNUP_URL("beta")}>
                 <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />

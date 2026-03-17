@@ -5,7 +5,7 @@
  */
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND } from "@/lib/constants";
+import { BRAND, SIGNUP_URL } from "@/lib/constants";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -224,7 +224,7 @@ export default function WhatsNew() {
               Beta open now. Free plan available. No credit card required.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
-              <a href="https://horizon.startupanthology.com" className="no-underline">
+              <a href={SIGNUP_URL("beta")} className="no-underline">
                 <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />

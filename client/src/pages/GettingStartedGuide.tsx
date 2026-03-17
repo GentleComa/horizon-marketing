@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
   ArrowRight, ArrowLeft, CheckCircle2, ChevronRight,
   BarChart3, Target, TrendingUp, FileText, Brain, AlertCircle,
@@ -270,7 +270,7 @@ export default function GettingStartedGuide() {
               Horizon walks you through every step. Free plan available — no credit card required.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={LOGIN_URL}>
+              <a href={SIGNUP_URL("free")}>
                 <Button className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
                   Start Building Free
                   <ArrowRight className="ml-2 h-4 w-4" />
