@@ -50,7 +50,7 @@ const CORE_FEATURES = [
   {
     Icon: Brain,
     title: "AI-Powered Insights",
-    description: "Get supportive guidance from our AI assistant that explains KPIs, metrics, and actionable next steps.",
+    description: "Every plan includes an AI assistant that explains KPIs and metrics. Premium adds Forecaster Pro — a 23-tool AI agent that builds models through conversation.",
   },
 ];
 
@@ -91,7 +91,6 @@ const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]
   services: [
     { title: "Professional Services", desc: "Retainer and project-based revenue modeling with utilization rates and billing structures for service businesses.", best: "Consulting firms, agencies, freelancers, law firms" },
     { title: "Hybrid & Custom", desc: "Combine multiple revenue streams or build a completely custom model for any business structure.", best: "Unique business models, multi-revenue companies" },
-    { title: "Pre-Revenue", desc: "Model your runway, burn rate, and projected growth even before you've earned your first dollar.", best: "Pre-launch startups, early-stage companies, fundraising teams" },
   ],
   property: [
     { title: "Land Development", desc: "Project-based lot sale modeling with entitlement timelines, absorption rates, and development phase tracking.", best: "Land developers, subdivision projects, lot sales" },
@@ -383,7 +382,7 @@ export default function Home() {
                 </div>
                 <p className="text-sm text-muted-foreground mb-6">Try it with one model. No card required.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["1 financial model", "Income Statement & Cash Flow", "Balance Sheet projections", "Core KPIs (MRR, ARR, Burn Rate)", "3 scenario comparisons", "Basic AI assistance"].map((f) => (
+                  {["1 financial model", "All 11 business types", "Full financial statements", "All KPIs and metrics", "Scenario planning", "PDF, Excel, and CSV export"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
@@ -408,9 +407,9 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$25</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Unlimited models. All 11 business types.</p>
+                <p className="text-sm text-muted-foreground mb-6">Unlimited models. Enhanced scenario planning.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["Unlimited financial models", "All 11 business types", "Complete financial statements", "Full KPIs (CAC, LTV, Runway)", "TAM/SAM/SOM market sizing", "Staff team planning", "Custom branding"].map((f) => (
+                  {["Everything in Free", "Unlimited financial models", "What-If simulations", "Scenario snapshots", "Priority support", "Ad-free experience"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
@@ -429,9 +428,9 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$50</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Enhanced AI for deeper analysis.</p>
+                <p className="text-sm text-muted-foreground mb-6">Forecaster Pro AI agent included.</p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["Everything in Pro", "Enhanced AI insights", "Deep financial analysis", "Strategic recommendations", "Industry benchmarking", "Risk assessment guidance", "Priority support"].map((f) => (
+                  {["Everything in Pro", "Forecaster Pro — 23-tool AI agent", "Deep financial analysis", "P&L import analysis", "AI health scores & risk flags"].map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>

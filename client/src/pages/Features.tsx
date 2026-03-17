@@ -13,8 +13,7 @@ import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
 import {
   BarChart3, TrendingUp, Brain, Wallet, GitCompare, Target,
   FileText, Users, Download, ArrowRight, Sparkles, Layers,
-  LayoutDashboard, BookOpen, History, MessageCircle, Shield,
-  Globe, PieChart, Newspaper, Settings2, HardHat,
+  LayoutDashboard, BookOpen, Share2,
 } from "lucide-react";
 
 interface Feature {
@@ -33,25 +32,19 @@ const MODELING_FEATURES: Feature[] = [
 const ANALYTICS_FEATURES: Feature[] = [
   { Icon: LayoutDashboard, title: "KPI Dashboard", description: "Your command center for MRR, LTV/CAC, Runway, Burn Rate, and more. Toggle and reorder widgets to show what matters to you." },
   { Icon: GitCompare, title: "Scenario Planning", description: "Model best-case, base-case, and worst-case outcomes side by side. Use simple multipliers to stress-test your assumptions in seconds." },
-  { Icon: PieChart, title: "Market Sizing (TAM/SAM/SOM)", description: "Define and quantify your total, serviceable, and obtainable addressable markets. Useful for planning and investor conversations." },
-  { Icon: Globe, title: "Market Insights & Benchmarks", description: "Real-time economic indicators, industry performance data, and competitive benchmarks — inside the platform." },
+  { Icon: Target, title: "What-If Analysis", description: "Interactive sliders for traffic, conversion rates, unit value, CAC, churn, expense growth, and workforce scaling. See the impact of every assumption in real time." },
+  { Icon: BarChart3, title: "Scenario Snapshots", description: "Save named scenario states and compare them side by side. Track how your assumptions evolve over time." },
 ];
 
 const AI_FEATURES: Feature[] = [
-  { Icon: Brain, title: "AI Financial Assistant", description: "Ask questions about your model in plain language. The assistant understands your numbers and explains what they mean — no finance background required." },
-  { Icon: Sparkles, title: "Forecaster Pro AI Agent", description: "Your personal AI modeling agent. Describe your business, and Forecaster Pro builds the model for you. Modify it through conversation. Available as a +$50/mo add-on." },
-  { Icon: TrendingUp, title: "Enhanced AI Insights", description: "Deeper analysis, strategic recommendations, investor-ready insights, and risk assessment. Included in the Premium plan." },
+  { Icon: Brain, title: "AI Financial Assistant", description: "Ask questions about your model in plain language. The assistant understands your numbers and explains what they mean — no finance background required. Included in all plans." },
+  { Icon: Sparkles, title: "Forecaster Pro AI Agent", description: "Your personal AI modeling agent with 23 specialized tools. Describe your business, and it builds the model. Run deep analysis, import P&L data, get health scores and risk flags. Included in the Premium plan and Beta program." },
 ];
 
 const WORKFLOW_FEATURES: Feature[] = [
   { Icon: Wallet, title: "Funding & Financing", description: "Integrate equity, grants, and SBA loans into your plan. Auto-calculated payment schedules flow directly into your financial statements." },
-  { Icon: History, title: "Model Changelog", description: "Every change to your forecast is tracked with user and AI attribution. Revert to any previous version at any time." },
   { Icon: Download, title: "Data Export", description: "Export to PDF, Excel, or CSV for investor updates, board presentations, and internal reviews." },
-  { Icon: BookOpen, title: "Financial Glossary", description: "Definitions, examples, healthy ranges, and industry benchmarks for every financial term in the platform." },
-  { Icon: Newspaper, title: "Financial News Feed", description: "Relevant financial news and market updates inside the app, so you don't have to leave to stay current." },
-  { Icon: MessageCircle, title: "In-App Support", description: "Integrated support chat with file attachments. Get help without leaving the platform." },
-  { Icon: Shield, title: "Balance Sheet Audit", description: "Automatic verification that Assets = Liabilities + Equity across all periods. Errors are flagged before they compound." },
-  { Icon: Settings2, title: "Guided Setup & Tutorials", description: "Interactive onboarding tours and module-specific tutorials. You don't need to figure it out on your own." },
+  { Icon: Share2, title: "Sharing & Collaboration", description: "Share forecasts with read-only links, password-protected links, or expiring links with a 30-day default. Track views and manage all shared links from one place." },
 ];
 
 function FeatureGrid({ features, columns = 4 }: { features: Feature[]; columns?: number }) {
@@ -204,9 +197,9 @@ export default function Features() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {[
-                "MRR / ARR", "Burn Rate", "Runway", "Gross Margin",
-                "CAC", "LTV", "NOI", "Cap Rate",
-                "Occupancy", "Absorption Rate", "Churn Rate", "LTV:CAC Ratio",
+                "CAC", "LTV", "LTV/CAC Ratio", "CAC Payback Period",
+                "MRR / ARR", "Burn Rate", "Cash Runway", "Cash Position",
+                "Gross Margin", "Net Margin", "Break-Even Month", "Churn Rate",
               ].map((kpi) => (
                 <div key={kpi} className="flex items-center gap-3 p-4 rounded-lg border border-border/60 bg-card">
                   <BarChart3 className="h-4 w-4 shrink-0" style={{ color: BRAND.gold }} />
@@ -264,8 +257,8 @@ export default function Features() {
                     {[
                       { Icon: Sparkles, title: "Conversational Model Building", desc: "Describe your business, and Forecaster Pro creates a complete financial model." },
                       { Icon: Brain, title: "AI-Powered Modifications", desc: "Ask for changes in plain language. \"Increase growth by 20%\" just works." },
-                      { Icon: Target, title: "Full Context Awareness", desc: "Forecaster Pro understands your entire model and suggests improvements." },
-                      { Icon: Sparkles, title: "Credit-Based System", desc: "Use credits for AI interactions. Included credits refresh monthly." },
+                      { Icon: Target, title: "Deep Financial Analysis", desc: "Run a comprehensive model review in 10-30 seconds. Get health scores, risk flags, and action items." },
+                      { Icon: Download, title: "P&L Import", desc: "Upload a real P&L and get a model built from your actual financial data." },
                     ].map(({ Icon, title, desc }) => (
                       <div key={title} className="flex items-start gap-4">
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
@@ -281,7 +274,7 @@ export default function Features() {
                 </div>
               </div>
               <div className="order-1 lg:order-2">
-                <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Featured Add-On</p>
+                <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Premium Feature</p>
                 <h2 className="text-3xl font-bold mb-4">Meet Forecaster Pro</h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
                   Your personal AI financial modeling agent. Forecaster Pro doesn't just answer questions — it builds and modifies your forecast models through natural conversation.
@@ -291,7 +284,7 @@ export default function Features() {
                 </p>
                 <Link href="/pricing">
                   <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
-                    Learn More About Forecaster Pro
+                    See Premium Pricing
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
@@ -317,20 +310,20 @@ export default function Features() {
           <div className="max-w-4xl mx-auto px-4 text-center">
             <p className="text-sm font-medium uppercase tracking-wider mb-2" style={{ color: BRAND.gold }}>Limited Availability</p>
             <h2 className="text-3xl font-bold mb-4">Beta Access Program</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-10">Horizon is currently in beta with limited slots available across each tier.</p>
-            <div className="grid gap-6 md:grid-cols-3">
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-10">Horizon is currently in beta with 100 seats available.</p>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-3xl mx-auto">
               {[
-                { count: "10", label: "Pro Tier Slots" },
-                { count: "10", label: "Premium Tier Slots" },
-                { count: "80", label: "Full Access Slots" },
-              ].map((slot) => (
-                <div key={slot.label} className="p-6 rounded-xl border border-border/60 bg-card">
-                  <p className="text-3xl font-bold mb-1" style={{ color: BRAND.gold }}>{slot.count}</p>
-                  <p className="text-sm text-muted-foreground">{slot.label}</p>
+                { count: "100", label: "Seats total" },
+                { count: "$25/mo", label: "Full Premium access" },
+                { count: "12-mo", label: "Price lock" },
+                { count: "NDA", label: "Required to join" },
+              ].map((item) => (
+                <div key={item.label} className="p-6 rounded-xl border border-border/60 bg-card">
+                  <p className="text-2xl font-bold mb-1" style={{ color: BRAND.gold }}>{item.count}</p>
+                  <p className="text-sm text-muted-foreground">{item.label}</p>
                 </div>
               ))}
             </div>
-            <p className="text-sm text-muted-foreground mt-6">100 total beta slots. Sign up free to reserve your spot.</p>
           </div>
         </section>
 

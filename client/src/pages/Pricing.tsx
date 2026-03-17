@@ -11,7 +11,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, SIGNUP_URL } from "@/lib/constants";
 import {
-  CheckCircle2, ArrowRight, Sparkles, HelpCircle, X as XIcon,
+  CheckCircle2, ArrowRight, HelpCircle, X as XIcon,
 } from "lucide-react";
 
 type Billing = "monthly" | "annual";
@@ -24,14 +24,14 @@ const PLANS = [
     tagline: "Try it with one model. No card required.",
     features: [
       "1 financial model",
-      "Income Statement & Cash Flow",
-      "Balance Sheet projections",
-      "Core KPIs (MRR, ARR, Burn Rate)",
-      "3 scenario comparisons",
-      "Basic AI assistance",
-      "Financial news feed",
-      "Help center",
-      "PDF export",
+      "All 11 business types",
+      "Full financial statements (P&L, Cash Flow, Balance Sheet)",
+      "All KPIs and metrics",
+      "Scenario planning (Base, Optimistic, Pessimistic)",
+      "Charts and visualizations",
+      "Shared dashboards (read-only links)",
+      "PDF, Excel, and CSV export",
+      "Basic AI assistant",
     ],
     cta: "Join Beta — Free",
     highlight: false,
@@ -40,19 +40,14 @@ const PLANS = [
     name: "Pro",
     monthly: 25,
     annual: 22.50,
-    tagline: "Unlimited models. All 11 business types.",
+    tagline: "Unlimited models. Enhanced scenario planning.",
     features: [
+      "Everything in Free",
       "Unlimited financial models",
-      "All 11 business types",
-      "Complete financial statements",
-      "Full KPIs (CAC, LTV, Runway, and more)",
-      "Market insights",
-      "Custom expenses",
-      "Staff & team planning",
-      "Custom branding on exports",
-      "Excel & CSV export",
-      "Model changelog & versioning",
-      "In-app support chat",
+      "Enhanced scenario planning & What-If simulations",
+      "Scenario snapshots & side-by-side comparisons",
+      "Priority support",
+      "Ad-free experience",
     ],
     cta: "Join Beta — Pro",
     highlight: true,
@@ -61,57 +56,40 @@ const PLANS = [
     name: "Premium",
     monthly: 50,
     annual: 45,
-    tagline: "Enhanced AI for deeper analysis.",
+    tagline: "Forecaster Pro AI agent included.",
     features: [
       "Everything in Pro",
-      "Enhanced AI financial insights",
+      "Forecaster Pro — 23-tool AI agent",
       "Deep financial analysis",
-      "Strategic recommendations",
-      "Industry benchmarking",
-      "Risk assessment guidance",
-      "Market insights & economic data",
-      "Complete methodology report (PDF)",
-      "Priority support",
+      "P&L import analysis",
+      "AI health scores, benchmarks, and risk flags",
+      "AI-generated action items",
+      "Extended AI context for detailed walkthroughs",
     ],
     cta: "Join Beta — Premium",
     highlight: false,
   },
 ];
 
-const ADDON = {
-  name: "Hire Forecaster Pro",
-  badge: "AI Agent",
-  price: "+$50/month",
-  description: "Add an AI financial modeling agent to your plan. Describe your business in plain language and Forecaster Pro builds the model for you. Modify it through conversation. No spreadsheet skills required — it handles the complexity so you don't have to.",
-  features: [
-    "Conversational model building",
-    "AI-powered modifications",
-    "Credit-based usage",
-    "Full model context awareness",
-  ],
-};
 
 const COMPARISON_ROWS = [
   { feature: "Financial Models", free: "1", pro: "Unlimited", premium: "Unlimited" },
   { feature: "Business Types", free: "All 11", pro: "All 11", premium: "All 11" },
-  { feature: "Income Statement", free: true, pro: true, premium: true },
-  { feature: "Cash Flow Statement", free: true, pro: true, premium: true },
-  { feature: "Balance Sheet", free: true, pro: true, premium: true },
-  { feature: "Core KPIs", free: true, pro: true, premium: true },
-  { feature: "Advanced KPIs (CAC, LTV)", free: false, pro: true, premium: true },
-  { feature: "Scenario Comparisons", free: "3", pro: "Unlimited", premium: "Unlimited" },
-  { feature: "Market Insights", free: false, pro: true, premium: true },
-  { feature: "Custom Expenses", free: false, pro: true, premium: true },
-  { feature: "Staff & Team Planning", free: false, pro: true, premium: true },
-  { feature: "Custom Branding", free: false, pro: true, premium: true },
-  { feature: "Excel & CSV Export", free: false, pro: true, premium: true },
-  { feature: "Model Changelog", free: false, pro: true, premium: true },
-  { feature: "Basic AI Assistance", free: true, pro: true, premium: true },
-  { feature: "Enhanced AI Insights", free: false, pro: false, premium: true },
-  { feature: "Strategic Recommendations", free: false, pro: false, premium: true },
-  { feature: "Market Insights & Benchmarks", free: false, pro: false, premium: true },
-  { feature: "In-App Support Chat", free: false, pro: true, premium: true },
-  { feature: "Priority Support", free: false, pro: false, premium: true },
+  { feature: "Financial Statements (P&L, Cash Flow, Balance Sheet)", free: true, pro: true, premium: true },
+  { feature: "All KPIs and Metrics", free: true, pro: true, premium: true },
+  { feature: "Scenario Planning", free: true, pro: true, premium: true },
+  { feature: "What-If Simulations", free: false, pro: true, premium: true },
+  { feature: "Scenario Snapshots", free: false, pro: true, premium: true },
+  { feature: "Charts and Visualizations", free: true, pro: true, premium: true },
+  { feature: "Shared Dashboards", free: true, pro: true, premium: true },
+  { feature: "PDF, Excel, and CSV Export", free: true, pro: true, premium: true },
+  { feature: "Basic AI Assistant", free: true, pro: true, premium: true },
+  { feature: "Forecaster Pro (AI Agent)", free: false, pro: false, premium: true },
+  { feature: "Deep Financial Analysis", free: false, pro: false, premium: true },
+  { feature: "P&L Import Analysis", free: false, pro: false, premium: true },
+  { feature: "AI Health Scores & Benchmarks", free: false, pro: false, premium: true },
+  { feature: "Priority Support", free: false, pro: true, premium: true },
+  { feature: "Ad-Free Experience", free: false, pro: true, premium: true },
 ];
 
 const FAQ = [
@@ -125,7 +103,7 @@ const FAQ = [
   },
   {
     q: "What is Forecaster Pro?",
-    a: "Forecaster Pro is an AI agent add-on that you can hire to work alongside you. It lets you create and modify financial models using natural language. Available as a separate subscription with credit-based usage on top of any plan—think of it as hiring a financial modeling specialist for your team.",
+    a: "Forecaster Pro is a 23-tool AI agent included in the Premium plan ($50/mo) and the Beta program ($25/mo). It builds and modifies financial models through natural conversation, runs deep analysis, imports P&L data, and generates health scores with benchmarks and risk flags.",
   },
   {
     q: "Do you offer annual billing?",
@@ -135,10 +113,7 @@ const FAQ = [
     q: "What business types are supported?",
     a: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom/Hybrid models.",
   },
-  {
-    q: "What's included in the methodology report?",
-    a: <>Premium members get a comprehensive PDF documenting Horizon's Health Score methodology, including exact benchmark ranges for all 11 business types, detailed KPI lists, fallback scoring rules, data audit thresholds, and AI prompt templates. Visit our{" "}<Link href="/methodology" className="underline" style={{ color: BRAND.gold }}>Methodology page</Link>{" "}to learn more and download the report.</>,
-  },
+
 ] satisfies { q: string; a: React.ReactNode }[];
 
 function CellValue({ val }: { val: boolean | string }) {
@@ -258,35 +233,6 @@ export default function Pricing() {
               })}
             </div>
 
-            {/* Add-on */}
-            <p className="text-xs text-muted-foreground/60 text-center mt-6 mb-3">Forecaster Pro is part of the upcoming Startup Anthology Suite.</p>
-            <div className="mt-0 p-6 rounded-xl border-2 shadow-lg" style={{ borderColor: BRAND.gold, backgroundColor: `${BRAND.gold}15` }}>
-              <div className="flex flex-col md:flex-row gap-6">
-                <div className="flex items-start gap-4 md:w-1/2">
-                  <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${BRAND.gold}20` }}>
-                    <Sparkles className="h-6 w-6" style={{ color: BRAND.gold }} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h4 className="font-bold font-sans text-lg">{ADDON.name}</h4>
-                      <span className="px-2 py-0.5 text-xs font-medium rounded-full text-white" style={{ backgroundColor: BRAND.gold }}>{ADDON.badge}</span>
-                    </div>
-                    <p className="text-sm font-semibold mb-2" style={{ color: BRAND.gold }}>{ADDON.price}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{ADDON.description}</p>
-                  </div>
-                </div>
-                <div className="md:w-1/2">
-                  <ul className="space-y-2 text-sm">
-                    {ADDON.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" style={{ color: BRAND.gold }} />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
