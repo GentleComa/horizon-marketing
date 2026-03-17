@@ -22,8 +22,9 @@ export default function Demo() {
           src={DEMO_URL}
           title="Horizon Live Demo"
           className="w-full border-0"
-          style={{ height: "calc(100vh - 4rem)" }}
-          allow="clipboard-write"
+          style={{ height: "800px" }}
+          loading="lazy"
+          allow="clipboard-read; clipboard-write"
         />
       </main>
       <Footer />
