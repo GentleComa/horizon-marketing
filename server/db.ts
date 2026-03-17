@@ -352,6 +352,45 @@ export async function updateMfaVerifiedAt(userId: number) {
 }
 
 /**
+ * Save a hashed password reset token for a user
+ */
+export async function saveResetToken(userId: number, hashedToken: string, expiresAt: Date) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(users)
+    .set({ resetToken: hashedToken, resetTokenExpiresAt: expiresAt, updatedAt: new Date() })
+    .where(eq(users.id, userId));
+}
+
+/**
+ * Clear reset token after use
+ */
+export async function clearResetToken(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(users)
+    .set({ resetToken: null, resetTokenExpiresAt: null, updatedAt: new Date() })
+    .where(eq(users.id, userId));
+}
+
+/**
+ * Update a user's password hash
+ */
+export async function updatePasswordHash(userId: number, passwordHash: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(users)
+    .set({ passwordHash, updatedAt: new Date() })
+    .where(eq(users.id, userId));
+}
+
+/**
  * Get user by ID
  */
 export async function getUserById(userId: number) {

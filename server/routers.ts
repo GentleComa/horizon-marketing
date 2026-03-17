@@ -12,10 +12,12 @@ import {
   updateMfaVerifiedAt, getUserById, getUserByEmail,
   getAllPdfDownloads, getAllContactSubmissions, getAllPageViews,
   listExperiments, createExperiment, toggleExperimentStatus, deleteExperiment,
-  upsertUser,
+  upsertUser, saveResetToken, clearResetToken, updatePasswordHash,
 } from "./db";
 import { createSessionToken } from "./_core/auth";
 import { ENV } from "./_core/env";
+import { sendPasswordResetEmail } from "./_core/email";
+import crypto from "crypto";
 import { METHODOLOGY_PDF_URL } from "../shared/const";
 import { eq } from "drizzle-orm";
 import * as OTPAuth from "otpauth";
@@ -89,6 +91,52 @@ export const appRouter = router({
         const sessionToken = await createSessionToken(user.id, user.email);
         const cookieOptions = getSessionCookieOptions(ctx.req);
         ctx.res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+
+        return { success: true };
+      }),
+    forgotPassword: publicProcedure
+      .input(z.object({ email: z.string().email().max(320) }))
+      .mutation(async ({ input }) => {
+        const user = await getUserByEmail(input.email.toLowerCase().trim());
+        // Always return success to prevent email enumeration
+        if (!user) return { success: true };
+
+        const token = crypto.randomBytes(32).toString("hex");
+        const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+        const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
+        await saveResetToken(user.id, hashedToken, expiresAt);
+
+        const resetUrl = `${ENV.siteUrl}/reset-password?token=${token}&email=${encodeURIComponent(user.email)}`;
+        await sendPasswordResetEmail(user.email, resetUrl);
+
+        return { success: true };
+      }),
+    resetPassword: publicProcedure
+      .input(z.object({
+        email: z.string().email().max(320),
+        token: z.string().min(1),
+        password: z.string().min(8).max(128),
+      }))
+      .mutation(async ({ input }) => {
+        const user = await getUserByEmail(input.email.toLowerCase().trim());
+        if (!user || !user.resetToken || !user.resetTokenExpiresAt) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid or expired reset link" });
+        }
+
+        if (new Date() > user.resetTokenExpiresAt) {
+          await clearResetToken(user.id);
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Reset link has expired. Please request a new one." });
+        }
+
+        const hashedToken = crypto.createHash("sha256").update(input.token).digest("hex");
+        if (hashedToken !== user.resetToken) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid or expired reset link" });
+        }
+
+        const passwordHash = await bcrypt.hash(input.password, 12);
+        await updatePasswordHash(user.id, passwordHash);
+        await clearResetToken(user.id);
 
         return { success: true };
       }),

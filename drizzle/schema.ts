@@ -26,6 +26,10 @@ export const users = pgTable("users", {
   mfaEnabled: boolean("mfaEnabled").default(false).notNull(),
   /** Timestamp of last successful MFA verification in current session */
   mfaVerifiedAt: timestamp("mfaVerifiedAt"),
+  /** Password reset token (hashed) */
+  resetToken: text("resetToken"),
+  /** Password reset token expiry */
+  resetTokenExpiresAt: timestamp("resetTokenExpiresAt"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
