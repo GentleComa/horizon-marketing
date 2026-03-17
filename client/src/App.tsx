@@ -20,6 +20,7 @@ import SaasModelGuide from "./pages/SaasModelGuide";
 import FinancialStatementsGuide from "./pages/FinancialStatementsGuide";
 import Guides from "./pages/Guides";
 import WhatsNew from "./pages/WhatsNew";
+import Demo from "./pages/Demo";
 import { Loader2 } from "lucide-react";
 import PWAInstallPrompt from "./components/PWAInstallPrompt";
 
@@ -97,6 +98,7 @@ function Router() {
         <Route path="/guides/saas-financial-model" component={SaasModelGuide} />
         <Route path="/guides/financial-statements" component={FinancialStatementsGuide} />
         <Route path="/whats-new" component={WhatsNew} />
+        <Route path="/demo" component={Demo} />
         <Route path="/legal/privacy-policy" component={Legal} />
         <Route path="/legal/terms-of-service" component={Legal} />
 

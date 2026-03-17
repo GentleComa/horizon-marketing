@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, LOGIN_URL, HORIZON_URL } from "@/lib/constants";
+import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
 import {
   ArrowRight, ArrowLeft, ChevronRight,
   FileText, TrendingUp, Droplets, Scale,
@@ -346,11 +346,11 @@ export default function FinancialStatementsGuide() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
-              <a href={`${HORIZON_URL}/demo`} target="_blank" rel="noopener noreferrer">
+              <Link href="/demo">
                 <Button variant="outline" className="border-border">
                   See a Live Demo
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         </section>

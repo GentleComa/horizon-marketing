@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
+import { BRAND, LOGIN_URL } from "@/lib/constants";
 import {
   CheckCircle2, ArrowRight, Sparkles, HelpCircle, X as XIcon,
 } from "lucide-react";
@@ -366,11 +366,11 @@ export default function Pricing() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
-              <a href={DEMO_URL}>
+              <Link href="/demo">
                 <Button size="lg" variant="outline" className="border-border">
                   See Live Demo
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         </section>

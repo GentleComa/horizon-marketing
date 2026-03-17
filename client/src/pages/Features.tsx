@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { IMAGES, BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
+import { IMAGES, BRAND, LOGIN_URL } from "@/lib/constants";
 import {
   BarChart3, TrendingUp, Brain, Wallet, GitCompare, Target,
   FileText, Users, Download, ArrowRight, Sparkles, Layers,

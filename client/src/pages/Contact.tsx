@@ -4,11 +4,12 @@
  * Now powered by backend tRPC with lead scoring, hCaptcha, and automations.
  */
 import { useState, useRef, FormEvent } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, IMAGES, DEMO_URL } from "@/lib/constants";
-import { ArrowRight, Mail, MessageCircle, ExternalLink, Building2, Phone } from "lucide-react";
+import { BRAND, IMAGES } from "@/lib/constants";
+import { ArrowRight, Mail, MessageCircle, ExternalLink, Building2, Phone, Calendar } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -249,12 +250,12 @@ export default function Contact() {
                   <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
                     Explore a fully functional demo with sample data. No account required — see how financial modeling works before you sign up.
                   </p>
-                  <a href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+                  <Link href="/demo">
                     <Button className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
                       Launch Live Demo
-                      <ExternalLink className="ml-2 h-4 w-4" />
+                      <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
-                  </a>
+                  </Link>
                 </div>
 
                 {/* Topic Hints */}

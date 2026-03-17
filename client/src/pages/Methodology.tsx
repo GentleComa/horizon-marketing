@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import DownloadForm from "@/components/DownloadForm";
-import { BRAND, IMAGES, DEMO_URL, LOGIN_URL } from "@/lib/constants";
+import { BRAND, IMAGES, LOGIN_URL } from "@/lib/constants";
 import {
   ArrowRight, CheckCircle2, TrendingUp, Shield, Activity,
   BarChart3, AlertTriangle, Layers, Target, Brain,
@@ -331,11 +331,11 @@ export default function Methodology() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
-              <a href={DEMO_URL}>
+              <Link href="/demo">
                 <Button size="lg" variant="outline" className="border-border bg-background/50">
                   See Live Demo
                 </Button>
-              </a>
+              </Link>
             </div>
 
             {/* SA Logo */}

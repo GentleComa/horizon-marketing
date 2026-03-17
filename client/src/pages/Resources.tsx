@@ -86,9 +86,9 @@ const RESOURCE_SECTIONS = [
     Icon: Calculator,
     title: "Live Demo",
     description: "Explore a fully functional demo of Horizon with sample data. See how financial modeling works before creating your own account.",
-    link: `${HORIZON_URL}/demo`,
+    link: "/demo",
     linkLabel: "Try the Demo",
-    external: true,
+    external: false,
   },
 ];
 

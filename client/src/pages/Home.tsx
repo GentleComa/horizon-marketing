@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { IMAGES, BRAND, LOGIN_URL, DEMO_URL } from "@/lib/constants";
+import { IMAGES, BRAND, LOGIN_URL } from "@/lib/constants";
 import {
   Layers, ShoppingCart, Briefcase, Store, MapPin, Building, Home as HomeIcon, Target,
   BarChart3, Brain, Wallet, GitCompare,
@@ -139,11 +139,11 @@ export default function Home() {
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
-                  <a href={DEMO_URL}>
+                  <Link href="/demo">
                     <Button size="lg" variant="outline" className="border-border bg-background/50 backdrop-blur-sm">
                       See Live Demo
                     </Button>
-                  </a>
+                  </Link>
                 </div>
                 <div className="flex items-center gap-6 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
@@ -452,11 +452,11 @@ export default function Home() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
-              <a href={DEMO_URL}>
+              <Link href="/demo">
                 <Button size="lg" variant="outline" className="border-border bg-background/50 backdrop-blur-sm">
                   See Live Demo
                 </Button>
-              </a>
+              </Link>
             </div>
           </div>
         </section>
