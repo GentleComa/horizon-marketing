@@ -18,18 +18,16 @@ vi.mock("./db", () => ({
       downloadedAt: new Date("2026-01-16"),
     },
   ]),
-  getAllContactSubmissions: vi
-    .fn()
-    .mockResolvedValue([
-      {
-        id: 1,
-        sessionId: "sess1",
-        name: "John",
-        email: "john@test.com",
-        message: "Hello",
-        submittedAt: new Date("2026-01-15"),
-      },
-    ]),
+  getAllContactSubmissions: vi.fn().mockResolvedValue([
+    {
+      id: 1,
+      sessionId: "sess1",
+      name: "John",
+      email: "john@test.com",
+      message: "Hello",
+      submittedAt: new Date("2026-01-15"),
+    },
+  ]),
   getAllPageViews: vi.fn().mockResolvedValue([
     {
       id: 1,
