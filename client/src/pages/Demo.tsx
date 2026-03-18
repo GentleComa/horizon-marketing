@@ -13,7 +13,10 @@ export default function Demo() {
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
         <title>Live Demo — Try Horizon | Startup Anthology</title>
-        <meta name="description" content="Explore a fully functional demo of Horizon with sample data. See how financial modeling works before creating your own account." />
+        <meta
+          name="description"
+          content="Explore a fully functional demo of Horizon with sample data. See how financial modeling works before creating your own account."
+        />
         <link rel="canonical" href="https://startupanthology.com/demo" />
       </Helmet>
       <Nav />

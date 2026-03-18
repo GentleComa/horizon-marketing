@@ -35,7 +35,7 @@ export async function upsertUser(user: {
     email: user.email,
     passwordHash: user.passwordHash,
     name: user.name ?? null,
-    role: user.role ?? "user" as const,
+    role: user.role ?? ("user" as const),
     lastSignedIn: user.lastSignedIn ?? new Date(),
   };
 
@@ -64,7 +64,11 @@ export async function getUserByEmail(email: string) {
   }
 
   try {
-    const result = await db.select().from(users).where(eq(users.email, email)).limit(1);
+    const result = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
     return result.length > 0 ? result[0] : undefined;
   } catch (error) {
     console.error("[Database] getUserByEmail failed:", error);
@@ -75,20 +79,29 @@ export async function getUserByEmail(email: string) {
 /**
  * Record a PDF download with email and optional metadata
  */
-export async function recordPdfDownload(data: { email: string; name?: string; company?: string }) {
+export async function recordPdfDownload(data: {
+  email: string;
+  name?: string;
+  company?: string;
+}) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot record PDF download: database not available");
+    console.warn(
+      "[Database] Cannot record PDF download: database not available"
+    );
     return null;
   }
 
   try {
     const { pdfDownloads } = await import("../drizzle/schema");
-    const result = await db.insert(pdfDownloads).values({
-      email: data.email,
-      name: data.name ?? null,
-      company: data.company ?? null,
-    }).returning({ id: pdfDownloads.id });
+    const result = await db
+      .insert(pdfDownloads)
+      .values({
+        email: data.email,
+        name: data.name ?? null,
+        company: data.company ?? null,
+      })
+      .returning({ id: pdfDownloads.id });
     return result[0];
   } catch (error) {
     console.error("[Database] Failed to record PDF download:", error);
@@ -116,15 +129,18 @@ export async function recordPageView(data: {
 
   try {
     const { pageViews } = await import("../drizzle/schema");
-    const result = await db.insert(pageViews).values({
-      sessionId: data.sessionId,
-      userId: data.userId ?? null,
-      path: data.path,
-      referrer: data.referrer ?? null,
-      userAgent: data.userAgent ?? null,
-      experimentId: data.experimentId ?? null,
-      variantId: data.variantId ?? null,
-    }).returning({ id: pageViews.id });
+    const result = await db
+      .insert(pageViews)
+      .values({
+        sessionId: data.sessionId,
+        userId: data.userId ?? null,
+        path: data.path,
+        referrer: data.referrer ?? null,
+        userAgent: data.userAgent ?? null,
+        experimentId: data.experimentId ?? null,
+        variantId: data.variantId ?? null,
+      })
+      .returning({ id: pageViews.id });
     return result[0];
   } catch (error) {
     console.error("[Database] Failed to record page view:", error);
@@ -135,16 +151,22 @@ export async function recordPageView(data: {
 /**
  * Update time on page for a page view
  */
-export async function updatePageViewTime(pageViewId: number, timeOnPage: number) {
+export async function updatePageViewTime(
+  pageViewId: number,
+  timeOnPage: number
+) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot update page view time: database not available");
+    console.warn(
+      "[Database] Cannot update page view time: database not available"
+    );
     return null;
   }
 
   try {
     const { pageViews } = await import("../drizzle/schema");
-    const result = await db.update(pageViews)
+    const result = await db
+      .update(pageViews)
       .set({ timeOnPage })
       .where(eq(pageViews.id, pageViewId));
     return result;
@@ -170,26 +192,34 @@ export async function recordContactFormSubmission(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot record contact form submission: database not available");
+    console.warn(
+      "[Database] Cannot record contact form submission: database not available"
+    );
     return null;
   }
 
   try {
     const { contactFormSubmissions } = await import("../drizzle/schema");
-    const result = await db.insert(contactFormSubmissions).values({
-      sessionId: data.sessionId ?? null,
-      name: data.name,
-      email: data.email,
-      message: data.message,
-      topic: (data.topic as any) ?? "other",
-      company: data.company ?? null,
-      phone: data.phone ?? null,
-      experimentId: data.experimentId ?? null,
-      variantId: data.variantId ?? null,
-    }).returning({ id: contactFormSubmissions.id });
+    const result = await db
+      .insert(contactFormSubmissions)
+      .values({
+        sessionId: data.sessionId ?? null,
+        name: data.name,
+        email: data.email,
+        message: data.message,
+        topic: (data.topic as any) ?? "other",
+        company: data.company ?? null,
+        phone: data.phone ?? null,
+        experimentId: data.experimentId ?? null,
+        variantId: data.variantId ?? null,
+      })
+      .returning({ id: contactFormSubmissions.id });
     return result[0];
   } catch (error) {
-    console.error("[Database] Failed to record contact form submission:", error);
+    console.error(
+      "[Database] Failed to record contact form submission:",
+      error
+    );
     throw error;
   }
 }
@@ -205,7 +235,9 @@ export async function getOrCreateExperimentAssignment(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot get/create experiment assignment: database not available");
+    console.warn(
+      "[Database] Cannot get/create experiment assignment: database not available"
+    );
     return null;
   }
 
@@ -213,28 +245,37 @@ export async function getOrCreateExperimentAssignment(data: {
     const { experimentAssignments } = await import("../drizzle/schema");
 
     const { and } = await import("drizzle-orm");
-    const existing = await db.select()
+    const existing = await db
+      .select()
       .from(experimentAssignments)
-      .where(and(
-        eq(experimentAssignments.sessionId, data.sessionId),
-        eq(experimentAssignments.experimentId, data.experimentId)
-      ))
+      .where(
+        and(
+          eq(experimentAssignments.sessionId, data.sessionId),
+          eq(experimentAssignments.experimentId, data.experimentId)
+        )
+      )
       .limit(1);
 
     if (existing.length > 0) {
       return existing[0];
     }
 
-    const result = await db.insert(experimentAssignments).values({
-      experimentId: data.experimentId,
-      variantId: data.variantId,
-      sessionId: data.sessionId,
-      userId: data.userId ?? null,
-    }).returning();
+    const result = await db
+      .insert(experimentAssignments)
+      .values({
+        experimentId: data.experimentId,
+        variantId: data.variantId,
+        sessionId: data.sessionId,
+        userId: data.userId ?? null,
+      })
+      .returning();
 
     return result[0];
   } catch (error) {
-    console.error("[Database] Failed to get/create experiment assignment:", error);
+    console.error(
+      "[Database] Failed to get/create experiment assignment:",
+      error
+    );
     throw error;
   }
 }
@@ -242,7 +283,10 @@ export async function getOrCreateExperimentAssignment(data: {
 /**
  * Mark experiment assignment as converted
  */
-export async function markExperimentConversion(sessionId: string, experimentId: number) {
+export async function markExperimentConversion(
+  sessionId: string,
+  experimentId: number
+) {
   const db = await getDb();
   if (!db) {
     console.warn("[Database] Cannot mark conversion: database not available");
@@ -252,15 +296,18 @@ export async function markExperimentConversion(sessionId: string, experimentId: 
   try {
     const { experimentAssignments } = await import("../drizzle/schema");
     const { and } = await import("drizzle-orm");
-    const result = await db.update(experimentAssignments)
+    const result = await db
+      .update(experimentAssignments)
       .set({
         converted: true,
         convertedAt: new Date(),
       })
-      .where(and(
-        eq(experimentAssignments.sessionId, sessionId),
-        eq(experimentAssignments.experimentId, experimentId)
-      ));
+      .where(
+        and(
+          eq(experimentAssignments.sessionId, sessionId),
+          eq(experimentAssignments.experimentId, experimentId)
+        )
+      );
     return result;
   } catch (error) {
     console.error("[Database] Failed to mark conversion:", error);
@@ -303,7 +350,11 @@ export async function enableMfa(userId: number) {
   try {
     const result = await db
       .update(users)
-      .set({ mfaEnabled: true, mfaVerifiedAt: new Date(), updatedAt: new Date() })
+      .set({
+        mfaEnabled: true,
+        mfaVerifiedAt: new Date(),
+        updatedAt: new Date(),
+      })
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
@@ -325,7 +376,12 @@ export async function disableMfa(userId: number) {
   try {
     const result = await db
       .update(users)
-      .set({ mfaSecret: null, mfaEnabled: false, mfaVerifiedAt: null, updatedAt: new Date() })
+      .set({
+        mfaSecret: null,
+        mfaEnabled: false,
+        mfaVerifiedAt: null,
+        updatedAt: new Date(),
+      })
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
@@ -340,7 +396,9 @@ export async function disableMfa(userId: number) {
 export async function updateMfaVerifiedAt(userId: number) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot update MFA verified time: database not available");
+    console.warn(
+      "[Database] Cannot update MFA verified time: database not available"
+    );
     return null;
   }
 
@@ -359,13 +417,21 @@ export async function updateMfaVerifiedAt(userId: number) {
 /**
  * Save a hashed password reset token for a user
  */
-export async function saveResetToken(userId: number, hashedToken: string, expiresAt: Date) {
+export async function saveResetToken(
+  userId: number,
+  hashedToken: string,
+  expiresAt: Date
+) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
 
   await db
     .update(users)
-    .set({ resetToken: hashedToken, resetTokenExpiresAt: expiresAt, updatedAt: new Date() })
+    .set({
+      resetToken: hashedToken,
+      resetTokenExpiresAt: expiresAt,
+      updatedAt: new Date(),
+    })
     .where(eq(users.id, userId));
 }
 
@@ -405,7 +471,11 @@ export async function getUserById(userId: number) {
     return undefined;
   }
 
-  const result = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  const result = await db
+    .select()
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 
@@ -418,7 +488,10 @@ export async function getAllPdfDownloads() {
   try {
     const { pdfDownloads } = await import("../drizzle/schema");
     const { desc } = await import("drizzle-orm");
-    return await db.select().from(pdfDownloads).orderBy(desc(pdfDownloads.downloadedAt));
+    return await db
+      .select()
+      .from(pdfDownloads)
+      .orderBy(desc(pdfDownloads.downloadedAt));
   } catch (error) {
     console.error("[Database] Failed to get PDF downloads:", error);
     return [];
@@ -434,7 +507,10 @@ export async function getAllContactSubmissions() {
   try {
     const { contactFormSubmissions } = await import("../drizzle/schema");
     const { desc } = await import("drizzle-orm");
-    return await db.select().from(contactFormSubmissions).orderBy(desc(contactFormSubmissions.submittedAt));
+    return await db
+      .select()
+      .from(contactFormSubmissions)
+      .orderBy(desc(contactFormSubmissions.submittedAt));
   } catch (error) {
     console.error("[Database] Failed to get contact submissions:", error);
     return [];
@@ -464,25 +540,39 @@ export async function listExperiments() {
   const db = await getDb();
   if (!db) return [];
   try {
-    const { experiments, experimentVariants, experimentAssignments } = await import("../drizzle/schema");
+    const { experiments, experimentVariants, experimentAssignments } =
+      await import("../drizzle/schema");
     const { desc } = await import("drizzle-orm");
 
-    const exps = await db.select().from(experiments).orderBy(desc(experiments.createdAt));
+    const exps = await db
+      .select()
+      .from(experiments)
+      .orderBy(desc(experiments.createdAt));
 
-    const result = await Promise.all(exps.map(async (exp) => {
-      const variants = await db.select().from(experimentVariants)
-        .where(eq(experimentVariants.experimentId, exp.id));
+    const result = await Promise.all(
+      exps.map(async exp => {
+        const variants = await db
+          .select()
+          .from(experimentVariants)
+          .where(eq(experimentVariants.experimentId, exp.id));
 
-      const variantsWithStats = await Promise.all(variants.map(async (v) => {
-        const assignments = await db.select().from(experimentAssignments)
-          .where(eq(experimentAssignments.variantId, v.id));
-        const visitors = assignments.length;
-        const conversions = assignments.filter(a => a.converted === true).length;
-        return { ...v, visitors, conversions };
-      }));
+        const variantsWithStats = await Promise.all(
+          variants.map(async v => {
+            const assignments = await db
+              .select()
+              .from(experimentAssignments)
+              .where(eq(experimentAssignments.variantId, v.id));
+            const visitors = assignments.length;
+            const conversions = assignments.filter(
+              a => a.converted === true
+            ).length;
+            return { ...v, visitors, conversions };
+          })
+        );
 
-      return { ...exp, variants: variantsWithStats };
-    }));
+        return { ...exp, variants: variantsWithStats };
+      })
+    );
 
     return result;
   } catch (error) {
@@ -503,13 +593,18 @@ export async function createExperiment(data: {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   try {
-    const { experiments, experimentVariants } = await import("../drizzle/schema");
+    const { experiments, experimentVariants } = await import(
+      "../drizzle/schema"
+    );
 
-    const [inserted] = await db.insert(experiments).values({
-      name: data.name,
-      page: data.page,
-      status: "running",
-    }).returning({ id: experiments.id });
+    const [inserted] = await db
+      .insert(experiments)
+      .values({
+        name: data.name,
+        page: data.page,
+        status: "running",
+      })
+      .returning({ id: experiments.id });
 
     const experimentId = inserted.id;
 
@@ -545,7 +640,8 @@ export async function toggleExperimentStatus(id: number, status: string) {
   if (!db) throw new Error("Database not available");
   try {
     const { experiments } = await import("../drizzle/schema");
-    await db.update(experiments)
+    await db
+      .update(experiments)
       .set({ status: status as any, updatedAt: new Date() })
       .where(eq(experiments.id, id));
     return { success: true };
@@ -562,9 +658,14 @@ export async function deleteExperiment(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   try {
-    const { experiments, experimentVariants, experimentAssignments } = await import("../drizzle/schema");
-    await db.delete(experimentAssignments).where(eq(experimentAssignments.experimentId, id));
-    await db.delete(experimentVariants).where(eq(experimentVariants.experimentId, id));
+    const { experiments, experimentVariants, experimentAssignments } =
+      await import("../drizzle/schema");
+    await db
+      .delete(experimentAssignments)
+      .where(eq(experimentAssignments.experimentId, id));
+    await db
+      .delete(experimentVariants)
+      .where(eq(experimentVariants.experimentId, id));
     await db.delete(experiments).where(eq(experiments.id, id));
     return { success: true };
   } catch (error) {

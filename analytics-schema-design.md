@@ -1,11 +1,13 @@
 # Analytics & A/B Testing Database Schema Design
 
 ## Overview
+
 This schema supports comprehensive analytics tracking and A/B testing capabilities for the Horizon marketing website.
 
 ## Tables
 
 ### 1. pageViews
+
 Tracks every page view with session and user information.
 
 ```typescript
@@ -25,6 +27,7 @@ Tracks every page view with session and user information.
 ```
 
 ### 2. experiments
+
 Defines A/B tests running on the site.
 
 ```typescript
@@ -43,6 +46,7 @@ Defines A/B tests running on the site.
 ```
 
 ### 3. experimentVariants
+
 Defines the variations within each experiment.
 
 ```typescript
@@ -59,6 +63,7 @@ Defines the variations within each experiment.
 ```
 
 ### 4. experimentAssignments
+
 Tracks which users/sessions are assigned to which variants.
 
 ```typescript
@@ -75,6 +80,7 @@ Tracks which users/sessions are assigned to which variants.
 ```
 
 ### 5. contactFormSubmissions
+
 Tracks contact form submissions (already exists, may need enhancement).
 
 ```typescript
@@ -91,6 +97,7 @@ Tracks contact form submissions (already exists, may need enhancement).
 ```
 
 ### 6. pdfDownloads (existing, may need enhancement)
+
 Already exists, add experiment tracking fields.
 
 ```typescript
@@ -132,6 +139,7 @@ CREATE INDEX idx_pdf_experiment ON pdfDownloads(experimentId, variantId);
 ## Key Metrics Supported
 
 ### PDF Download Analytics
+
 - Total downloads over time
 - Downloads by day/week/month
 - Top referring sources
@@ -140,12 +148,14 @@ CREATE INDEX idx_pdf_experiment ON pdfDownloads(experimentId, variantId);
 - Average time on page before download
 
 ### Contact Form Analytics
+
 - Total submissions over time
 - Submissions by day/week/month
 - Message length distribution
 - Conversion rate from page view to submission
 
 ### A/B Testing Metrics
+
 - Variant performance comparison
 - Conversion rates by variant
 - Statistical significance calculation
@@ -153,6 +163,7 @@ CREATE INDEX idx_pdf_experiment ON pdfDownloads(experimentId, variantId);
 - Time-series performance
 
 ### General Analytics
+
 - Page views by path
 - Unique sessions
 - Bounce rate
@@ -161,6 +172,7 @@ CREATE INDEX idx_pdf_experiment ON pdfDownloads(experimentId, variantId);
 - Top exit pages
 
 ## Privacy Considerations
+
 - Session IDs are anonymous, cookie-based identifiers
 - IP addresses stored for geo analytics (can be anonymized)
 - User IDs only stored if user is authenticated

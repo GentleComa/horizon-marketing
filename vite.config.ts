@@ -11,11 +11,17 @@ const plugins = [
   jsxLocPlugin(),
   VitePWA({
     registerType: "autoUpdate",
-    includeAssets: ["favicon.ico", "apple-touch-icon.png", "pwa-icon-192.png", "pwa-icon-512.png"],
+    includeAssets: [
+      "favicon.ico",
+      "apple-touch-icon.png",
+      "pwa-icon-192.png",
+      "pwa-icon-512.png",
+    ],
     manifest: {
       name: "Startup Anthology",
       short_name: "SA",
-      description: "Financial modeling tools and resources for startup employees and founders.",
+      description:
+        "Financial modeling tools and resources for startup employees and founders.",
       theme_color: "#bb935b",
       background_color: "#ffffff",
       display: "standalone",
@@ -105,10 +111,7 @@ export default defineConfig({
   },
   server: {
     host: true,
-    allowedHosts: [
-      "localhost",
-      "127.0.0.1",
-    ],
+    allowedHosts: ["localhost", "127.0.0.1"],
     fs: {
       strict: true,
       deny: ["**/.*"],

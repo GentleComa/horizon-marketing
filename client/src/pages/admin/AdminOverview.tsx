@@ -52,7 +52,7 @@ export default function AdminOverview() {
 
         {/* Stats Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat) => (
+          {stats.map(stat => (
             <Card key={stat.label} className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center">
@@ -63,8 +63,8 @@ export default function AdminOverview() {
                     stat.changeType === "positive"
                       ? "text-green-600"
                       : stat.changeType === "negative"
-                      ? "text-red-600"
-                      : "text-muted-foreground"
+                        ? "text-red-600"
+                        : "text-muted-foreground"
                   }`}
                 >
                   {stat.change}
@@ -78,11 +78,15 @@ export default function AdminOverview() {
 
         {/* Coming Soon Notice */}
         <Card className="p-8 text-center">
-          <h2 className="text-xl font-semibold mb-2">Analytics Dashboard Coming Soon</h2>
+          <h2 className="text-xl font-semibold mb-2">
+            Analytics Dashboard Coming Soon
+          </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            The analytics infrastructure is in place. Phase 2 will add interactive charts showing PDF download trends,
-            contact form analytics, page view metrics, and A/B testing management. Navigate using the sidebar to explore
-            individual sections (currently showing placeholder data).
+            The analytics infrastructure is in place. Phase 2 will add
+            interactive charts showing PDF download trends, contact form
+            analytics, page view metrics, and A/B testing management. Navigate
+            using the sidebar to explore individual sections (currently showing
+            placeholder data).
           </p>
         </Card>
       </div>

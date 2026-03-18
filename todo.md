@@ -1,6 +1,7 @@
 # Reframing: Site = StartupAnthology.com (company homepage)
 
 ## Changes needed
+
 - [x] Update constants.ts — remove external SA links, update site identity
 - [x] Update Nav — brand as Startup Anthology site, Horizon as product section
 - [x] Update Footer — remove external SA link (this IS SA), update copyright/branding
@@ -14,21 +15,25 @@
 - [x] Update index.html title/meta for StartupAnthology.com
 
 ## Pricing Discount Fix
+
 - [x] Change annual discount from 20% to 10% in Pricing page
 - [x] Update annual prices to reflect 10% discount (Pro: $22.50/mo, Premium: $45/mo)
 - [x] Update "Save 20%" badge to "Save 10%"
 
 ## Footer Logo Fix
+
 - [x] Fix footer logo display (currently showing white box instead of SA logo)
 - [x] Use the correct SA logo CDN URL from constants
 
 ## Background Color & Full Branding Update
+
 - [x] Change background color to pure white (#ffffff) for light mode
 - [x] Change background color to pure black (#000000) for dark mode
 - [x] Review and apply full Startup Anthology Canva branding kit colors
 - [x] Ensure all brand colors are consistent with SA brand guidelines
 
 ## SA Brand Kit Fonts (from Canva screenshot)
+
 - [x] Title → Lato
 - [x] Subtitle → Montserrat (italic)
 - [x] Heading → League Spartan
@@ -39,6 +44,7 @@
 - [x] Update CSS font variables
 
 ## SEO Fixes for Homepage
+
 - [x] Add meta keywords tag
 - [x] Update title to 30-60 characters (currently 28)
 - [x] Shorten description to 50-160 characters (currently 202)
@@ -46,34 +52,41 @@
 - [x] Use document.title to set dynamic title
 
 ## Contact Page Email Update
+
 - [x] Change email from support@startupanthology.com to info@startupanthology.com
 
 ## Scroll-to-Top Navigation Fix
+
 - [x] Add useEffect hook to scroll to top on route changes
 - [x] Test all internal navigation links
 
 ## Favicon
+
 - [x] Use SA square logo as favicon source
 - [x] Add favicon.ico and favicon.png to public folder
 - [x] Update index.html with favicon link tags
 
 ## Forecaster Pro Addition
+
 - [x] Research Forecaster Pro on live Horizon site
 - [x] Add Forecaster Pro to Features page
 - [x] Update Pricing page with Forecaster Pro add-on details
 - [x] Add Forecaster Pro mentions to homepage if appropriate
 
 ## Formspree Contact Form Integration
+
 - [x] Update Contact.tsx to use Formspree endpoint
 - [x] Configure form to send to info@startupanthology.com
 - [x] Update form submission handler
 - [x] Test form submission
 
 ## Update Formspree Endpoint
+
 - [x] Change form action from xanykbvp to mwvnlypn (user's new endpoint)
 - [x] Test form submission
 
 ## Audience Messaging Update: Startup Employees First, Founders Second
+
 - [x] Audit Home page messaging
 - [x] Audit About page messaging
 - [x] Audit Features page messaging
@@ -85,12 +98,14 @@
 - [x] Review all "founder" mentions and add "employee" context
 
 ## Email-Based PDF Download Gate
+
 - [x] Create database schema for PDF downloads tracking
 - [x] Create API endpoint for PDF download with email collection
 - [x] Build download form UI on Methodology page
 - [x] Test download flow and email tracking
 
 ## Methodology Page Navigation & SEO
+
 - [x] Add link to Methodology page from Homepage (Health Score mention)
 - [x] Add link to Methodology page from Features page (Health Score feature)
 - [x] Add link to Methodology page from Pricing page (Premium methodology report)
@@ -100,12 +115,14 @@
 - [x] Add structured data markup for Methodology page
 
 ## Methodology PDF Redaction
+
 - [x] Redact Industry Benchmark Ranges section to be more general
 - [x] Redact Fallback Scoring Rules section to be less specific
 - [x] Regenerate PDF with redacted content
 - [x] Upload new PDF to CDN and update URL
 
 ## Fix PDF Redaction Issue
+
 - [x] Investigate why downloaded PDF still has detailed content
 - [x] Verify markdown source has correct redactions
 - [x] Regenerate PDF with proper redactions
@@ -113,6 +130,7 @@
 - [x] Test download to confirm redactions are applied
 
 ## Complete SEO Optimization for All Pages
+
 - [x] Add dynamic document.title to Features page
 - [x] Add dynamic document.title to Pricing page
 - [x] Add dynamic document.title to Methodology page (uses Helmet)
@@ -132,6 +150,7 @@
 - [x] Add alt text to all images on Blog page (all images already have alt text)
 
 ## Security Audit - White Hat Testing
+
 - [x] Audit authentication and authorization mechanisms (✅ GOOD - Manus OAuth properly implemented)
 - [x] Review input validation and SQL injection vulnerabilities (✅ EXCELLENT - Drizzle ORM with parameterized queries)
 - [x] Check for XSS (Cross-Site Scripting) vulnerabilities (✅ GOOD - React auto-escaping)
@@ -146,6 +165,7 @@
 - [x] Review error handling and information disclosure (✅ GOOD - no stack traces exposed)
 
 ## Security Fixes Required (From Audit)
+
 - [x] CRITICAL: Implement rate limiting on all API endpoints
 - [x] CRITICAL: Fix 22 dependency vulnerabilities (run pnpm audit fix)
 - [x] HIGH: Add security headers (CSP, HSTS, X-Frame-Options) using Helmet
@@ -156,6 +176,7 @@
 - [x] MEDIUM: Add database encryption for sensitive fields (future enhancement)
 
 ## Security Hardening Implementation
+
 - [x] Install security dependencies (express-rate-limit, helmet, @hcaptcha/react-hcaptcha)
 - [x] Fix dependency vulnerabilities with pnpm audit fix
 - [x] Create rate limiter configuration file
@@ -171,6 +192,7 @@
 - [x] Test CAPTCHA functionality (vitest + browser verification)
 
 ## Admin Dashboard - Analytics & A/B Testing
+
 - [x] Design database schema for analytics (page views, sessions, conversions)
 - [x] Design database schema for A/B testing (experiments, variants, assignments)
 - [x] Create pageViews table for tracking page visits
@@ -192,7 +214,9 @@
 - [x] Create admin-only route protection
 - [x] Write tests for analytics tracking
 - [x] Write tests for A/B testing framework
+
 ## Admin User Management & MFA
+
 - [x] Add MFA columns to users table (mfaSecret, mfaEnabled, mfaVerifiedAt)
 - [x] Install TOTP dependencies (otpauth, qrcode)
 - [x] Build tRPC procedures for MFA setup (generate secret, verify code, enable/disable)
@@ -204,6 +228,7 @@
 - [x] Test full MFA enrollment and verification flow
 
 ## Phase 2 - Analytics, A/B Testing & Content Management
+
 - [x] Build MFA verification gate for admin dashboard access
 - [x] Build admin user management page (list, promote, demote users)
 - [x] Wire admin routes and sidebar navigation for all admin pages
@@ -220,6 +245,7 @@
 - [x] Write tests for all new features
 
 ## Admin Login Page (Manus OAuth)
+
 - [x] Create admin login page with Manus OAuth login button
 - [x] Handle unauthenticated users visiting /admin (show login prompt)
 - [x] Handle non-admin users visiting /admin (show access denied with go home)
@@ -228,6 +254,7 @@
 - [x] Test login flow for admin and non-admin users
 
 ## Contact Form Automation (Replace Formspree)
+
 - [x] Update contactFormSubmissions schema with topic, priority, lead score fields
 - [x] Build backend tRPC endpoint for contact form submission
 - [x] Implement lead scoring logic (domain-based, topic-based, content-based)
@@ -247,6 +274,7 @@
 - [x] Add custom notification system to website
 
 ## Update: Contractor Business Model (Feb 27, 2026)
+
 - [x] Add Contractor/Construction to BUSINESS_TYPES list in Home.tsx
 - [x] Add Contractor to MODEL_CONTENT in Home.tsx (under Services tab)
 - [x] Update "Eight business types" text to "Nine business types" in Home.tsx
@@ -259,6 +287,7 @@
 ## Full Site Audit — Copy, SEO, Content Accuracy (Feb 27, 2026)
 
 ### Home.tsx
+
 - [x] Fix hero body copy — remove "navigate your startup journey" (banned phrase), tighten to 2 sentences
 - [x] Remove social proof placeholder section (visible to users as italic text)
 - [x] Add Suite V2 coming-soon teaser section above final CTA
@@ -267,43 +296,52 @@
 - [x] Fix brand statement section — "navigate the complex world" uses banned phrase
 
 ### About.tsx
+
 - [x] Fix "eight business types" — stale, now nine
 - [x] Fix "startup journey" — banned phrase in values section
 - [x] Update document.title for better SEO keyword targeting
 - [x] Add Suite V2 teaser to the Horizon product section
 
 ### Features.tsx
+
 - [x] Add Suite V2 coming-soon section (Market Intelligence + Forecaster Pro)
 - [x] Update document.title with primary keyword
 - [x] Add canonical and OG meta tags via Helmet
 
 ### Pricing.tsx
+
 - [x] Add Suite V2 coming-soon note near Forecaster Pro add-on
 - [x] Update document.title with primary keyword
 - [x] Add canonical and OG meta tags via Helmet
 
 ### Methodology.tsx
+
 - [x] Add canonical and OG meta tags (already has Helmet, just missing some tags)
 
 ### Resources.tsx
+
 - [x] Add Methodology page as a resource card
 - [x] Fix hero copy — "support your journey" uses banned phrase
 - [x] Update document.title with primary keyword
 - [x] Add Helmet with canonical and OG meta tags
 
 ### Contact.tsx
+
 - [x] Update document.title with primary keyword
 - [x] Add Helmet with canonical and OG meta tags
 
 ### Blog.tsx
+
 - [x] Rename "The Horizon Blog" to "The Startup Anthology Blog" (this is SA's site, not just Horizon's)
 - [x] Update document.title with primary keyword
 - [x] Add Helmet with canonical and OG meta tags
 
 ### constants.ts
+
 - [x] Add Contractor/Construction to BUSINESS_TYPES array (stale — still shows 8 types)
 
 ### index.html
+
 - [x] Add og:image, og:url, og:site_name, og:type meta tags
 - [x] Add twitter:card meta tags
 - [x] Update default title to include "Startup Anthology" brand
@@ -311,6 +349,7 @@
 ## Full Site Audit -- Copy, SEO, Content Accuracy (Feb 27, 2026)
 
 ### Home.tsx
+
 - [x] Fix hero body copy -- remove banned phrases, tighten to 2 sentences
 - [x] Remove social proof placeholder section (visible italic text)
 - [x] Add Suite V2 coming-soon teaser section above final CTA
@@ -318,38 +357,47 @@
 - [x] Add Open Graph meta tags to index.html
 
 ### About.tsx
+
 - [x] Fix eight business types reference -- stale, now nine
 - [x] Update document.title for better SEO keyword targeting
 - [x] Add Suite V2 teaser to the Horizon product section
 
 ### Features.tsx
+
 - [x] Add Suite V2 coming-soon section (Market Intelligence + Forecaster Pro)
 - [x] Add Helmet with canonical and OG meta tags
 
 ### Pricing.tsx
+
 - [x] Add Suite V2 coming-soon note near Forecaster Pro add-on
 - [x] Add Helmet with canonical and OG meta tags
 
 ### Resources.tsx
+
 - [x] Add Methodology page as a resource card
 - [x] Fix hero copy -- remove banned phrases
 - [x] Add Helmet with canonical and OG meta tags
 
 ### Contact.tsx
+
 - [x] Add Helmet with canonical and OG meta tags
 
 ### Blog.tsx
+
 - [x] Rename The Horizon Blog to The Startup Anthology Blog
 - [x] Add Helmet with canonical and OG meta tags
 
 ### constants.ts
+
 - [x] Add Contractor/Construction to BUSINESS_TYPES array (stale -- still shows 8 types)
 
 ### index.html
+
 - [x] Add og:image, og:url, og:site_name, og:type, twitter:card meta tags
 - [x] Update default title to include Startup Anthology brand
 
 ## Blog Improvements Round 2
+
 - [x] Wire related articles in BlogPost.tsx to show same-category posts
 - [x] Add Latest Articles section to Resources page
 - [x] Add RSS feed endpoint and link it in index.html
@@ -362,6 +410,7 @@
 - [x] Add cross-link from Cash Flow vs. Profit blog article to Financial Statements guide
 
 ## PWA Implementation
+
 - [x] Generate PWA icons (192x192, 512x512, maskable) from existing logo
 - [x] Install vite-plugin-pwa
 - [x] Configure web app manifest (name, colors, icons, display mode)
@@ -370,16 +419,19 @@
 - [x] Wire install prompt into App.tsx
 
 ## Post-PWA Improvements
+
 - [x] Add Guides link to Resources nav dropdown in Nav.tsx
 - [x] Add email subscribe form to Blog index page
 - [x] Create What's New changelog page and add to nav/footer
 
 ## Post-PWA Follow-ups Round 2
+
 - [x] Add newsletter subscribers view to admin dashboard
 - [x] Add What's New to Resources nav dropdown
 - [x] Add error state UI to blog subscribe form
 
 ## What's New Page Automation
+
 - [ ] Add changelog_entries table to schema and push migration
 - [ ] Add tRPC procedures for listing, creating, updating, and deleting changelog entries
 - [ ] Update WhatsNew.tsx to fetch from database
@@ -387,12 +439,14 @@
 - [ ] Seed existing changelog entries into the database
 
 ## Admin Help/Documentation Page
+
 - [ ] Build admin changelog management UI page
 - [ ] Build admin help/documentation page (A/B testing, content management, user management)
 - [ ] Add help page to admin sidebar nav
 - [ ] Seed existing changelog entries into database
 
 ## Round 3 Improvements + Security Audit (Feb 27, 2026)
+
 - [x] Add Newsletter nav item to admin sidebar (AdminDashboardLayout.tsx)
 - [x] Add type filter pills (New/Improved/Fix) to What's New page
 - [x] Migrate blog posts to database with admin CMS
@@ -407,6 +461,7 @@
 - [x] Runtime audit result: 0 known vulnerabilities in production dependencies
 
 ## Database-Driven RSS Feed (Feb 27, 2026)
+
 - [x] Rewrite server/rss.ts to query blog_posts table instead of hardcoded POSTS array
 - [x] Derive pubDate from createdAt timestamp (RFC 2822 format)
 - [x] Only include published=1 posts, ordered by createdAt DESC
@@ -416,6 +471,7 @@
 ## Three Follow-Up Improvements (Feb 27, 2026)
 
 ### What's New DB Migration
+
 - [x] Add changelog_entries table to drizzle/schema.ts and run db:push (already done in prior session)
 - [x] Add tRPC procedures: list (public), listAll/create/update/delete (already done)
 - [x] Update WhatsNew.tsx to fetch from DB (already done)
@@ -425,12 +481,14 @@
 - [x] Seed existing hardcoded entries — DB already had 10 entries, seed script written for future use
 
 ### RSS Feed Cache Headers
+
 - [x] Add Last-Modified header from most recent post updatedAt
 - [x] Add ETag header (SHA-1 of post count + latest updatedAt, 16 hex chars)
 - [x] Handle conditional GET (If-Modified-Since / If-None-Match) with 304 response
 - [x] 5 new vitest tests for computeEtag (total: 44 passing)
 
 ### Blog CMS Slug Auto-Generator
+
 - [x] Auto-generate slug from title on title input change (when slug not manually edited)
 - [x] Allow manual override (once user edits slug directly, stop auto-updating)
 - [x] Show slug preview below the slug field with live URL preview
@@ -438,11 +496,13 @@
 - [x] Existing posts open with slug locked (no auto-overwrite)
 
 ## Login Redirect Bug (Feb 27, 2026)
+
 - [ ] Diagnose why login at horizon.startupanthology.com redirects to startupanthology.com
 - [ ] Fix OAuth redirect URL construction to use the correct origin
 - [ ] Verify login works correctly on both domains
 
 ## Messaging Rewrite — Match horizon.startupanthology.com (Feb 27, 2026)
+
 - [ ] Scrape all pages on horizon.startupanthology.com
 - [ ] Rewrite Home.tsx to match Horizon messaging
 - [ ] Rewrite Features.tsx to match Horizon messaging
@@ -452,18 +512,21 @@
 - [ ] Update any shared copy in constants.ts / Nav / Footer
 
 ## Messaging Rewrite — Broader Audience, Spreadsheet Pain Focus (Mar 5, 2026)
+
 - [x] Rewrite Home.tsx: focus on "stop building spreadsheets, start modeling" positioning
 - [x] Rewrite Features.tsx: lead with what Horizon does, not who uses it
 - [x] Rewrite About.tsx: broader audience framing, less startup-specific
 - [x] Rewrite Pricing.tsx: update taglines to match new positioning
 
 ## RSS Feed 404 Fix (Mar 5, 2026)
+
 - [x] Verify /feed.xml route is registered in Express server (confirmed, line 109 in index.ts)
 - [x] Test locally — 200 OK confirmed
 - [x] Root cause: live site running old checkpoint 4cc3b644, RSS added in 36b198ea but never published
 - [x] Save checkpoint so user can publish and get RSS live
 
 ## RSS Feed 404 — Production Build Fix (Mar 5, 2026)
+
 - [x] Diagnosed: Manus hosting routes non-/api paths to static SPA layer, bypassing Express
 - [x] Moved RSS route from /feed.xml to /api/feed.xml
 - [x] Added static redirect file at client/public/feed.xml -> /api/feed.xml
@@ -473,6 +536,7 @@
 - [x] Save checkpoint and publish
 
 ## Content Sync — Match Horizon Updates (Mar 5, 2026)
+
 - [x] Home.tsx: Update hero headline, subhead, dashboard section, feature cards, business model count
 - [x] Features.tsx: New hero, new sections (Forecast Flow, Financial Statements, Funding, KPIs, Beta)
 - [x] About.tsx: Full rewrite to match Horizon's new structure (Spreadsheet Trap, Clarity, Every Stage)

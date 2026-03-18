@@ -24,16 +24,19 @@ export function registerAuthRoutes(app: Express) {
       // Check if user already exists
       const existing = await db.getUserByEmail(email);
       if (existing) {
-        res.status(409).json({ error: "An account with this email already exists" });
+        res
+          .status(409)
+          .json({ error: "An account with this email already exists" });
         return;
       }
 
       const passwordHash = await bcrypt.hash(password, 12);
 
       // Auto-assign admin role if this is the admin email
-      const role = ENV.adminEmail && email.toLowerCase() === ENV.adminEmail.toLowerCase()
-        ? "admin" as const
-        : "user" as const;
+      const role =
+        ENV.adminEmail && email.toLowerCase() === ENV.adminEmail.toLowerCase()
+          ? ("admin" as const)
+          : ("user" as const);
 
       const { id } = await db.upsertUser({
         email: email.toLowerCase().trim(),
@@ -45,7 +48,10 @@ export function registerAuthRoutes(app: Express) {
 
       const sessionToken = await createSessionToken(id, email);
       const cookieOptions = getSessionCookieOptions(req);
-      res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+      res.cookie(COOKIE_NAME, sessionToken, {
+        ...cookieOptions,
+        maxAge: ONE_YEAR_MS,
+      });
 
       res.json({ success: true });
     } catch (error) {
@@ -77,7 +83,10 @@ export function registerAuthRoutes(app: Express) {
 
       const sessionToken = await createSessionToken(user.id, user.email);
       const cookieOptions = getSessionCookieOptions(req);
-      res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+      res.cookie(COOKIE_NAME, sessionToken, {
+        ...cookieOptions,
+        maxAge: ONE_YEAR_MS,
+      });
 
       res.json({ success: true });
     } catch (error) {

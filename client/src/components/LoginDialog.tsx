@@ -14,7 +14,11 @@ interface LoginDialogProps {
   onSuccess?: () => void;
 }
 
-export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps) {
+export function LoginDialog({
+  open,
+  onOpenChange,
+  onSuccess,
+}: LoginDialogProps) {
   const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,7 +33,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
       onOpenChange(false);
       onSuccess?.();
     },
-    onError: (err) => setError(err.message),
+    onError: err => setError(err.message),
   });
   const registerMutation = trpc.auth.register.useMutation({
     onSuccess: () => {
@@ -37,11 +41,11 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
       onOpenChange(false);
       onSuccess?.();
     },
-    onError: (err) => setError(err.message),
+    onError: err => setError(err.message),
   });
   const forgotMutation = trpc.auth.forgotPassword.useMutation({
     onSuccess: () => setForgotSent(true),
-    onError: (err) => setError(err.message),
+    onError: err => setError(err.message),
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -56,18 +60,32 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
     }
   };
 
-  const isLoading = loginMutation.isPending || registerMutation.isPending || forgotMutation.isPending;
+  const isLoading =
+    loginMutation.isPending ||
+    registerMutation.isPending ||
+    forgotMutation.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={(v) => {
-      onOpenChange(v);
-      if (!v) { setMode("login"); setError(""); setForgotSent(false); }
-    }}>
+    <Dialog
+      open={open}
+      onOpenChange={v => {
+        onOpenChange(v);
+        if (!v) {
+          setMode("login");
+          setError("");
+          setForgotSent(false);
+        }
+      }}
+    >
       <DialogContent className="w-[400px] p-0 gap-0">
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div className="text-center space-y-1">
             <DialogTitle className="text-xl font-semibold">
-              {mode === "forgot" ? "Reset Password" : mode === "login" ? "Sign In" : "Create Account"}
+              {mode === "forgot"
+                ? "Reset Password"
+                : mode === "login"
+                  ? "Sign In"
+                  : "Create Account"}
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
               {mode === "forgot"
@@ -85,11 +103,16 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
           {mode === "forgot" && forgotSent ? (
             <div className="text-center space-y-3 py-2">
               <p className="text-sm text-muted-foreground">
-                If an account exists with that email, you'll receive a password reset link shortly.
+                If an account exists with that email, you'll receive a password
+                reset link shortly.
               </p>
               <button
                 type="button"
-                onClick={() => { setMode("login"); setForgotSent(false); setError(""); }}
+                onClick={() => {
+                  setMode("login");
+                  setForgotSent(false);
+                  setError("");
+                }}
                 className="text-sm text-primary hover:underline"
               >
                 Back to sign in
@@ -102,7 +125,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                   type="text"
                   placeholder="Name (optional)"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={e => setName(e.target.value)}
                   className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
                 />
               )}
@@ -111,7 +134,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                 type="email"
                 placeholder="Email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={e => setEmail(e.target.value)}
                 required
                 className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
               />
@@ -121,7 +144,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                   type="password"
                   placeholder="Password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={e => setPassword(e.target.value)}
                   required
                   minLength={mode === "register" ? 8 : 1}
                   className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
@@ -141,7 +164,10 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                 {mode === "login" && (
                   <button
                     type="button"
-                    onClick={() => { setMode("forgot"); setError(""); }}
+                    onClick={() => {
+                      setMode("forgot");
+                      setError("");
+                    }}
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     Forgot your password?
@@ -150,7 +176,10 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                 {mode === "forgot" ? (
                   <button
                     type="button"
-                    onClick={() => { setMode("login"); setError(""); }}
+                    onClick={() => {
+                      setMode("login");
+                      setError("");
+                    }}
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
                     Back to sign in
@@ -158,10 +187,15 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                 ) : (
                   <button
                     type="button"
-                    onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }}
+                    onClick={() => {
+                      setMode(mode === "login" ? "register" : "login");
+                      setError("");
+                    }}
                     className="text-sm text-muted-foreground hover:text-foreground"
                   >
-                    {mode === "login" ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
+                    {mode === "login"
+                      ? "Don't have an account? Sign up"
+                      : "Already have an account? Sign in"}
                   </button>
                 )}
               </div>

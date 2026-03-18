@@ -8,9 +8,17 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
-  ArrowRight, ArrowLeft, ChevronRight,
-  Users, TrendingDown, DollarSign, BarChart3,
-  Repeat, Calculator, AlertTriangle, CheckCircle2,
+  ArrowRight,
+  ArrowLeft,
+  ChevronRight,
+  Users,
+  TrendingDown,
+  DollarSign,
+  BarChart3,
+  Repeat,
+  Calculator,
+  AlertTriangle,
+  CheckCircle2,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
@@ -99,7 +107,11 @@ In Horizon, you can toggle between scenarios instantly and compare them side by 
 ];
 
 const KEY_METRICS = [
-  { metric: "MRR Growth Rate", healthy: "> 10% MoM (early stage)", warning: "< 5% MoM" },
+  {
+    metric: "MRR Growth Rate",
+    healthy: "> 10% MoM (early stage)",
+    warning: "< 5% MoM",
+  },
   { metric: "Monthly Churn", healthy: "< 2%", warning: "> 5%" },
   { metric: "Gross Margin", healthy: "65–85%", warning: "< 60%" },
   { metric: "LTV:CAC Ratio", healthy: "> 3:1", warning: "< 2:1" },
@@ -121,19 +133,33 @@ export default function SaasModelGuide() {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>How to Build a SaaS Financial Model | Startup Anthology</title>
-        <meta name="description" content="A practical walkthrough of modeling subscription revenue, churn, LTV:CAC, and unit economics for SaaS companies using Horizon." />
-        <meta property="og:title" content="How to Build a SaaS Financial Model | Startup Anthology" />
-        <meta property="og:description" content="Model MRR, churn, LTV:CAC, and unit economics for your SaaS business. Step-by-step guide using Horizon." />
+        <meta
+          name="description"
+          content="A practical walkthrough of modeling subscription revenue, churn, LTV:CAC, and unit economics for SaaS companies using Horizon."
+        />
+        <meta
+          property="og:title"
+          content="How to Build a SaaS Financial Model | Startup Anthology"
+        />
+        <meta
+          property="og:description"
+          content="Model MRR, churn, LTV:CAC, and unit economics for your SaaS business. Step-by-step guide using Horizon."
+        />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://startupanthology.com/guides/saas-financial-model" />
+        <meta
+          property="og:url"
+          content="https://startupanthology.com/guides/saas-financial-model"
+        />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://startupanthology.com/guides/saas-financial-model" />
+        <link
+          rel="canonical"
+          href="https://startupanthology.com/guides/saas-financial-model"
+        />
       </Helmet>
       <Nav />
       <main className="pt-16">
-
         {/* Header */}
         <section className="py-16 lg:py-20 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
@@ -151,19 +177,29 @@ export default function SaasModelGuide() {
             <div className="flex flex-wrap items-center gap-2 mb-6">
               <span
                 className="text-xs font-medium px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+                style={{
+                  backgroundColor: `${BRAND.gold}15`,
+                  color: BRAND.gold,
+                }}
               >
                 SaaS & Subscriptions
               </span>
-              <span className="text-xs text-muted-foreground">7-step guide</span>
-              <span className="text-xs text-muted-foreground">~18 min read</span>
+              <span className="text-xs text-muted-foreground">
+                7-step guide
+              </span>
+              <span className="text-xs text-muted-foreground">
+                ~18 min read
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
               How to Build a SaaS Financial Model
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              A practical walkthrough of modeling subscription revenue, churn, customer acquisition costs, and unit economics. Built around how Horizon's SaaS model actually works — so you can use this guide directly in the product.
+              A practical walkthrough of modeling subscription revenue, churn,
+              customer acquisition costs, and unit economics. Built around how
+              Horizon's SaaS model actually works — so you can use this guide
+              directly in the product.
             </p>
           </div>
         </section>
@@ -171,11 +207,18 @@ export default function SaasModelGuide() {
         {/* Table of Contents */}
         <section className="py-10 bg-secondary/30 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">In this guide</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+              In this guide
+            </p>
             <ol className="space-y-2">
-              {STEPS.map((step) => (
+              {STEPS.map(step => (
                 <li key={step.number} className="flex items-center gap-3">
-                  <span className="text-xs font-mono" style={{ color: BRAND.gold }}>{step.number}</span>
+                  <span
+                    className="text-xs font-mono"
+                    style={{ color: BRAND.gold }}
+                  >
+                    {step.number}
+                  </span>
                   <a
                     href={`#step-${step.number}`}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -198,10 +241,16 @@ export default function SaasModelGuide() {
                     className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                     style={{ backgroundColor: `${BRAND.gold}15` }}
                   >
-                    <step.Icon className="h-5 w-5" style={{ color: BRAND.gold }} />
+                    <step.Icon
+                      className="h-5 w-5"
+                      style={{ color: BRAND.gold }}
+                    />
                   </div>
                   <div>
-                    <span className="text-xs font-mono font-semibold" style={{ color: BRAND.gold }}>
+                    <span
+                      className="text-xs font-mono font-semibold"
+                      style={{ color: BRAND.gold }}
+                    >
                       Step {step.number}
                     </span>
                     <h2 className="text-xl font-bold mt-0.5">{step.title}</h2>
@@ -210,7 +259,10 @@ export default function SaasModelGuide() {
 
                 <div className="space-y-4">
                   {step.content.split("\n\n").map((para, i) => (
-                    <p key={i} className="text-base text-foreground leading-relaxed">
+                    <p
+                      key={i}
+                      className="text-base text-foreground leading-relaxed"
+                    >
                       {para}
                     </p>
                   ))}
@@ -219,10 +271,15 @@ export default function SaasModelGuide() {
                     className="mt-6 p-4 rounded-lg border-l-4 bg-secondary/40"
                     style={{ borderColor: BRAND.gold }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: BRAND.gold }}>
+                    <p
+                      className="text-xs font-semibold uppercase tracking-wider mb-1"
+                      style={{ color: BRAND.gold }}
+                    >
                       Tip
                     </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{step.tip}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {step.tip}
+                    </p>
                   </div>
                 </div>
 
@@ -237,32 +294,51 @@ export default function SaasModelGuide() {
         {/* Key Metrics Reference Table */}
         <section className="py-16 bg-secondary/30 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-2xl font-bold mb-2">SaaS benchmark reference</h2>
+            <h2 className="text-2xl font-bold mb-2">
+              SaaS benchmark reference
+            </h2>
             <p className="text-muted-foreground mb-8">
-              Healthy ranges for the metrics Horizon tracks in your SaaS model. These are general benchmarks — your specific context matters.
+              Healthy ranges for the metrics Horizon tracks in your SaaS model.
+              These are general benchmarks — your specific context matters.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border/60">
-                    <th className="text-left py-3 pr-6 font-semibold text-foreground">Metric</th>
-                    <th className="text-left py-3 pr-6 font-semibold text-foreground">Healthy range</th>
-                    <th className="text-left py-3 font-semibold text-foreground">Warning sign</th>
+                    <th className="text-left py-3 pr-6 font-semibold text-foreground">
+                      Metric
+                    </th>
+                    <th className="text-left py-3 pr-6 font-semibold text-foreground">
+                      Healthy range
+                    </th>
+                    <th className="text-left py-3 font-semibold text-foreground">
+                      Warning sign
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {KEY_METRICS.map((row, i) => (
-                    <tr key={row.metric} className={`border-b border-border/30 ${i % 2 === 0 ? "bg-background/50" : ""}`}>
-                      <td className="py-3 pr-6 font-medium text-foreground">{row.metric}</td>
-                      <td className="py-3 pr-6 text-green-600 dark:text-green-400">{row.healthy}</td>
-                      <td className="py-3 text-destructive/80">{row.warning}</td>
+                    <tr
+                      key={row.metric}
+                      className={`border-b border-border/30 ${i % 2 === 0 ? "bg-background/50" : ""}`}
+                    >
+                      <td className="py-3 pr-6 font-medium text-foreground">
+                        {row.metric}
+                      </td>
+                      <td className="py-3 pr-6 text-green-600 dark:text-green-400">
+                        {row.healthy}
+                      </td>
+                      <td className="py-3 text-destructive/80">
+                        {row.warning}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-muted-foreground mt-4">
-              Sources: OpenView SaaS Benchmarks, Bessemer Venture Partners State of the Cloud, SaaStr Annual Survey.
+              Sources: OpenView SaaS Benchmarks, Bessemer Venture Partners State
+              of the Cloud, SaaStr Annual Survey.
             </p>
           </div>
         </section>
@@ -270,12 +346,19 @@ export default function SaasModelGuide() {
         {/* Quick Wins */}
         <section className="py-16 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-2xl font-bold mb-2">Four habits that keep your model accurate</h2>
-            <p className="text-muted-foreground mb-8">A model you don't update is a model you can't trust.</p>
+            <h2 className="text-2xl font-bold mb-2">
+              Four habits that keep your model accurate
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              A model you don't update is a model you can't trust.
+            </p>
             <ul className="space-y-4">
               {QUICK_WINS.map((win, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" style={{ color: BRAND.gold }} />
+                  <CheckCircle2
+                    className="h-5 w-5 shrink-0 mt-0.5"
+                    style={{ color: BRAND.gold }}
+                  />
                   <p className="text-base text-foreground">{win}</p>
                 </li>
               ))}
@@ -290,20 +373,44 @@ export default function SaasModelGuide() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Link href="/blog/saas-runway-bank-balance-trap">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer bg-card">
-                  <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>SaaS & Subscriptions</p>
-                  <h3 className="font-semibold text-sm mb-1">SaaS Runway: The Bank Balance Trap</h3>
-                  <p className="text-xs text-muted-foreground">Your bank balance is not your runway. Here's the difference.</p>
-                  <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: BRAND.gold }}
+                  >
+                    SaaS & Subscriptions
+                  </p>
+                  <h3 className="font-semibold text-sm mb-1">
+                    SaaS Runway: The Bank Balance Trap
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Your bank balance is not your runway. Here's the difference.
+                  </p>
+                  <div
+                    className="flex items-center gap-1 mt-3 text-xs"
+                    style={{ color: BRAND.gold }}
+                  >
                     Read article <ChevronRight className="h-3 w-3" />
                   </div>
                 </div>
               </Link>
               <Link href="/blog/ltv-cac-explained">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer bg-card">
-                  <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>Metrics</p>
-                  <h3 className="font-semibold text-sm mb-1">LTV:CAC Ratio — The Metric Investors Obsess Over</h3>
-                  <p className="text-xs text-muted-foreground">What it measures and what a good ratio looks like.</p>
-                  <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Metrics
+                  </p>
+                  <h3 className="font-semibold text-sm mb-1">
+                    LTV:CAC Ratio — The Metric Investors Obsess Over
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    What it measures and what a good ratio looks like.
+                  </p>
+                  <div
+                    className="flex items-center gap-1 mt-3 text-xs"
+                    style={{ color: BRAND.gold }}
+                  >
                     Read article <ChevronRight className="h-3 w-3" />
                   </div>
                 </div>
@@ -315,13 +422,19 @@ export default function SaasModelGuide() {
         {/* CTA */}
         <section className="py-16 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-4">Build your SaaS model now</h2>
+            <h2 className="text-2xl font-bold mb-4">
+              Build your SaaS model now
+            </h2>
             <p className="text-muted-foreground mb-6">
-              Horizon's SaaS model handles MRR, churn, LTV:CAC, and all your financial statements automatically. Free plan available.
+              Horizon's SaaS model handles MRR, churn, LTV:CAC, and all your
+              financial statements automatically. Free plan available.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a href={SIGNUP_URL("free")}>
-                <Button className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                <Button
+                  className="text-white shadow-lg"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
                   Start Building Free
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -334,7 +447,6 @@ export default function SaasModelGuide() {
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>

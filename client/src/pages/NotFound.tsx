@@ -11,15 +11,22 @@ export default function NotFound() {
       <Nav />
       <main className="flex-1 flex items-center justify-center px-4 py-20">
         <div className="text-center space-y-6 max-w-md">
-          <p className="text-7xl font-bold" style={{ color: BRAND.gold }}>404</p>
-          <h1 className="text-2xl font-semibold text-foreground">Page Not Found</h1>
+          <p className="text-7xl font-bold" style={{ color: BRAND.gold }}>
+            404
+          </p>
+          <h1 className="text-2xl font-semibold text-foreground">
+            Page Not Found
+          </h1>
           <p className="text-muted-foreground leading-relaxed">
             Sorry, the page you are looking for doesn't exist.
             <br />
             It may have been moved or deleted.
           </p>
           <Link href="/">
-            <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
+            <Button
+              className="text-white"
+              style={{ backgroundColor: BRAND.gold }}
+            >
               <Home className="w-4 h-4 mr-2" />
               Go Home
             </Button>

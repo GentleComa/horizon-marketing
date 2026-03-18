@@ -1,18 +1,38 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, protectedProcedure, adminProcedure, router } from "./_core/trpc";
+import {
+  publicProcedure,
+  protectedProcedure,
+  adminProcedure,
+  router,
+} from "./_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import axios from "axios";
 import bcrypt from "bcryptjs";
 import {
-  recordPdfDownload, recordPageView, updatePageViewTime, recordContactFormSubmission,
-  saveMfaSecret, enableMfa, disableMfa,
-  updateMfaVerifiedAt, getUserById, getUserByEmail,
-  getAllPdfDownloads, getAllContactSubmissions, getAllPageViews,
-  listExperiments, createExperiment, toggleExperimentStatus, deleteExperiment,
-  upsertUser, saveResetToken, clearResetToken, updatePasswordHash,
+  recordPdfDownload,
+  recordPageView,
+  updatePageViewTime,
+  recordContactFormSubmission,
+  saveMfaSecret,
+  enableMfa,
+  disableMfa,
+  updateMfaVerifiedAt,
+  getUserById,
+  getUserByEmail,
+  getAllPdfDownloads,
+  getAllContactSubmissions,
+  getAllPageViews,
+  listExperiments,
+  createExperiment,
+  toggleExperimentStatus,
+  deleteExperiment,
+  upsertUser,
+  saveResetToken,
+  clearResetToken,
+  updatePasswordHash,
 } from "./db";
 import { createSessionToken } from "./_core/auth";
 import { ENV } from "./_core/env";
@@ -29,7 +49,13 @@ export const appRouter = router({
     me: publicProcedure.query(opts => {
       if (!opts.ctx.user) return null;
       // Don't send sensitive fields to the client
-      const { passwordHash, mfaSecret, resetToken, resetTokenExpiresAt, ...safeUser } = opts.ctx.user;
+      const {
+        passwordHash,
+        mfaSecret,
+        resetToken,
+        resetTokenExpiresAt,
+        ...safeUser
+      } = opts.ctx.user;
       return safeUser;
     }),
     logout: publicProcedure.mutation(({ ctx }) => {
@@ -40,21 +66,28 @@ export const appRouter = router({
       } as const;
     }),
     register: publicProcedure
-      .input(z.object({
-        email: z.string().email().max(320),
-        password: z.string().min(8).max(128),
-        name: z.string().max(255).optional(),
-      }))
+      .input(
+        z.object({
+          email: z.string().email().max(320),
+          password: z.string().min(8).max(128),
+          name: z.string().max(255).optional(),
+        })
+      )
       .mutation(async ({ input, ctx }) => {
         const existing = await getUserByEmail(input.email.toLowerCase().trim());
         if (existing) {
-          throw new TRPCError({ code: "CONFLICT", message: "An account with this email already exists" });
+          throw new TRPCError({
+            code: "CONFLICT",
+            message: "An account with this email already exists",
+          });
         }
 
         const passwordHash = await bcrypt.hash(input.password, 12);
-        const role = ENV.adminEmail && input.email.toLowerCase() === ENV.adminEmail.toLowerCase()
-          ? "admin" as const
-          : "user" as const;
+        const role =
+          ENV.adminEmail &&
+          input.email.toLowerCase() === ENV.adminEmail.toLowerCase()
+            ? ("admin" as const)
+            : ("user" as const);
 
         const { id } = await upsertUser({
           email: input.email.toLowerCase().trim(),
@@ -67,30 +100,44 @@ export const appRouter = router({
         const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
         const sessionToken = await createSessionToken(id, input.email);
         const cookieOptions = getSessionCookieOptions(ctx.req);
-        ctx.res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+        ctx.res.cookie(COOKIE_NAME, sessionToken, {
+          ...cookieOptions,
+          maxAge: ONE_YEAR_MS,
+        });
 
         return { success: true };
       }),
     login: publicProcedure
-      .input(z.object({
-        email: z.string().email().max(320),
-        password: z.string().min(1).max(128),
-      }))
+      .input(
+        z.object({
+          email: z.string().email().max(320),
+          password: z.string().min(1).max(128),
+        })
+      )
       .mutation(async ({ input, ctx }) => {
         const user = await getUserByEmail(input.email.toLowerCase().trim());
         if (!user) {
-          throw new TRPCError({ code: "UNAUTHORIZED", message: "Invalid email or password" });
+          throw new TRPCError({
+            code: "UNAUTHORIZED",
+            message: "Invalid email or password",
+          });
         }
 
         const valid = await bcrypt.compare(input.password, user.passwordHash);
         if (!valid) {
-          throw new TRPCError({ code: "UNAUTHORIZED", message: "Invalid email or password" });
+          throw new TRPCError({
+            code: "UNAUTHORIZED",
+            message: "Invalid email or password",
+          });
         }
 
         const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
         const sessionToken = await createSessionToken(user.id, user.email);
         const cookieOptions = getSessionCookieOptions(ctx.req);
-        ctx.res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
+        ctx.res.cookie(COOKIE_NAME, sessionToken, {
+          ...cookieOptions,
+          maxAge: ONE_YEAR_MS,
+        });
 
         return { success: true };
       }),
@@ -102,7 +149,10 @@ export const appRouter = router({
         if (!user) return { success: true };
 
         const token = crypto.randomBytes(32).toString("hex");
-        const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+        const hashedToken = crypto
+          .createHash("sha256")
+          .update(token)
+          .digest("hex");
         const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
         await saveResetToken(user.id, hashedToken, expiresAt);
@@ -113,25 +163,39 @@ export const appRouter = router({
         return { success: true };
       }),
     resetPassword: publicProcedure
-      .input(z.object({
-        email: z.string().email().max(320),
-        token: z.string().min(1),
-        password: z.string().min(8).max(128),
-      }))
+      .input(
+        z.object({
+          email: z.string().email().max(320),
+          token: z.string().min(1),
+          password: z.string().min(8).max(128),
+        })
+      )
       .mutation(async ({ input }) => {
         const user = await getUserByEmail(input.email.toLowerCase().trim());
         if (!user || !user.resetToken || !user.resetTokenExpiresAt) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid or expired reset link" });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Invalid or expired reset link",
+          });
         }
 
         if (new Date() > user.resetTokenExpiresAt) {
           await clearResetToken(user.id);
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Reset link has expired. Please request a new one." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Reset link has expired. Please request a new one.",
+          });
         }
 
-        const hashedToken = crypto.createHash("sha256").update(input.token).digest("hex");
+        const hashedToken = crypto
+          .createHash("sha256")
+          .update(input.token)
+          .digest("hex");
         if (hashedToken !== user.resetToken) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid or expired reset link" });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Invalid or expired reset link",
+          });
         }
 
         const passwordHash = await bcrypt.hash(input.password, 12);
@@ -146,30 +210,33 @@ export const appRouter = router({
     requestDownload: publicProcedure
       .input(
         z.object({
-          email: z.string()
+          email: z
+            .string()
             .email("Please enter a valid email address")
             .max(320, "Email address is too long")
             .refine(
-              (email) => {
+              email => {
                 const disposableDomains = [
-                  'tempmail.com',
-                  '10minutemail.com',
-                  'guerrillamail.com',
-                  'mailinator.com',
-                  'throwaway.email',
-                  'temp-mail.org',
+                  "tempmail.com",
+                  "10minutemail.com",
+                  "guerrillamail.com",
+                  "mailinator.com",
+                  "throwaway.email",
+                  "temp-mail.org",
                 ];
-                const domain = email.split('@')[1]?.toLowerCase();
+                const domain = email.split("@")[1]?.toLowerCase();
                 return !disposableDomains.includes(domain);
               },
               { message: "Please use a valid business or personal email" }
             ),
-          name: z.string()
+          name: z
+            .string()
             .max(255, "Name is too long")
             .regex(/^[a-zA-Z\s'-]+$/, "Name contains invalid characters")
             .optional()
             .transform(val => val?.trim()),
-          company: z.string()
+          company: z
+            .string()
             .max(255, "Company name is too long")
             .optional()
             .transform(val => val?.trim()),
@@ -179,22 +246,22 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         try {
           const verifyResponse = await axios.post(
-            'https://hcaptcha.com/siteverify',
+            "https://hcaptcha.com/siteverify",
             new URLSearchParams({
               secret: process.env.HCAPTCHA_SECRET_KEY!,
               response: input.captchaToken,
             }),
             {
               headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
+                "Content-Type": "application/x-www-form-urlencoded",
               },
             }
           );
 
           if (!verifyResponse.data.success) {
             throw new TRPCError({
-              code: 'BAD_REQUEST',
-              message: 'CAPTCHA verification failed. Please try again.',
+              code: "BAD_REQUEST",
+              message: "CAPTCHA verification failed. Please try again.",
             });
           }
         } catch (error) {
@@ -202,8 +269,8 @@ export const appRouter = router({
             throw error;
           }
           throw new TRPCError({
-            code: 'INTERNAL_SERVER_ERROR',
-            message: 'Failed to verify CAPTCHA. Please try again.',
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to verify CAPTCHA. Please try again.",
           });
         }
 
@@ -224,7 +291,8 @@ export const appRouter = router({
   mfa: router({
     status: protectedProcedure.query(async ({ ctx }) => {
       const user = await getUserById(ctx.user.id);
-      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+      if (!user)
+        throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
       return {
         mfaEnabled: user.mfaEnabled,
         mfaVerifiedAt: user.mfaVerifiedAt,
@@ -233,7 +301,8 @@ export const appRouter = router({
 
     setup: protectedProcedure.mutation(async ({ ctx }) => {
       const user = await getUserById(ctx.user.id);
-      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+      if (!user)
+        throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
 
       const totp = new OTPAuth.TOTP({
         issuer: "Horizon Admin",
@@ -261,7 +330,10 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
         if (!user || !user.mfaSecret) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "MFA not set up. Please start setup first." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "MFA not set up. Please start setup first.",
+          });
         }
 
         const totp = new OTPAuth.TOTP({
@@ -275,7 +347,10 @@ export const appRouter = router({
 
         const delta = totp.validate({ token: input.code, window: 1 });
         if (delta === null) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid verification code. Please try again." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Invalid verification code. Please try again.",
+          });
         }
 
         await enableMfa(user.id);
@@ -287,7 +362,10 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
         if (!user || !user.mfaSecret || !user.mfaEnabled) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "MFA is not enabled for this account." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "MFA is not enabled for this account.",
+          });
         }
 
         const totp = new OTPAuth.TOTP({
@@ -301,7 +379,10 @@ export const appRouter = router({
 
         const delta = totp.validate({ token: input.code, window: 1 });
         if (delta === null) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid verification code." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Invalid verification code.",
+          });
         }
 
         await updateMfaVerifiedAt(user.id);
@@ -313,7 +394,10 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
         if (!user || !user.mfaSecret || !user.mfaEnabled) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "MFA is not enabled." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "MFA is not enabled.",
+          });
         }
 
         const totp = new OTPAuth.TOTP({
@@ -327,7 +411,10 @@ export const appRouter = router({
 
         const delta = totp.validate({ token: input.code, window: 1 });
         if (delta === null) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid code. MFA not disabled." });
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "Invalid code. MFA not disabled.",
+          });
         }
 
         await disableMfa(user.id);
@@ -352,42 +439,60 @@ export const appRouter = router({
 
     /** Create a content item */
     createContent: adminProcedure
-      .input(z.object({
-        key: z.string().min(1).max(255),
-        type: z.enum(["text", "image", "html"]),
-        page: z.string().min(1).max(100),
-        section: z.string().max(255),
-        value: z.string(),
-        label: z.string().min(1).max(255),
-      }))
+      .input(
+        z.object({
+          key: z.string().min(1).max(255),
+          type: z.enum(["text", "image", "html"]),
+          page: z.string().min(1).max(100),
+          section: z.string().max(255),
+          value: z.string(),
+          label: z.string().min(1).max(255),
+        })
+      )
       .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        if (!db)
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Database not available",
+          });
         const { siteContent } = await import("../drizzle/schema");
-        const [result] = await db.insert(siteContent).values({
-          key: input.key,
-          type: input.type,
-          page: input.page,
-          section: input.section,
-          value: input.value,
-          label: input.label,
-        }).returning({ id: siteContent.id });
+        const [result] = await db
+          .insert(siteContent)
+          .values({
+            key: input.key,
+            type: input.type,
+            page: input.page,
+            section: input.section,
+            value: input.value,
+            label: input.label,
+          })
+          .returning({ id: siteContent.id });
         return { id: result.id };
       }),
 
     /** Update a content item */
     updateContent: adminProcedure
-      .input(z.object({
-        id: z.number(),
-        value: z.string(),
-      }))
+      .input(
+        z.object({
+          id: z.number(),
+          value: z.string(),
+        })
+      )
       .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        if (!db)
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Database not available",
+          });
         const { siteContent } = await import("../drizzle/schema");
-        await db.update(siteContent).set({ value: input.value, updatedAt: new Date() }).where(eq(siteContent.id, input.id));
+        await db
+          .update(siteContent)
+          .set({ value: input.value, updatedAt: new Date() })
+          .where(eq(siteContent.id, input.id));
         return { success: true };
       }),
 
@@ -397,7 +502,11 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        if (!db)
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Database not available",
+          });
         const { siteContent } = await import("../drizzle/schema");
         await db.delete(siteContent).where(eq(siteContent.id, input.id));
         return { success: true };
@@ -427,22 +536,26 @@ export const appRouter = router({
 
     /** Create a new A/B experiment */
     createExperiment: adminProcedure
-      .input(z.object({
-        name: z.string().min(1).max(255),
-        page: z.string().min(1).max(500),
-        variantAName: z.string().min(1).max(255),
-        variantBName: z.string().min(1).max(255),
-      }))
+      .input(
+        z.object({
+          name: z.string().min(1).max(255),
+          page: z.string().min(1).max(500),
+          variantAName: z.string().min(1).max(255),
+          variantBName: z.string().min(1).max(255),
+        })
+      )
       .mutation(async ({ input }) => {
         return await createExperiment(input);
       }),
 
     /** Toggle experiment status */
     toggleExperiment: adminProcedure
-      .input(z.object({
-        id: z.number(),
-        status: z.enum(["active", "paused", "running", "completed"]),
-      }))
+      .input(
+        z.object({
+          id: z.number(),
+          status: z.enum(["active", "paused", "running", "completed"]),
+        })
+      )
       .mutation(async ({ input }) => {
         return await toggleExperimentStatus(input.id, input.status);
       }),
@@ -501,7 +614,17 @@ export const appRouter = router({
           name: z.string().min(1, "Name is required").max(255),
           email: z.string().email("Please enter a valid email").max(320),
           message: z.string().min(1, "Message is required").max(5000),
-          topic: z.enum(["demo_request", "pricing_question", "contractor_construction", "partnership", "support", "feedback", "other"]).default("other"),
+          topic: z
+            .enum([
+              "demo_request",
+              "pricing_question",
+              "contractor_construction",
+              "partnership",
+              "support",
+              "feedback",
+              "other",
+            ])
+            .default("other"),
           company: z.string().max(255).optional(),
           phone: z.string().max(50).optional(),
           captchaToken: z.string().min(1, "CAPTCHA verification is required"),
@@ -513,21 +636,27 @@ export const appRouter = router({
         // Verify hCaptcha token
         try {
           const verifyResponse = await axios.post(
-            'https://hcaptcha.com/siteverify',
+            "https://hcaptcha.com/siteverify",
             new URLSearchParams({
               secret: process.env.HCAPTCHA_SECRET_KEY!,
               response: input.captchaToken,
             }),
             {
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
             }
           );
           if (!verifyResponse.data.success) {
-            throw new TRPCError({ code: 'BAD_REQUEST', message: 'CAPTCHA verification failed. Please try again.' });
+            throw new TRPCError({
+              code: "BAD_REQUEST",
+              message: "CAPTCHA verification failed. Please try again.",
+            });
           }
         } catch (error) {
           if (error instanceof TRPCError) throw error;
-          throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: 'Failed to verify CAPTCHA.' });
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to verify CAPTCHA.",
+          });
         }
 
         const result = await recordContactFormSubmission({
@@ -553,7 +682,9 @@ export const appRouter = router({
             topic: input.topic,
             company: input.company,
             phone: input.phone,
-          }).catch(err => console.error("[Automation] Background automation error:", err));
+          }).catch(err =>
+            console.error("[Automation] Background automation error:", err)
+          );
         }
 
         return { success: true };
@@ -588,16 +719,19 @@ export const appRouter = router({
     }),
 
     create: protectedProcedure
-      .input(z.object({
-        version: z.string().min(1).max(20),
-        title: z.string().min(1).max(255),
-        date: z.string().min(1).max(50),
-        type: z.enum(["new", "improved", "fix"]),
-        description: z.string().min(1),
-        published: z.boolean().default(true),
-      }))
+      .input(
+        z.object({
+          version: z.string().min(1).max(20),
+          title: z.string().min(1).max(255),
+          date: z.string().min(1).max(50),
+          type: z.enum(["new", "improved", "fix"]),
+          description: z.string().min(1),
+          published: z.boolean().default(true),
+        })
+      )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        if (ctx.user.role !== "admin")
+          throw new TRPCError({ code: "FORBIDDEN" });
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -607,35 +741,44 @@ export const appRouter = router({
       }),
 
     update: protectedProcedure
-      .input(z.object({
-        id: z.number().int(),
-        version: z.string().min(1).max(20).optional(),
-        title: z.string().min(1).max(255).optional(),
-        date: z.string().min(1).max(50).optional(),
-        type: z.enum(["new", "improved", "fix"]).optional(),
-        description: z.string().min(1).optional(),
-        published: z.boolean().optional(),
-      }))
+      .input(
+        z.object({
+          id: z.number().int(),
+          version: z.string().min(1).max(20).optional(),
+          title: z.string().min(1).max(255).optional(),
+          date: z.string().min(1).max(50).optional(),
+          type: z.enum(["new", "improved", "fix"]).optional(),
+          description: z.string().min(1).optional(),
+          published: z.boolean().optional(),
+        })
+      )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        if (ctx.user.role !== "admin")
+          throw new TRPCError({ code: "FORBIDDEN" });
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
         const { changelogEntries } = await import("../drizzle/schema");
         const { id, ...data } = input;
-        await db.update(changelogEntries).set({ ...data, updatedAt: new Date() }).where(eq(changelogEntries.id, id));
+        await db
+          .update(changelogEntries)
+          .set({ ...data, updatedAt: new Date() })
+          .where(eq(changelogEntries.id, id));
         return { success: true };
       }),
 
     delete: protectedProcedure
       .input(z.object({ id: z.number().int() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        if (ctx.user.role !== "admin")
+          throw new TRPCError({ code: "FORBIDDEN" });
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
         const { changelogEntries } = await import("../drizzle/schema");
-        await db.delete(changelogEntries).where(eq(changelogEntries.id, input.id));
+        await db
+          .delete(changelogEntries)
+          .where(eq(changelogEntries.id, input.id));
         return { success: true };
       }),
   }),
@@ -682,7 +825,13 @@ export const appRouter = router({
       }),
 
     getRelated: publicProcedure
-      .input(z.object({ slug: z.string(), category: z.string(), limit: z.number().int().min(1).max(5).default(3) }))
+      .input(
+        z.object({
+          slug: z.string(),
+          category: z.string(),
+          limit: z.number().int().min(1).max(5).default(3),
+        })
+      )
       .query(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
@@ -723,19 +872,29 @@ export const appRouter = router({
     }),
 
     create: protectedProcedure
-      .input(z.object({
-        slug: z.string().min(1).max(255).regex(/^[a-z0-9-]+$/, "Slug must be lowercase letters, numbers, and hyphens only"),
-        title: z.string().min(1).max(500),
-        excerpt: z.string().min(1).max(1000),
-        category: z.string().min(1).max(100),
-        author: z.string().max(255).default("Startup Anthology"),
-        content: z.string().min(1),
-        readTime: z.string().max(50).default("5 min read"),
-        publishedAt: z.string().min(1).max(50),
-        published: z.boolean().default(true),
-      }))
+      .input(
+        z.object({
+          slug: z
+            .string()
+            .min(1)
+            .max(255)
+            .regex(
+              /^[a-z0-9-]+$/,
+              "Slug must be lowercase letters, numbers, and hyphens only"
+            ),
+          title: z.string().min(1).max(500),
+          excerpt: z.string().min(1).max(1000),
+          category: z.string().min(1).max(100),
+          author: z.string().max(255).default("Startup Anthology"),
+          content: z.string().min(1),
+          readTime: z.string().max(50).default("5 min read"),
+          publishedAt: z.string().min(1).max(50),
+          published: z.boolean().default(true),
+        })
+      )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        if (ctx.user.role !== "admin")
+          throw new TRPCError({ code: "FORBIDDEN" });
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -745,33 +904,45 @@ export const appRouter = router({
       }),
 
     update: protectedProcedure
-      .input(z.object({
-        id: z.number().int(),
-        slug: z.string().min(1).max(255).regex(/^[a-z0-9-]+$/).optional(),
-        title: z.string().min(1).max(500).optional(),
-        excerpt: z.string().min(1).max(1000).optional(),
-        category: z.string().min(1).max(100).optional(),
-        author: z.string().max(255).optional(),
-        content: z.string().min(1).optional(),
-        readTime: z.string().max(50).optional(),
-        publishedAt: z.string().min(1).max(50).optional(),
-        published: z.boolean().optional(),
-      }))
+      .input(
+        z.object({
+          id: z.number().int(),
+          slug: z
+            .string()
+            .min(1)
+            .max(255)
+            .regex(/^[a-z0-9-]+$/)
+            .optional(),
+          title: z.string().min(1).max(500).optional(),
+          excerpt: z.string().min(1).max(1000).optional(),
+          category: z.string().min(1).max(100).optional(),
+          author: z.string().max(255).optional(),
+          content: z.string().min(1).optional(),
+          readTime: z.string().max(50).optional(),
+          publishedAt: z.string().min(1).max(50).optional(),
+          published: z.boolean().optional(),
+        })
+      )
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        if (ctx.user.role !== "admin")
+          throw new TRPCError({ code: "FORBIDDEN" });
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
         const { blogPosts } = await import("../drizzle/schema");
         const { id, ...data } = input;
-        await db.update(blogPosts).set({ ...data, updatedAt: new Date() }).where(eq(blogPosts.id, id));
+        await db
+          .update(blogPosts)
+          .set({ ...data, updatedAt: new Date() })
+          .where(eq(blogPosts.id, id));
         return { success: true };
       }),
 
     delete: protectedProcedure
       .input(z.object({ id: z.number().int() }))
       .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        if (ctx.user.role !== "admin")
+          throw new TRPCError({ code: "FORBIDDEN" });
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -782,36 +953,47 @@ export const appRouter = router({
   }),
 
   newsletter: router({
-    listSubscribers: protectedProcedure
-      .query(async ({ ctx }) => {
-        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
-        const { getDb } = await import("./db");
-        const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
-        const { newsletterSubscribers } = await import("../drizzle/schema");
-        const rows = await db
-          .select()
-          .from(newsletterSubscribers)
-          .orderBy(newsletterSubscribers.createdAt);
-        return rows;
-      }),
+    listSubscribers: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+      const { getDb } = await import("./db");
+      const db = await getDb();
+      if (!db)
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Database not available",
+        });
+      const { newsletterSubscribers } = await import("../drizzle/schema");
+      const rows = await db
+        .select()
+        .from(newsletterSubscribers)
+        .orderBy(newsletterSubscribers.createdAt);
+      return rows;
+    }),
 
     subscribe: publicProcedure
-      .input(z.object({
-        email: z.string().email("Please enter a valid email address"),
-        source: z.string().default("blog"),
-      }))
+      .input(
+        z.object({
+          email: z.string().email("Please enter a valid email address"),
+          source: z.string().default("blog"),
+        })
+      )
       .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database not available" });
+        if (!db)
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Database not available",
+          });
 
         const { newsletterSubscribers } = await import("../drizzle/schema");
 
         const existing = await db
           .select()
           .from(newsletterSubscribers)
-          .where(eq(newsletterSubscribers.email, input.email.toLowerCase().trim()))
+          .where(
+            eq(newsletterSubscribers.email, input.email.toLowerCase().trim())
+          )
           .limit(1);
 
         if (existing.length > 0) {

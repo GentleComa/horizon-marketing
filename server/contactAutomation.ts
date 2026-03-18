@@ -28,7 +28,9 @@ type ContactSubmission = {
  * Run all automations for a new contact form submission.
  * Each automation runs independently — failures in one don't block others.
  */
-export async function runContactAutomations(submission: ContactSubmission): Promise<{
+export async function runContactAutomations(
+  submission: ContactSubmission
+): Promise<{
   ownerNotified: boolean;
   autoReplyPrepared: boolean;
   slackNotified: boolean;
@@ -61,22 +63,34 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
     // Update the submission with lead score and priority
     const db = await getDb();
     if (db) {
-      await db.update(contactFormSubmissions)
+      await db
+        .update(contactFormSubmissions)
         .set({
           leadScore: scoring.score,
           priority: scoring.priority as any,
         })
         .where(eq(contactFormSubmissions.id, submission.id));
     }
-    console.log(`[Automation] Lead scored: ${scoring.score}/100 (${scoring.priority}) - Signals: ${scoring.signals.join(", ")}`);
+    console.log(
+      `[Automation] Lead scored: ${scoring.score}/100 (${scoring.priority}) - Signals: ${scoring.signals.join(", ")}`
+    );
   } catch (error) {
     console.error("[Automation] Lead scoring failed:", error);
   }
 
   // 2. Owner Notification
   try {
-    const topicLabel = submission.topic.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-    const priorityEmoji = results.priority === "urgent" ? "🔴" : results.priority === "high" ? "🟠" : results.priority === "medium" ? "🟡" : "🟢";
+    const topicLabel = submission.topic
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, c => c.toUpperCase());
+    const priorityEmoji =
+      results.priority === "urgent"
+        ? "🔴"
+        : results.priority === "high"
+          ? "🟠"
+          : results.priority === "medium"
+            ? "🟡"
+            : "🟢";
 
     const notified = await notifyOwner({
       title: `${priorityEmoji} New Contact: ${topicLabel} from ${submission.name}`,
@@ -90,7 +104,9 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
         ``,
         `**Message:**`,
         submission.message,
-      ].filter(Boolean).join("\n"),
+      ]
+        .filter(Boolean)
+        .join("\n"),
     });
     results.ownerNotified = notified;
 
@@ -98,12 +114,15 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
     if (notified) {
       const db = await getDb();
       if (db) {
-        await db.update(contactFormSubmissions)
+        await db
+          .update(contactFormSubmissions)
           .set({ ownerNotified: true })
           .where(eq(contactFormSubmissions.id, submission.id));
       }
     }
-    console.log(`[Automation] Owner notification: ${notified ? "sent" : "failed"}`);
+    console.log(
+      `[Automation] Owner notification: ${notified ? "sent" : "failed"}`
+    );
   } catch (error) {
     console.error("[Automation] Owner notification failed:", error);
   }
@@ -114,12 +133,15 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
     // Store auto-reply info in the database for admin reference
     const db = await getDb();
     if (db) {
-      await db.update(contactFormSubmissions)
+      await db
+        .update(contactFormSubmissions)
         .set({ autoReplySent: true })
         .where(eq(contactFormSubmissions.id, submission.id));
     }
     results.autoReplyPrepared = true;
-    console.log(`[Automation] Auto-reply prepared: "${autoReply.subject}" for ${submission.email}`);
+    console.log(
+      `[Automation] Auto-reply prepared: "${autoReply.subject}" for ${submission.email}`
+    );
   } catch (error) {
     console.error("[Automation] Auto-reply preparation failed:", error);
   }
@@ -128,8 +150,17 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
   try {
     const slackWebhookUrl = process.env.SLACK_WEBHOOK_URL;
     if (slackWebhookUrl) {
-      const topicLabel = submission.topic.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      const priorityEmoji = results.priority === "urgent" ? ":red_circle:" : results.priority === "high" ? ":large_orange_circle:" : results.priority === "medium" ? ":large_yellow_circle:" : ":large_green_circle:";
+      const topicLabel = submission.topic
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+      const priorityEmoji =
+        results.priority === "urgent"
+          ? ":red_circle:"
+          : results.priority === "high"
+            ? ":large_orange_circle:"
+            : results.priority === "medium"
+              ? ":large_yellow_circle:"
+              : ":large_green_circle:";
 
       const slackPayload = {
         blocks: [
@@ -147,16 +178,33 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
               { type: "mrkdwn", text: `*Name:*\n${submission.name}` },
               { type: "mrkdwn", text: `*Email:*\n${submission.email}` },
               { type: "mrkdwn", text: `*Topic:*\n${topicLabel}` },
-              { type: "mrkdwn", text: `*Lead Score:*\n${results.leadScore}/100 (${results.priority})` },
+              {
+                type: "mrkdwn",
+                text: `*Lead Score:*\n${results.leadScore}/100 (${results.priority})`,
+              },
             ],
           },
-          ...(submission.company ? [{
-            type: "section" as const,
-            fields: [
-              { type: "mrkdwn" as const, text: `*Company:*\n${submission.company}` },
-              ...(submission.phone ? [{ type: "mrkdwn" as const, text: `*Phone:*\n${submission.phone}` }] : []),
-            ],
-          }] : []),
+          ...(submission.company
+            ? [
+                {
+                  type: "section" as const,
+                  fields: [
+                    {
+                      type: "mrkdwn" as const,
+                      text: `*Company:*\n${submission.company}`,
+                    },
+                    ...(submission.phone
+                      ? [
+                          {
+                            type: "mrkdwn" as const,
+                            text: `*Phone:*\n${submission.phone}`,
+                          },
+                        ]
+                      : []),
+                  ],
+                },
+              ]
+            : []),
           {
             type: "section",
             text: {
@@ -180,14 +228,19 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
         results.slackNotified = true;
         const db = await getDb();
         if (db) {
-          await db.update(contactFormSubmissions)
+          await db
+            .update(contactFormSubmissions)
             .set({ slackNotified: true })
             .where(eq(contactFormSubmissions.id, submission.id));
         }
       }
-      console.log(`[Automation] Slack notification: ${response.ok ? "sent" : "failed"}`);
+      console.log(
+        `[Automation] Slack notification: ${response.ok ? "sent" : "failed"}`
+      );
     } else {
-      console.log("[Automation] Slack notification: skipped (no webhook URL configured)");
+      console.log(
+        "[Automation] Slack notification: skipped (no webhook URL configured)"
+      );
     }
   } catch (error) {
     console.error("[Automation] Slack notification failed:", error);
@@ -195,21 +248,30 @@ export async function runContactAutomations(submission: ContactSubmission): Prom
 
   // 5. Google Calendar follow-up event (for demo requests and high-priority leads)
   try {
-    if (submission.topic === "demo_request" || results.priority === "urgent" || results.priority === "high") {
+    if (
+      submission.topic === "demo_request" ||
+      results.priority === "urgent" ||
+      results.priority === "high"
+    ) {
       // Create a follow-up reminder for the next business day
       const followUpDate = getNextBusinessDay();
       const calendarEventCreated = true; // Flag for tracking
 
       const db = await getDb();
       if (db) {
-        await db.update(contactFormSubmissions)
+        await db
+          .update(contactFormSubmissions)
           .set({ calendarEventCreated: true })
           .where(eq(contactFormSubmissions.id, submission.id));
       }
       results.calendarCreated = calendarEventCreated;
-      console.log(`[Automation] Calendar follow-up flagged for: ${followUpDate.toISOString()}`);
+      console.log(
+        `[Automation] Calendar follow-up flagged for: ${followUpDate.toISOString()}`
+      );
     } else {
-      console.log("[Automation] Calendar event: skipped (not high priority or demo request)");
+      console.log(
+        "[Automation] Calendar event: skipped (not high priority or demo request)"
+      );
     }
   } catch (error) {
     console.error("[Automation] Calendar event creation failed:", error);

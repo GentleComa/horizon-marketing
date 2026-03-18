@@ -8,15 +8,15 @@ Marketing website for Startup Anthology and its product **Horizon** (financial f
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `pnpm dev` | Dev server with HMR (port 3000) |
-| `pnpm build` | Production build (Vite frontend + esbuild server) |
-| `pnpm start` | Run production server |
-| `pnpm check` | TypeScript type checking (`tsc --noEmit`) |
-| `pnpm format` | Prettier formatting |
-| `pnpm test` | Run all Vitest tests |
-| `pnpm db:push` | Generate and run Drizzle migrations |
+| Command        | Purpose                                           |
+| -------------- | ------------------------------------------------- |
+| `pnpm dev`     | Dev server with HMR (port 3000)                   |
+| `pnpm build`   | Production build (Vite frontend + esbuild server) |
+| `pnpm start`   | Run production server                             |
+| `pnpm check`   | TypeScript type checking (`tsc --noEmit`)         |
+| `pnpm format`  | Prettier formatting                               |
+| `pnpm test`    | Run all Vitest tests                              |
+| `pnpm db:push` | Generate and run Drizzle migrations               |
 
 Tests live in `server/**/*.test.ts`. Run a single test file with `pnpm vitest run server/rss.test.ts`.
 
@@ -42,6 +42,7 @@ Tests live in `server/**/*.test.ts`. Run a single test file with `pnpm vitest ru
 ### API Layer (tRPC)
 
 All API calls use tRPC 11 with SuperJSON serialization. Three procedure levels:
+
 - `publicProcedure` — unauthenticated
 - `protectedProcedure` — requires login (cookie-based session)
 - `adminProcedure` — requires admin role
@@ -76,11 +77,11 @@ Vitest with Node environment. Tests are server-side only (`server/**/*.test.ts`)
 
 ### Environment Variables
 
-| Variable | Purpose |
-|----------|---------|
-| `DATABASE_URL` | Neon PostgreSQL connection string |
-| `JWT_SECRET` | Secret for signing JWT session tokens |
-| `NODE_ENV` | `production` or `development` |
-| `HCAPTCHA_SECRET_KEY` | hCaptcha server-side secret |
-| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time) |
-| `ADMIN_EMAIL` | Email address that gets auto-promoted to admin on registration |
+| Variable                 | Purpose                                                        |
+| ------------------------ | -------------------------------------------------------------- |
+| `DATABASE_URL`           | Neon PostgreSQL connection string                              |
+| `JWT_SECRET`             | Secret for signing JWT session tokens                          |
+| `NODE_ENV`               | `production` or `development`                                  |
+| `HCAPTCHA_SECRET_KEY`    | hCaptcha server-side secret                                    |
+| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time)                     |
+| `ADMIN_EMAIL`            | Email address that gets auto-promoted to admin on registration |

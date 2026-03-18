@@ -57,7 +57,7 @@ export function buildRssXml(
 
   const items = posts
     .map(
-      (post) => `
+      post => `
     <item>
       <title>${escapeXml(post.title)}</title>
       <link>${SITE_URL}/blog/${escapeXml(post.slug)}</link>
@@ -128,7 +128,11 @@ export function registerRssRoute(app: ReturnType<typeof Router>): void {
 
       if (!ifNoneMatch && ifModifiedSince) {
         const clientDate = new Date(ifModifiedSince);
-        if (!isNaN(clientDate.getTime()) && latestUpdated && latestUpdated <= clientDate) {
+        if (
+          !isNaN(clientDate.getTime()) &&
+          latestUpdated &&
+          latestUpdated <= clientDate
+        ) {
           res.status(304).end();
           return;
         }
@@ -143,7 +147,10 @@ export function registerRssRoute(app: ReturnType<typeof Router>): void {
       res.send(xml);
     } catch (err) {
       console.error("[RSS] Failed to fetch posts from DB:", err);
-      res.status(503).set("Content-Type", "text/plain").send("RSS feed temporarily unavailable.");
+      res
+        .status(503)
+        .set("Content-Type", "text/plain")
+        .send("RSS feed temporarily unavailable.");
     }
   });
 }

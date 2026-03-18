@@ -21,7 +21,9 @@ const Legal = lazy(() => import("./pages/Legal"));
 const Methodology = lazy(() => import("./pages/Methodology"));
 const GettingStartedGuide = lazy(() => import("./pages/GettingStartedGuide"));
 const SaasModelGuide = lazy(() => import("./pages/SaasModelGuide"));
-const FinancialStatementsGuide = lazy(() => import("./pages/FinancialStatementsGuide"));
+const FinancialStatementsGuide = lazy(
+  () => import("./pages/FinancialStatementsGuide")
+);
 const Guides = lazy(() => import("./pages/Guides"));
 const WhatsNew = lazy(() => import("./pages/WhatsNew"));
 const Demo = lazy(() => import("./pages/Demo"));
@@ -33,7 +35,9 @@ const MfaSetup = lazy(() => import("./pages/admin/MfaSetup"));
 const MfaGate = lazy(() => import("./pages/admin/MfaGate"));
 const ChangelogManager = lazy(() => import("./pages/admin/ChangelogManager"));
 const AdminBlog = lazy(() => import("./pages/admin/AdminBlog"));
-const ContactSubmissions = lazy(() => import("./pages/admin/ContactSubmissions"));
+const ContactSubmissions = lazy(
+  () => import("./pages/admin/ContactSubmissions")
+);
 
 // Shared loading fallback
 function PageLoading() {
@@ -48,13 +52,13 @@ const AdminLoading = PageLoading;
 
 // Admin wrapper that applies MFA gate + layout
 function AdminPage({ children }: { children: React.ReactNode }) {
-  const AdminDashboardLayout = lazy(() => import("./components/AdminDashboardLayout"));
+  const AdminDashboardLayout = lazy(
+    () => import("./components/AdminDashboardLayout")
+  );
   return (
     <Suspense fallback={<AdminLoading />}>
       <AdminDashboardLayout>
-        <MfaGate>
-          {children}
-        </MfaGate>
+        <MfaGate>{children}</MfaGate>
       </AdminDashboardLayout>
     </Suspense>
   );
@@ -62,7 +66,9 @@ function AdminPage({ children }: { children: React.ReactNode }) {
 
 // MFA setup page gets layout but no MFA gate (so user can set up MFA)
 function AdminMfaPage() {
-  const AdminDashboardLayout = lazy(() => import("./components/AdminDashboardLayout"));
+  const AdminDashboardLayout = lazy(
+    () => import("./components/AdminDashboardLayout")
+  );
   return (
     <Suspense fallback={<AdminLoading />}>
       <AdminDashboardLayout>
@@ -88,51 +94,76 @@ function Router() {
     <>
       <ScrollToTop />
       <Suspense fallback={<PageLoading />}>
-      <Switch>
-        {/* Public pages */}
-        <Route path="/" component={Home} />
-        <Route path="/features" component={Features} />
-        <Route path="/pricing" component={Pricing} />
-        <Route path="/about" component={About} />
-        <Route path="/resources" component={Resources} />
-        <Route path="/blog" component={Blog} />
-        <Route path="/blog/:slug" component={BlogPost} />
-        <Route path="/contact" component={Contact} />
-        <Route path="/methodology" component={Methodology} />
-        <Route path="/guides" component={Guides} />
-        <Route path="/guides/getting-started" component={GettingStartedGuide} />
-        <Route path="/guides/saas-financial-model" component={SaasModelGuide} />
-        <Route path="/guides/financial-statements" component={FinancialStatementsGuide} />
-        <Route path="/whats-new" component={WhatsNew} />
-        <Route path="/demo" component={Demo} />
-        <Route path="/reset-password" component={ResetPassword} />
-        <Route path="/legal/privacy-policy" component={Legal} />
-        <Route path="/legal/terms-of-service" component={Legal} />
+        <Switch>
+          {/* Public pages */}
+          <Route path="/" component={Home} />
+          <Route path="/features" component={Features} />
+          <Route path="/pricing" component={Pricing} />
+          <Route path="/about" component={About} />
+          <Route path="/resources" component={Resources} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={BlogPost} />
+          <Route path="/contact" component={Contact} />
+          <Route path="/methodology" component={Methodology} />
+          <Route path="/guides" component={Guides} />
+          <Route
+            path="/guides/getting-started"
+            component={GettingStartedGuide}
+          />
+          <Route
+            path="/guides/saas-financial-model"
+            component={SaasModelGuide}
+          />
+          <Route
+            path="/guides/financial-statements"
+            component={FinancialStatementsGuide}
+          />
+          <Route path="/whats-new" component={WhatsNew} />
+          <Route path="/demo" component={Demo} />
+          <Route path="/reset-password" component={ResetPassword} />
+          <Route path="/legal/privacy-policy" component={Legal} />
+          <Route path="/legal/terms-of-service" component={Legal} />
 
-        {/* Admin pages - MFA setup (no gate) */}
-        <Route path="/admin/mfa">
-          <Suspense fallback={<AdminLoading />}>
-            <AdminMfaPage />
-          </Suspense>
-        </Route>
+          {/* Admin pages - MFA setup (no gate) */}
+          <Route path="/admin/mfa">
+            <Suspense fallback={<AdminLoading />}>
+              <AdminMfaPage />
+            </Suspense>
+          </Route>
 
-        {/* Admin pages - gated by MFA */}
-        <Route path="/admin">
-          <AdminPage><Suspense fallback={<AdminLoading />}><AdminOverview /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/changelog">
-          <AdminPage><Suspense fallback={<AdminLoading />}><ChangelogManager /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/blog">
-          <AdminPage><Suspense fallback={<AdminLoading />}><AdminBlog /></Suspense></AdminPage>
-        </Route>
-        <Route path="/admin/contacts">
-          <AdminPage><Suspense fallback={<AdminLoading />}><ContactSubmissions /></Suspense></AdminPage>
-        </Route>
+          {/* Admin pages - gated by MFA */}
+          <Route path="/admin">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <AdminOverview />
+              </Suspense>
+            </AdminPage>
+          </Route>
+          <Route path="/admin/changelog">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <ChangelogManager />
+              </Suspense>
+            </AdminPage>
+          </Route>
+          <Route path="/admin/blog">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <AdminBlog />
+              </Suspense>
+            </AdminPage>
+          </Route>
+          <Route path="/admin/contacts">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <ContactSubmissions />
+              </Suspense>
+            </AdminPage>
+          </Route>
 
-        <Route path="/404" component={NotFound} />
-        <Route component={NotFound} />
-      </Switch>
+          <Route path="/404" component={NotFound} />
+          <Route component={NotFound} />
+        </Switch>
       </Suspense>
     </>
   );

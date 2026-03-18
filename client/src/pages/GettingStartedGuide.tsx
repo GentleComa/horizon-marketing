@@ -8,8 +8,16 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
-  ArrowRight, ArrowLeft, CheckCircle2, ChevronRight,
-  BarChart3, Target, TrendingUp, FileText, Brain, AlertCircle,
+  ArrowRight,
+  ArrowLeft,
+  CheckCircle2,
+  ChevronRight,
+  BarChart3,
+  Target,
+  TrendingUp,
+  FileText,
+  Brain,
+  AlertCircle,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
@@ -102,20 +110,36 @@ export default function GettingStartedGuide() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Getting Started with Financial Modeling | Startup Anthology</title>
-        <meta name="description" content="A practical guide to building your first financial model in Horizon. From choosing a business type to reading your financial statements — step by step." />
-        <meta property="og:title" content="Getting Started with Financial Modeling | Startup Anthology" />
-        <meta property="og:description" content="A practical guide to building your first financial model in Horizon. From choosing a business type to reading your financial statements." />
+        <title>
+          Getting Started with Financial Modeling | Startup Anthology
+        </title>
+        <meta
+          name="description"
+          content="A practical guide to building your first financial model in Horizon. From choosing a business type to reading your financial statements — step by step."
+        />
+        <meta
+          property="og:title"
+          content="Getting Started with Financial Modeling | Startup Anthology"
+        />
+        <meta
+          property="og:description"
+          content="A practical guide to building your first financial model in Horizon. From choosing a business type to reading your financial statements."
+        />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://startupanthology.com/guides/getting-started" />
+        <meta
+          property="og:url"
+          content="https://startupanthology.com/guides/getting-started"
+        />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://startupanthology.com/guides/getting-started" />
+        <link
+          rel="canonical"
+          href="https://startupanthology.com/guides/getting-started"
+        />
       </Helmet>
       <Nav />
       <main className="pt-16">
-
         {/* Header */}
         <section className="py-16 lg:py-20 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
@@ -133,19 +157,29 @@ export default function GettingStartedGuide() {
             <div className="flex flex-wrap items-center gap-2 mb-6">
               <span
                 className="text-xs font-medium px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+                style={{
+                  backgroundColor: `${BRAND.gold}15`,
+                  color: BRAND.gold,
+                }}
               >
                 Getting Started
               </span>
-              <span className="text-xs text-muted-foreground">7-step guide</span>
-              <span className="text-xs text-muted-foreground">~15 min read</span>
+              <span className="text-xs text-muted-foreground">
+                7-step guide
+              </span>
+              <span className="text-xs text-muted-foreground">
+                ~15 min read
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
               Getting Started with Financial Modeling
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              New to financial forecasting? This guide walks you through building your first model in Horizon — from picking a business type to reading your financial statements. No finance degree required.
+              New to financial forecasting? This guide walks you through
+              building your first model in Horizon — from picking a business
+              type to reading your financial statements. No finance degree
+              required.
             </p>
           </div>
         </section>
@@ -153,11 +187,18 @@ export default function GettingStartedGuide() {
         {/* Table of Contents */}
         <section className="py-10 bg-secondary/30 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">In this guide</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+              In this guide
+            </p>
             <ol className="space-y-2">
-              {STEPS.map((step) => (
+              {STEPS.map(step => (
                 <li key={step.number} className="flex items-center gap-3">
-                  <span className="text-xs font-mono" style={{ color: BRAND.gold }}>{step.number}</span>
+                  <span
+                    className="text-xs font-mono"
+                    style={{ color: BRAND.gold }}
+                  >
+                    {step.number}
+                  </span>
                   <a
                     href={`#step-${step.number}`}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -180,10 +221,16 @@ export default function GettingStartedGuide() {
                     className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                     style={{ backgroundColor: `${BRAND.gold}15` }}
                   >
-                    <step.Icon className="h-5 w-5" style={{ color: BRAND.gold }} />
+                    <step.Icon
+                      className="h-5 w-5"
+                      style={{ color: BRAND.gold }}
+                    />
                   </div>
                   <div>
-                    <span className="text-xs font-mono font-semibold" style={{ color: BRAND.gold }}>
+                    <span
+                      className="text-xs font-mono font-semibold"
+                      style={{ color: BRAND.gold }}
+                    >
                       Step {step.number}
                     </span>
                     <h2 className="text-xl font-bold mt-0.5">{step.title}</h2>
@@ -192,7 +239,10 @@ export default function GettingStartedGuide() {
 
                 <div className="pl-0 sm:pl-17 space-y-4">
                   {step.content.split("\n\n").map((para, i) => (
-                    <p key={i} className="text-base text-foreground leading-relaxed">
+                    <p
+                      key={i}
+                      className="text-base text-foreground leading-relaxed"
+                    >
                       {para}
                     </p>
                   ))}
@@ -202,10 +252,15 @@ export default function GettingStartedGuide() {
                     className="mt-6 p-4 rounded-lg border-l-4 bg-secondary/40"
                     style={{ borderColor: BRAND.gold }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: BRAND.gold }}>
+                    <p
+                      className="text-xs font-semibold uppercase tracking-wider mb-1"
+                      style={{ color: BRAND.gold }}
+                    >
                       Tip
                     </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{step.tip}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {step.tip}
+                    </p>
                   </div>
                 </div>
 
@@ -220,12 +275,20 @@ export default function GettingStartedGuide() {
         {/* Quick Wins */}
         <section className="py-16 bg-secondary/30 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-2xl font-bold mb-2">Four things to do right now</h2>
-            <p className="text-muted-foreground mb-8">Once your model is set up, these habits will keep it accurate and useful.</p>
+            <h2 className="text-2xl font-bold mb-2">
+              Four things to do right now
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              Once your model is set up, these habits will keep it accurate and
+              useful.
+            </p>
             <ul className="space-y-4">
               {QUICK_WINS.map((win, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" style={{ color: BRAND.gold }} />
+                  <CheckCircle2
+                    className="h-5 w-5 shrink-0 mt-0.5"
+                    style={{ color: BRAND.gold }}
+                  />
                   <p className="text-base text-foreground">{win}</p>
                 </li>
               ))}
@@ -240,20 +303,44 @@ export default function GettingStartedGuide() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Link href="/blog/understanding-forecast-logic-flow">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer">
-                  <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>Getting Started</p>
-                  <h3 className="font-semibold text-sm mb-1">Understanding Your Forecast's Flow</h3>
-                  <p className="text-xs text-muted-foreground">How inputs connect all the way down to net income.</p>
-                  <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Getting Started
+                  </p>
+                  <h3 className="font-semibold text-sm mb-1">
+                    Understanding Your Forecast's Flow
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    How inputs connect all the way down to net income.
+                  </p>
+                  <div
+                    className="flex items-center gap-1 mt-3 text-xs"
+                    style={{ color: BRAND.gold }}
+                  >
                     Read article <ChevronRight className="h-3 w-3" />
                   </div>
                 </div>
               </Link>
               <Link href="/blog/scenario-planning-guide">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer">
-                  <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>Strategy</p>
-                  <h3 className="font-semibold text-sm mb-1">Best Case, Worst Case: How to Build Scenarios</h3>
-                  <p className="text-xs text-muted-foreground">Set up optimistic, base, and pessimistic scenarios.</p>
-                  <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Strategy
+                  </p>
+                  <h3 className="font-semibold text-sm mb-1">
+                    Best Case, Worst Case: How to Build Scenarios
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Set up optimistic, base, and pessimistic scenarios.
+                  </p>
+                  <div
+                    className="flex items-center gap-1 mt-3 text-xs"
+                    style={{ color: BRAND.gold }}
+                  >
                     Read article <ChevronRight className="h-3 w-3" />
                   </div>
                 </div>
@@ -265,13 +352,19 @@ export default function GettingStartedGuide() {
         {/* CTA */}
         <section className="py-16 bg-secondary/30 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-4">Ready to build your model?</h2>
+            <h2 className="text-2xl font-bold mb-4">
+              Ready to build your model?
+            </h2>
             <p className="text-muted-foreground mb-6">
-              Horizon walks you through every step. Free plan available — no credit card required.
+              Horizon walks you through every step. Free plan available — no
+              credit card required.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a href={SIGNUP_URL("free")}>
-                <Button className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                <Button
+                  className="text-white shadow-lg"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
                   Start Building Free
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -284,7 +377,6 @@ export default function GettingStartedGuide() {
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>

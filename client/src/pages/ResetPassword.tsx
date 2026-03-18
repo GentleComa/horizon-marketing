@@ -22,7 +22,7 @@ export default function ResetPassword() {
 
   const mutation = trpc.auth.resetPassword.useMutation({
     onSuccess: () => setDone(true),
-    onError: (err) => setError(err.message),
+    onError: err => setError(err.message),
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -42,8 +42,12 @@ export default function ResetPassword() {
         <main className="flex-1 flex items-center justify-center px-4">
           <div className="max-w-md w-full text-center space-y-4">
             <h1 className="text-2xl font-semibold">Invalid Reset Link</h1>
-            <p className="text-muted-foreground">This password reset link is invalid or has expired.</p>
-            <a href="/" className="text-sm text-primary hover:underline">Back to home</a>
+            <p className="text-muted-foreground">
+              This password reset link is invalid or has expired.
+            </p>
+            <a href="/" className="text-sm text-primary hover:underline">
+              Back to home
+            </a>
           </div>
         </main>
         <Footer />
@@ -70,7 +74,8 @@ export default function ResetPassword() {
           {done ? (
             <div className="text-center space-y-4">
               <p className="text-muted-foreground">
-                Your password has been reset. You can now sign in with your new password.
+                Your password has been reset. You can now sign in with your new
+                password.
               </p>
               <a href="/" className="text-sm text-primary hover:underline">
                 Back to home
@@ -86,7 +91,7 @@ export default function ResetPassword() {
                 placeholder="New password"
                 aria-label="New password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={e => setPassword(e.target.value)}
                 required
                 minLength={8}
                 className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
@@ -96,12 +101,16 @@ export default function ResetPassword() {
                 placeholder="Confirm new password"
                 aria-label="Confirm new password"
                 value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
+                onChange={e => setConfirm(e.target.value)}
                 required
                 minLength={8}
                 className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
               />
-              <Button type="submit" disabled={mutation.isPending} className="w-full">
+              <Button
+                type="submit"
+                disabled={mutation.isPending}
+                className="w-full"
+              >
                 {mutation.isPending ? "Resetting..." : "Reset Password"}
               </Button>
             </form>

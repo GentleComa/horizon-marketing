@@ -3,23 +3,77 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // Mock database module
 vi.mock("./db", () => ({
   getAllPdfDownloads: vi.fn().mockResolvedValue([
-    { id: 1, email: "test@example.com", name: "Test User", company: "TestCo", downloadedAt: new Date("2026-01-15") },
-    { id: 2, email: "user2@example.com", name: "User Two", company: null, downloadedAt: new Date("2026-01-16") },
+    {
+      id: 1,
+      email: "test@example.com",
+      name: "Test User",
+      company: "TestCo",
+      downloadedAt: new Date("2026-01-15"),
+    },
+    {
+      id: 2,
+      email: "user2@example.com",
+      name: "User Two",
+      company: null,
+      downloadedAt: new Date("2026-01-16"),
+    },
   ]),
-  getAllContactSubmissions: vi.fn().mockResolvedValue([
-    { id: 1, sessionId: "sess1", name: "John", email: "john@test.com", message: "Hello", submittedAt: new Date("2026-01-15") },
-  ]),
+  getAllContactSubmissions: vi
+    .fn()
+    .mockResolvedValue([
+      {
+        id: 1,
+        sessionId: "sess1",
+        name: "John",
+        email: "john@test.com",
+        message: "Hello",
+        submittedAt: new Date("2026-01-15"),
+      },
+    ]),
   getAllPageViews: vi.fn().mockResolvedValue([
-    { id: 1, sessionId: "sess1", path: "/", viewedAt: new Date("2026-01-15"), timeOnPage: 30 },
-    { id: 2, sessionId: "sess1", path: "/features", viewedAt: new Date("2026-01-15"), timeOnPage: 45 },
-    { id: 3, sessionId: "sess2", path: "/", viewedAt: new Date("2026-01-16"), timeOnPage: 20 },
+    {
+      id: 1,
+      sessionId: "sess1",
+      path: "/",
+      viewedAt: new Date("2026-01-15"),
+      timeOnPage: 30,
+    },
+    {
+      id: 2,
+      sessionId: "sess1",
+      path: "/features",
+      viewedAt: new Date("2026-01-15"),
+      timeOnPage: 45,
+    },
+    {
+      id: 3,
+      sessionId: "sess2",
+      path: "/",
+      viewedAt: new Date("2026-01-16"),
+      timeOnPage: 20,
+    },
   ]),
   listExperiments: vi.fn().mockResolvedValue([
     {
-      id: 1, name: "CTA Button Test", page: "/", status: "running",
+      id: 1,
+      name: "CTA Button Test",
+      page: "/",
+      status: "running",
       variants: [
-        { id: 1, name: "Control", visitors: 100, conversions: 10, isControl: true },
-        { id: 2, name: "Variant B", visitors: 100, conversions: 15, isControl: false },
+        {
+          id: 1,
+          name: "Control",
+          visitors: 100,
+          conversions: 10,
+          isControl: true,
+        },
+        {
+          id: 2,
+          name: "Variant B",
+          visitors: 100,
+          conversions: 15,
+          isControl: false,
+        },
       ],
     },
   ]),
@@ -29,8 +83,13 @@ vi.mock("./db", () => ({
 }));
 
 import {
-  getAllPdfDownloads, getAllContactSubmissions, getAllPageViews,
-  listExperiments, createExperiment, toggleExperimentStatus, deleteExperiment,
+  getAllPdfDownloads,
+  getAllContactSubmissions,
+  getAllPageViews,
+  listExperiments,
+  createExperiment,
+  toggleExperimentStatus,
+  deleteExperiment,
 } from "./db";
 
 describe("Analytics Data Retrieval", () => {
@@ -108,8 +167,10 @@ describe("A/B Testing Management", () => {
 
 describe("Statistical Significance Calculation", () => {
   function calculateZScore(
-    visitorsA: number, conversionsA: number,
-    visitorsB: number, conversionsB: number
+    visitorsA: number,
+    conversionsA: number,
+    visitorsB: number,
+    conversionsB: number
   ): { zScore: number; pValue: number; significant: boolean } {
     const pA = conversionsA / visitorsA;
     const pB = conversionsB / visitorsB;
@@ -121,12 +182,18 @@ describe("Statistical Significance Calculation", () => {
   }
 
   function normalCDF(x: number): number {
-    const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
-    const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+    const a1 = 0.254829592,
+      a2 = -0.284496736,
+      a3 = 1.421413741;
+    const a4 = -1.453152027,
+      a5 = 1.061405429,
+      p = 0.3275911;
     const sign = x < 0 ? -1 : 1;
     x = Math.abs(x) / Math.sqrt(2);
     const t = 1.0 / (1.0 + p * x);
-    const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+    const y =
+      1.0 -
+      ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
     return 0.5 * (1.0 + sign * y);
   }
 

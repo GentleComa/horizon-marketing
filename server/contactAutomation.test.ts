@@ -6,7 +6,8 @@ describe("Lead Scoring Engine", () => {
     const result = scoreContact({
       email: "john@google.com",
       name: "John Smith",
-      message: "I'd like to schedule a demo for our team. We're looking to implement a financial modeling solution for our startup division. Our budget is approved and we need to deploy within the next quarter.",
+      message:
+        "I'd like to schedule a demo for our team. We're looking to implement a financial modeling solution for our startup division. Our budget is approved and we need to deploy within the next quarter.",
       topic: "demo_request",
       company: "Google",
       phone: "+1 555-123-4567",
@@ -71,11 +72,14 @@ describe("Lead Scoring Engine", () => {
     const result = scoreContact({
       email: "buyer@company.com",
       name: "Buyer",
-      message: "We want to purchase a subscription and integrate it with our existing tools. Can you provide a quote for our enterprise team?",
+      message:
+        "We want to purchase a subscription and integrate it with our existing tools. Can you provide a quote for our enterprise team?",
       topic: "pricing_question",
     });
 
-    expect(result.signals.some(s => s.includes("High-intent keywords"))).toBe(true);
+    expect(result.signals.some(s => s.includes("High-intent keywords"))).toBe(
+      true
+    );
     expect(result.score).toBeGreaterThanOrEqual(40);
   });
 
@@ -83,7 +87,8 @@ describe("Lead Scoring Engine", () => {
     const result = scoreContact({
       email: "vip@google.com",
       name: "VIP Executive",
-      message: "We need to purchase and deploy a financial modeling platform immediately. Our budget is $100k and we want to implement, integrate, and onboard our entire team of 500 people within the next month. Please provide a detailed proposal and quote.",
+      message:
+        "We need to purchase and deploy a financial modeling platform immediately. Our budget is $100k and we want to implement, integrate, and onboard our entire team of 500 people within the next month. Please provide a detailed proposal and quote.",
       topic: "demo_request",
       company: "Google Cloud Division",
       phone: "+1 555-999-9999",

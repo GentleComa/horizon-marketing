@@ -56,11 +56,11 @@ const EMPTY_FORM: PostForm = {
 function titleToSlug(title: string): string {
   return title
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")   // strip non-alphanumeric except spaces and hyphens
+    .replace(/[^a-z0-9\s-]/g, "") // strip non-alphanumeric except spaces and hyphens
     .trim()
-    .replace(/\s+/g, "-")            // spaces → hyphens
-    .replace(/-{2,}/g, "-")          // collapse multiple hyphens
-    .slice(0, 80);                   // max length
+    .replace(/\s+/g, "-") // spaces → hyphens
+    .replace(/-{2,}/g, "-") // collapse multiple hyphens
+    .slice(0, 80); // max length
 }
 
 export default function AdminBlog() {
@@ -87,7 +87,7 @@ export default function AdminBlog() {
       setIsNew(false);
       slugManuallyEdited.current = false;
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const updateMutation = trpc.blog.update.useMutation({
@@ -98,7 +98,7 @@ export default function AdminBlog() {
       setEditing(null);
       slugManuallyEdited.current = false;
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const deleteMutation = trpc.blog.delete.useMutation({
@@ -108,7 +108,7 @@ export default function AdminBlog() {
       utils.blog.list.invalidate();
       setConfirmDelete(null);
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const togglePublished = (post: (typeof posts)[number]) => {
@@ -140,7 +140,10 @@ export default function AdminBlog() {
     if (!editing) return;
     slugManuallyEdited.current = true;
     // Still sanitise: only lowercase letters, digits, hyphens
-    setEditing({ ...editing, slug: raw.toLowerCase().replace(/[^a-z0-9-]/g, "-") });
+    setEditing({
+      ...editing,
+      slug: raw.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
+    });
   }
 
   /** Reset slug back to the auto-generated value from the current title. */
@@ -178,7 +181,9 @@ export default function AdminBlog() {
       <AdminDashboardLayout>
         <div className="p-6 max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">{isNew ? "New Post" : "Edit Post"}</h1>
+            <h1 className="text-2xl font-bold">
+              {isNew ? "New Post" : "Edit Post"}
+            </h1>
             <Button
               variant="ghost"
               onClick={() => {
@@ -198,7 +203,7 @@ export default function AdminBlog() {
                 className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2"
                 style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 value={editing.title}
-                onChange={(e) => handleTitleChange(e.target.value)}
+                onChange={e => handleTitleChange(e.target.value)}
                 placeholder="Article title"
               />
             </div>
@@ -228,7 +233,7 @@ export default function AdminBlog() {
                 className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2"
                 style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 value={editing.slug}
-                onChange={(e) => handleSlugChange(e.target.value)}
+                onChange={e => handleSlugChange(e.target.value)}
                 placeholder="my-article-slug"
               />
               {/* Slug preview */}
@@ -246,7 +251,9 @@ export default function AdminBlog() {
                       : undefined
                   }
                 >
-                  {editing.slug || <span className="opacity-40">your-slug-here</span>}
+                  {editing.slug || (
+                    <span className="opacity-40">your-slug-here</span>
+                  )}
                 </span>
                 {!slugManuallyEdited.current && editing.title && (
                   <span className="ml-2 text-xs opacity-60">(auto)</span>
@@ -256,13 +263,17 @@ export default function AdminBlog() {
 
             {/* Excerpt */}
             <div>
-              <label className="block text-sm font-medium mb-1">Excerpt *</label>
+              <label className="block text-sm font-medium mb-1">
+                Excerpt *
+              </label>
               <textarea
                 className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 resize-none"
                 style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 rows={2}
                 value={editing.excerpt}
-                onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })}
+                onChange={e =>
+                  setEditing({ ...editing, excerpt: e.target.value })
+                }
                 placeholder="One or two sentence summary shown on the blog index"
               />
             </div>
@@ -270,12 +281,18 @@ export default function AdminBlog() {
             {/* Row: Category, Author, Read Time, Date */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium mb-1">Category *</label>
+                <label className="block text-sm font-medium mb-1">
+                  Category *
+                </label>
                 <input
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2"
-                  style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
+                  style={
+                    { "--tw-ring-color": BRAND.gold } as React.CSSProperties
+                  }
                   value={editing.category}
-                  onChange={(e) => setEditing({ ...editing, category: e.target.value })}
+                  onChange={e =>
+                    setEditing({ ...editing, category: e.target.value })
+                  }
                   placeholder="e.g. SaaS & Subscriptions"
                 />
               </div>
@@ -283,28 +300,44 @@ export default function AdminBlog() {
                 <label className="block text-sm font-medium mb-1">Author</label>
                 <input
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2"
-                  style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
+                  style={
+                    { "--tw-ring-color": BRAND.gold } as React.CSSProperties
+                  }
                   value={editing.author}
-                  onChange={(e) => setEditing({ ...editing, author: e.target.value })}
+                  onChange={e =>
+                    setEditing({ ...editing, author: e.target.value })
+                  }
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Read Time</label>
+                <label className="block text-sm font-medium mb-1">
+                  Read Time
+                </label>
                 <input
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2"
-                  style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
+                  style={
+                    { "--tw-ring-color": BRAND.gold } as React.CSSProperties
+                  }
                   value={editing.readTime}
-                  onChange={(e) => setEditing({ ...editing, readTime: e.target.value })}
+                  onChange={e =>
+                    setEditing({ ...editing, readTime: e.target.value })
+                  }
                   placeholder="5 min read"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">Published Date</label>
+                <label className="block text-sm font-medium mb-1">
+                  Published Date
+                </label>
                 <input
                   className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2"
-                  style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
+                  style={
+                    { "--tw-ring-color": BRAND.gold } as React.CSSProperties
+                  }
                   value={editing.publishedAt}
-                  onChange={(e) => setEditing({ ...editing, publishedAt: e.target.value })}
+                  onChange={e =>
+                    setEditing({ ...editing, publishedAt: e.target.value })
+                  }
                   placeholder="February 27, 2026"
                 />
               </div>
@@ -336,14 +369,18 @@ export default function AdminBlog() {
             <div>
               <label className="block text-sm font-medium mb-1">
                 Content *{" "}
-                <span className="text-muted-foreground font-normal">(HTML supported)</span>
+                <span className="text-muted-foreground font-normal">
+                  (HTML supported)
+                </span>
               </label>
               <textarea
                 className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 resize-y"
                 style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 rows={20}
                 value={editing.content}
-                onChange={(e) => setEditing({ ...editing, content: e.target.value })}
+                onChange={e =>
+                  setEditing({ ...editing, content: e.target.value })
+                }
                 placeholder="<p>Article content here. HTML tags like <h2>, <p>, <strong> are supported.</p>"
               />
             </div>
@@ -394,7 +431,7 @@ export default function AdminBlog() {
             <h1 className="text-2xl font-bold">Blog CMS</h1>
             <p className="text-muted-foreground text-sm mt-1">
               {posts.length} article{posts.length !== 1 ? "s" : ""} —{" "}
-              {posts.filter((p) => p.published).length} published
+              {posts.filter(p => p.published).length} published
             </p>
           </div>
           <Button
@@ -413,13 +450,18 @@ export default function AdminBlog() {
 
         {isLoading ? (
           <div className="space-y-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-16 bg-border/30 rounded-lg animate-pulse" />
+            {[1, 2, 3].map(i => (
+              <div
+                key={i}
+                className="h-16 bg-border/30 rounded-lg animate-pulse"
+              />
             ))}
           </div>
         ) : posts.length === 0 ? (
           <Card className="p-12 text-center border-dashed">
-            <p className="text-muted-foreground text-sm mb-4">No blog posts yet.</p>
+            <p className="text-muted-foreground text-sm mb-4">
+              No blog posts yet.
+            </p>
             <Button
               onClick={() => {
                 slugManuallyEdited.current = false;
@@ -435,7 +477,7 @@ export default function AdminBlog() {
           </Card>
         ) : (
           <div className="space-y-2">
-            {posts.map((post) => (
+            {posts.map(post => (
               <Card
                 key={post.id}
                 className={`p-4 border-border/60 ${!post.published ? "opacity-60" : ""}`}
@@ -443,7 +485,9 @@ export default function AdminBlog() {
                 <div className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-medium text-sm truncate">{post.title}</span>
+                      <span className="font-medium text-sm truncate">
+                        {post.title}
+                      </span>
                       {!post.published && (
                         <span className="text-xs px-1.5 py-0.5 rounded bg-secondary text-muted-foreground shrink-0">
                           Draft

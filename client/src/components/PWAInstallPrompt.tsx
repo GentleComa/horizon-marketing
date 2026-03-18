@@ -8,7 +8,8 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export default function PWAInstallPrompt() {
-  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installPrompt, setInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
@@ -18,7 +19,8 @@ export default function PWAInstallPrompt() {
     // Check if already installed (running as standalone PWA)
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+      (window.navigator as Navigator & { standalone?: boolean }).standalone ===
+        true;
 
     if (isStandalone) return;
 
@@ -81,7 +83,9 @@ export default function PWAInstallPrompt() {
             className="w-12 h-12 rounded-lg shrink-0"
           />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-foreground">Add to Home Screen</p>
+            <p className="text-sm font-semibold text-foreground">
+              Add to Home Screen
+            </p>
             <p className="text-xs text-muted-foreground mt-0.5">
               Install Startup Anthology for faster access and offline reading.
             </p>
@@ -132,7 +136,9 @@ export default function PWAInstallPrompt() {
               alt="Startup Anthology"
               className="w-10 h-10 rounded-lg shrink-0"
             />
-            <p className="text-sm font-semibold text-foreground">Add to Home Screen</p>
+            <p className="text-sm font-semibold text-foreground">
+              Add to Home Screen
+            </p>
           </div>
           <button
             onClick={handleDismiss}
@@ -144,15 +150,18 @@ export default function PWAInstallPrompt() {
         </div>
         <ol className="mt-3 space-y-1.5 text-xs text-muted-foreground list-decimal list-inside">
           <li>
-            Tap the{" "}
-            <span className="font-medium text-foreground">Share</span> button at the bottom of Safari
+            Tap the <span className="font-medium text-foreground">Share</span>{" "}
+            button at the bottom of Safari
           </li>
           <li>
             Scroll down and tap{" "}
-            <span className="font-medium text-foreground">Add to Home Screen</span>
+            <span className="font-medium text-foreground">
+              Add to Home Screen
+            </span>
           </li>
           <li>
-            Tap <span className="font-medium text-foreground">Add</span> to confirm
+            Tap <span className="font-medium text-foreground">Add</span> to
+            confirm
           </li>
         </ol>
       </div>

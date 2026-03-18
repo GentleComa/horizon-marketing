@@ -9,7 +9,8 @@ const ARTICLES = [
   {
     slug: "saas-runway-bank-balance-trap",
     title: "SaaS Runway: The Bank Balance Trap",
-    excerpt: "Your bank balance is not your runway. Here's the difference — and why it matters when you're making hiring decisions.",
+    excerpt:
+      "Your bank balance is not your runway. Here's the difference — and why it matters when you're making hiring decisions.",
     category: "SaaS & Subscriptions",
     date: "February 24, 2026",
     readTime: "5 min read",
@@ -47,7 +48,8 @@ const ARTICLES = [
   {
     slug: "marketplace-gmv-vs-revenue",
     title: "Marketplace Dynamics: GMV vs. Revenue",
-    excerpt: "GMV is not revenue. If you're building a marketplace, this distinction will come up in every investor conversation you have.",
+    excerpt:
+      "GMV is not revenue. If you're building a marketplace, this distinction will come up in every investor conversation you have.",
     category: "Marketplace & Platforms",
     date: "February 21, 2026",
     readTime: "5 min read",
@@ -83,7 +85,8 @@ const ARTICLES = [
   {
     slug: "service-business-cash-flow-gaps",
     title: "Managing Cash Flow Gaps in a Service Business",
-    excerpt: "Service businesses spend money before clients pay. Here's how to model that timing gap — and avoid running out of cash while technically profitable.",
+    excerpt:
+      "Service businesses spend money before clients pay. Here's how to model that timing gap — and avoid running out of cash while technically profitable.",
     category: "Services & Consulting",
     date: "February 19, 2026",
     readTime: "5 min read",
@@ -115,7 +118,8 @@ const ARTICLES = [
   {
     slug: "scenario-planning-guide",
     title: "Best Case, Worst Case: How to Build Scenarios",
-    excerpt: "A financial model isn't a prediction. It's a tool for stress-testing your assumptions. Here's how to set up optimistic, base, and pessimistic scenarios in Horizon.",
+    excerpt:
+      "A financial model isn't a prediction. It's a tool for stress-testing your assumptions. Here's how to set up optimistic, base, and pessimistic scenarios in Horizon.",
     category: "Strategy",
     date: "February 17, 2026",
     readTime: "5 min read",
@@ -143,7 +147,8 @@ const ARTICLES = [
   {
     slug: "hiring-budget-guide",
     title: "Budgeting for Teams: Salary vs. Fully Loaded Cost",
-    excerpt: "A $100K salary doesn't cost $100K. Here's how to calculate what an employee actually costs — and why it matters for your financial model.",
+    excerpt:
+      "A $100K salary doesn't cost $100K. Here's how to calculate what an employee actually costs — and why it matters for your financial model.",
     category: "Expenses",
     date: "February 14, 2026",
     readTime: "5 min read",
@@ -171,7 +176,8 @@ const ARTICLES = [
   {
     slug: "ltv-cac-explained",
     title: "LTV:CAC Ratio — The Metric Investors Obsess Over",
-    excerpt: "What is a good LTV:CAC ratio? What does it actually measure? Here's a plain-language explanation of the metric that shows up in every SaaS investor conversation.",
+    excerpt:
+      "What is a good LTV:CAC ratio? What does it actually measure? Here's a plain-language explanation of the metric that shows up in every SaaS investor conversation.",
     category: "Metrics",
     date: "February 12, 2026",
     readTime: "6 min read",
@@ -201,7 +207,8 @@ const ARTICLES = [
   {
     slug: "understanding-forecast-logic-flow",
     title: "Understanding Your Forecast's Flow: From Inputs to Net Income",
-    excerpt: "A financial model is a chain of connected assumptions. Here's how the pieces connect — from customer acquisition all the way down to your bottom line.",
+    excerpt:
+      "A financial model is a chain of connected assumptions. Here's how the pieces connect — from customer acquisition all the way down to your bottom line.",
     category: "Getting Started",
     date: "January 29, 2026",
     readTime: "5 min read",
@@ -239,7 +246,8 @@ const ARTICLES = [
   {
     slug: "guided-setup-wizard-tutorial",
     title: "Build Your First Financial Model in Minutes",
-    excerpt: "Blank-page syndrome is real. Here's how to get a working financial model built fast — and what to focus on once you have the structure in place.",
+    excerpt:
+      "Blank-page syndrome is real. Here's how to get a working financial model built fast — and what to focus on once you have the structure in place.",
     category: "Getting Started",
     date: "January 22, 2026",
     readTime: "4 min read",
@@ -273,7 +281,8 @@ const ARTICLES = [
   {
     slug: "comparing-financial-scenarios",
     title: "Reading Your Scenario Results: What the Numbers Are Telling You",
-    excerpt: "Running scenarios is step one. Step two is knowing what to do with the output. Here's how to interpret the gap between your optimistic and pessimistic cases.",
+    excerpt:
+      "Running scenarios is step one. Step two is knowing what to do with the output. Here's how to interpret the gap between your optimistic and pessimistic cases.",
     category: "Strategy",
     date: "January 15, 2026",
     readTime: "5 min read",
@@ -303,7 +312,8 @@ const ARTICLES = [
   {
     slug: "job-costing-for-contractors",
     title: "Understanding Job Costing for Contractors",
-    excerpt: "Job costing is how contractors know if a project made money. Here's how it works, why it matters, and how to use it to set better bid prices.",
+    excerpt:
+      "Job costing is how contractors know if a project made money. Here's how it works, why it matters, and how to use it to set better bid prices.",
     category: "Contractor & Services",
     date: "February 10, 2026",
     readTime: "6 min read",
@@ -337,7 +347,8 @@ const ARTICLES = [
   {
     slug: "real-estate-noi-cap-rate",
     title: "Real Estate NOI and Cap Rate Analysis",
-    excerpt: "Net Operating Income and Cap Rate are the two numbers that drive every real estate investment decision. Here's what they mean and how to use them.",
+    excerpt:
+      "Net Operating Income and Cap Rate are the two numbers that drive every real estate investment decision. Here's what they mean and how to use them.",
     category: "Property & Real Estate",
     date: "January 8, 2026",
     readTime: "6 min read",
@@ -369,7 +380,8 @@ const ARTICLES = [
   {
     slug: "land-development-absorption-rate",
     title: "Managing Absorption Rate in Land Development",
-    excerpt: "Absorption rate determines when your cash comes in. Here's how to forecast lot sales velocity, plan your development phases, and manage cash flow in a land development project.",
+    excerpt:
+      "Absorption rate determines when your cash comes in. Here's how to forecast lot sales velocity, plan your development phases, and manage cash flow in a land development project.",
     category: "Property & Real Estate",
     date: "January 5, 2026",
     readTime: "6 min read",
@@ -402,9 +414,9 @@ const ARTICLES = [
 
 async function main() {
   const db = await mysql.createConnection(process.env.DATABASE_URL);
-  
+
   console.log(`Seeding ${ARTICLES.length} blog posts...`);
-  
+
   for (const article of ARTICLES) {
     try {
       await db.execute(
@@ -419,14 +431,23 @@ async function main() {
            readTime = VALUES(readTime),
            publishedAt = VALUES(publishedAt),
            published = 1`,
-        [article.slug, article.title, article.excerpt, article.category, article.author, article.content, article.readTime, article.date]
+        [
+          article.slug,
+          article.title,
+          article.excerpt,
+          article.category,
+          article.author,
+          article.content,
+          article.readTime,
+          article.date,
+        ]
       );
       console.log(`  ✓ ${article.slug}`);
     } catch (err) {
       console.error(`  ✗ ${article.slug}: ${err.message}`);
     }
   }
-  
+
   await db.end();
   console.log("Done.");
 }

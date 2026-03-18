@@ -68,7 +68,8 @@ export default function MfaGate({ children }: { children: React.ReactNode }) {
           <div>
             <h2 className="text-xl font-bold mb-2">MFA Required</h2>
             <p className="text-sm text-muted-foreground">
-              Multi-factor authentication is required to access the admin dashboard. Please set up MFA to continue.
+              Multi-factor authentication is required to access the admin
+              dashboard. Please set up MFA to continue.
             </p>
           </div>
           <Button onClick={() => navigate("/admin/mfa")} className="w-full">
@@ -91,7 +92,8 @@ export default function MfaGate({ children }: { children: React.ReactNode }) {
             </div>
             <h2 className="text-xl font-bold mb-2">Verify Your Identity</h2>
             <p className="text-sm text-muted-foreground">
-              Enter the 6-digit code from your authenticator app to access the admin dashboard.
+              Enter the 6-digit code from your authenticator app to access the
+              admin dashboard.
             </p>
           </div>
 
@@ -109,7 +111,9 @@ export default function MfaGate({ children }: { children: React.ReactNode }) {
               maxLength={6}
               placeholder="000000"
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              onChange={e =>
+                setCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+              }
               onKeyDown={handleKeyDown}
               className="text-center text-2xl font-mono tracking-[0.5em] h-14"
               autoFocus

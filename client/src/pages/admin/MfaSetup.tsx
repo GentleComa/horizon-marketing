@@ -3,10 +3,20 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Shield, ShieldCheck, ShieldOff, Copy, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
+import {
+  Shield,
+  ShieldCheck,
+  ShieldOff,
+  Copy,
+  CheckCircle2,
+  AlertTriangle,
+  Loader2,
+} from "lucide-react";
 
 export default function MfaSetup() {
-  const [step, setStep] = useState<"status" | "setup" | "verify" | "disable">("status");
+  const [step, setStep] = useState<"status" | "setup" | "verify" | "disable">(
+    "status"
+  );
   const [code, setCode] = useState("");
   const [disableCode, setDisableCode] = useState("");
   const [secretCopied, setSecretCopied] = useState(false);
@@ -33,7 +43,9 @@ export default function MfaSetup() {
     setError(null);
     try {
       await verifyMfa.mutateAsync({ code });
-      setSuccessMessage("MFA has been enabled successfully! Your account is now more secure.");
+      setSuccessMessage(
+        "MFA has been enabled successfully! Your account is now more secure."
+      );
       setStep("status");
       setCode("");
       utils.mfa.status.invalidate();
@@ -85,7 +97,10 @@ export default function MfaSetup() {
         <div className="flex items-center gap-3 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 dark:bg-green-950/30 dark:border-green-800 dark:text-green-300">
           <CheckCircle2 className="h-5 w-5 shrink-0" />
           <p className="text-sm">{successMessage}</p>
-          <button onClick={() => setSuccessMessage(null)} className="ml-auto text-green-600 hover:text-green-800 dark:text-green-400">
+          <button
+            onClick={() => setSuccessMessage(null)}
+            className="ml-auto text-green-600 hover:text-green-800 dark:text-green-400"
+          >
             ×
           </button>
         </div>
@@ -96,7 +111,10 @@ export default function MfaSetup() {
         <div className="flex items-center gap-3 p-4 rounded-lg bg-red-50 border border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-800 dark:text-red-300">
           <AlertTriangle className="h-5 w-5 shrink-0" />
           <p className="text-sm">{error}</p>
-          <button onClick={() => setError(null)} className="ml-auto text-red-600 hover:text-red-800 dark:text-red-400">
+          <button
+            onClick={() => setError(null)}
+            className="ml-auto text-red-600 hover:text-red-800 dark:text-red-400"
+          >
             ×
           </button>
         </div>
@@ -117,7 +135,9 @@ export default function MfaSetup() {
             )}
             <div>
               <h2 className="text-lg font-semibold">
-                {mfaStatus.data?.mfaEnabled ? "MFA is Enabled" : "MFA is Not Enabled"}
+                {mfaStatus.data?.mfaEnabled
+                  ? "MFA is Enabled"
+                  : "MFA is Not Enabled"}
               </h2>
               <p className="text-sm text-muted-foreground">
                 {mfaStatus.data?.mfaEnabled
@@ -130,14 +150,18 @@ export default function MfaSetup() {
           {mfaStatus.data?.mfaEnabled ? (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">
-                Last verified: {mfaStatus.data.mfaVerifiedAt
+                Last verified:{" "}
+                {mfaStatus.data.mfaVerifiedAt
                   ? new Date(mfaStatus.data.mfaVerifiedAt).toLocaleString()
                   : "Never"}
               </p>
               <Button
                 variant="outline"
                 className="text-red-600 border-red-200 hover:bg-red-50 dark:text-red-400 dark:border-red-800 dark:hover:bg-red-950/30"
-                onClick={() => { setStep("disable"); setError(null); }}
+                onClick={() => {
+                  setStep("disable");
+                  setError(null);
+                }}
               >
                 <ShieldOff className="mr-2 h-4 w-4" />
                 Disable MFA
@@ -162,7 +186,8 @@ export default function MfaSetup() {
           <div>
             <h2 className="text-lg font-semibold mb-2">Step 1: Scan QR Code</h2>
             <p className="text-sm text-muted-foreground">
-              Open your authenticator app (Google Authenticator, Authy, 1Password, etc.) and scan this QR code.
+              Open your authenticator app (Google Authenticator, Authy,
+              1Password, etc.) and scan this QR code.
             </p>
           </div>
 
@@ -195,9 +220,12 @@ export default function MfaSetup() {
           </div>
 
           <div className="border-t pt-4">
-            <h2 className="text-lg font-semibold mb-2">Step 2: Enter Verification Code</h2>
+            <h2 className="text-lg font-semibold mb-2">
+              Step 2: Enter Verification Code
+            </h2>
             <p className="text-sm text-muted-foreground mb-3">
-              Enter the 6-digit code from your authenticator app to complete setup.
+              Enter the 6-digit code from your authenticator app to complete
+              setup.
             </p>
             <div className="flex gap-3">
               <Input
@@ -207,7 +235,9 @@ export default function MfaSetup() {
                 maxLength={6}
                 placeholder="000000"
                 value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                onChange={e =>
+                  setCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                }
                 className="w-40 text-center text-lg font-mono tracking-widest"
               />
               <Button
@@ -225,7 +255,14 @@ export default function MfaSetup() {
           </div>
 
           <div className="flex justify-start">
-            <Button variant="ghost" onClick={() => { setStep("status"); setCode(""); setError(null); }}>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setStep("status");
+                setCode("");
+                setError(null);
+              }}
+            >
               Cancel
             </Button>
           </div>
@@ -240,7 +277,8 @@ export default function MfaSetup() {
             <h2 className="text-lg font-semibold">Disable MFA</h2>
           </div>
           <p className="text-sm text-muted-foreground">
-            Disabling MFA will make your admin account less secure. Enter your current authenticator code to confirm.
+            Disabling MFA will make your admin account less secure. Enter your
+            current authenticator code to confirm.
           </p>
           <div className="flex gap-3">
             <Input
@@ -250,7 +288,9 @@ export default function MfaSetup() {
               maxLength={6}
               placeholder="000000"
               value={disableCode}
-              onChange={(e) => setDisableCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              onChange={e =>
+                setDisableCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+              }
               className="w-40 text-center text-lg font-mono tracking-widest"
             />
             <Button
@@ -264,7 +304,14 @@ export default function MfaSetup() {
               Disable MFA
             </Button>
           </div>
-          <Button variant="ghost" onClick={() => { setStep("status"); setDisableCode(""); setError(null); }}>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setStep("status");
+              setDisableCode("");
+              setError(null);
+            }}
+          >
             Cancel
           </Button>
         </Card>
@@ -274,10 +321,20 @@ export default function MfaSetup() {
       <Card className="p-6 bg-secondary/30 border-border/50">
         <h3 className="text-sm font-semibold mb-2">About MFA</h3>
         <ul className="text-sm text-muted-foreground space-y-1.5">
-          <li>• MFA is required for all admin users to access the admin dashboard.</li>
-          <li>• Uses TOTP (Time-based One-Time Password) compatible with Google Authenticator, Authy, 1Password, and similar apps.</li>
-          <li>• Codes refresh every 30 seconds and are valid for a short window.</li>
-          <li>• If you lose access to your authenticator, contact the site owner to reset MFA.</li>
+          <li>
+            • MFA is required for all admin users to access the admin dashboard.
+          </li>
+          <li>
+            • Uses TOTP (Time-based One-Time Password) compatible with Google
+            Authenticator, Authy, 1Password, and similar apps.
+          </li>
+          <li>
+            • Codes refresh every 30 seconds and are valid for a short window.
+          </li>
+          <li>
+            • If you lose access to your authenticator, contact the site owner
+            to reset MFA.
+          </li>
         </ul>
       </Card>
     </div>

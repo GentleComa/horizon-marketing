@@ -9,16 +9,16 @@ The public marketing website for [Startup Anthology](https://startupanthology.co
 
 ## Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | React 19 + TypeScript + Vite 7 |
-| Styling | Tailwind CSS 4 + shadcn/ui |
-| Backend | Express 4 + tRPC 11 + SuperJSON |
-| Database | Neon PostgreSQL (Drizzle ORM) |
-| Auth | Email/password + bcrypt + JWT sessions, TOTP MFA for admin |
-| Hosting | Render (Node.js web service) |
-| Assets | Cloudflare R2 (`assets.startupanthology.com`) |
-| DNS | Cloudflare |
+| Layer    | Technology                                                 |
+| -------- | ---------------------------------------------------------- |
+| Frontend | React 19 + TypeScript + Vite 7                             |
+| Styling  | Tailwind CSS 4 + shadcn/ui                                 |
+| Backend  | Express 4 + tRPC 11 + SuperJSON                            |
+| Database | Neon PostgreSQL (Drizzle ORM)                              |
+| Auth     | Email/password + bcrypt + JWT sessions, TOTP MFA for admin |
+| Hosting  | Render (Node.js web service)                               |
+| Assets   | Cloudflare R2 (`assets.startupanthology.com`)              |
+| DNS      | Cloudflare                                                 |
 
 ---
 
@@ -41,14 +41,14 @@ pnpm db:push      # Generate and run Drizzle migrations
 
 All signup/login URLs are defined in `client/src/lib/constants.ts`:
 
-| Constant | Value | Usage |
-|----------|-------|-------|
-| `LOGIN_URL` | `horizon.startupanthology.com/auth` | Log In buttons |
-| `SIGNUP_URL("beta")` | `horizon.startupanthology.com/auth?plan=beta` | Join Beta CTAs |
-| `SIGNUP_URL("free")` | `horizon.startupanthology.com/auth?plan=free` | Free plan CTAs |
-| `SIGNUP_URL("pro")` | `horizon.startupanthology.com/auth?plan=pro` | Pro plan CTAs |
-| `SIGNUP_URL("premium")` | `horizon.startupanthology.com/auth?plan=premium` | Premium plan CTAs |
-| `DEMO_URL` | `horizon.startupanthology.com/demo` | iframe src for embedded demo |
+| Constant                | Value                                            | Usage                        |
+| ----------------------- | ------------------------------------------------ | ---------------------------- |
+| `LOGIN_URL`             | `horizon.startupanthology.com/auth`              | Log In buttons               |
+| `SIGNUP_URL("beta")`    | `horizon.startupanthology.com/auth?plan=beta`    | Join Beta CTAs               |
+| `SIGNUP_URL("free")`    | `horizon.startupanthology.com/auth?plan=free`    | Free plan CTAs               |
+| `SIGNUP_URL("pro")`     | `horizon.startupanthology.com/auth?plan=pro`     | Pro plan CTAs                |
+| `SIGNUP_URL("premium")` | `horizon.startupanthology.com/auth?plan=premium` | Premium plan CTAs            |
+| `DEMO_URL`              | `horizon.startupanthology.com/demo`              | iframe src for embedded demo |
 
 With `?plan=X`, the user lands directly on registration with that plan pre-selected. Without a plan param, they go through the normal login → "Create account" → plan-select flow.
 
@@ -58,35 +58,35 @@ With `?plan=X`, the user lands directly on registration with that plan pre-selec
 
 ### Public Pages
 
-| Route | Page | Description |
-|---|---|---|
-| `/` | Home | Hero, beta banners, business types, features, model explorer, pricing summary |
-| `/features` | Features | Full feature breakdown, beta access section |
-| `/pricing` | Pricing | Free / Pro / Premium tiers with beta framing, Forecaster Pro add-on |
-| `/demo` | Live Demo | Embedded iframe of `horizon.startupanthology.com/demo` |
-| `/methodology` | Methodology | Health Score transparency report, downloadable PDF |
-| `/about` | About | Mission, team, Startup Anthology story |
-| `/resources` | Resources | Educational guides, blog articles, glossary, demo |
-| `/blog` | Blog | Articles on financial modeling and startup finance (from DB) |
-| `/blog/:slug` | Blog Post | Individual article with related articles, SEO meta |
-| `/contact` | Contact | Contact form with demo, scheduling, and support cards |
-| `/guides` | Guides Index | All educational guides |
-| `/guides/getting-started` | Getting Started | 7-step intro to financial modeling |
-| `/guides/saas-financial-model` | SaaS Guide | SaaS-specific modeling walkthrough |
-| `/guides/financial-statements` | Statements Guide | Income Statement, Balance Sheet, Cash Flow |
-| `/whats-new` | Changelog | Product updates (from DB) |
-| `/legal/privacy-policy` | Privacy Policy | — |
-| `/legal/terms-of-service` | Terms of Service | — |
+| Route                          | Page             | Description                                                                   |
+| ------------------------------ | ---------------- | ----------------------------------------------------------------------------- |
+| `/`                            | Home             | Hero, beta banners, business types, features, model explorer, pricing summary |
+| `/features`                    | Features         | Full feature breakdown, beta access section                                   |
+| `/pricing`                     | Pricing          | Free / Pro / Premium tiers with beta framing, Forecaster Pro add-on           |
+| `/demo`                        | Live Demo        | Embedded iframe of `horizon.startupanthology.com/demo`                        |
+| `/methodology`                 | Methodology      | Health Score transparency report, downloadable PDF                            |
+| `/about`                       | About            | Mission, team, Startup Anthology story                                        |
+| `/resources`                   | Resources        | Educational guides, blog articles, glossary, demo                             |
+| `/blog`                        | Blog             | Articles on financial modeling and startup finance (from DB)                  |
+| `/blog/:slug`                  | Blog Post        | Individual article with related articles, SEO meta                            |
+| `/contact`                     | Contact          | Contact form with demo, scheduling, and support cards                         |
+| `/guides`                      | Guides Index     | All educational guides                                                        |
+| `/guides/getting-started`      | Getting Started  | 7-step intro to financial modeling                                            |
+| `/guides/saas-financial-model` | SaaS Guide       | SaaS-specific modeling walkthrough                                            |
+| `/guides/financial-statements` | Statements Guide | Income Statement, Balance Sheet, Cash Flow                                    |
+| `/whats-new`                   | Changelog        | Product updates (from DB)                                                     |
+| `/legal/privacy-policy`        | Privacy Policy   | —                                                                             |
+| `/legal/terms-of-service`      | Terms of Service | —                                                                             |
 
 ### Admin Pages (MFA-gated)
 
-| Route | Description |
-|---|---|
-| `/admin` | Dashboard overview |
-| `/admin/mfa` | MFA setup |
-| `/admin/blog` | Blog CMS |
-| `/admin/changelog` | Changelog manager |
-| `/admin/contacts` | Contact form submissions |
+| Route              | Description              |
+| ------------------ | ------------------------ |
+| `/admin`           | Dashboard overview       |
+| `/admin/mfa`       | MFA setup                |
+| `/admin/blog`      | Blog CMS                 |
+| `/admin/changelog` | Changelog manager        |
+| `/admin/contacts`  | Contact form submissions |
 
 ---
 
@@ -94,12 +94,12 @@ With `?plan=X`, the user lands directly on registration with that plan pre-selec
 
 Horizon supports **11 business types** in 4 categories:
 
-| Category | Types |
-|----------|-------|
-| Digital & Tech | SaaS, E-Commerce, Marketplace |
-| Services | Professional Services, Hybrid & Custom, Pre-Revenue |
+| Category               | Types                                                |
+| ---------------------- | ---------------------------------------------------- |
+| Digital & Tech         | SaaS, E-Commerce, Marketplace                        |
+| Services               | Professional Services, Hybrid & Custom, Pre-Revenue  |
 | Property & Development | Land Development, Real Estate, Homestead Development |
-| Specialty | Contractor, Equipment Leasing, Insurance Broker |
+| Specialty              | Contractor, Equipment Leasing, Insurance Broker      |
 
 ---
 
@@ -108,6 +108,7 @@ Horizon supports **11 business types** in 4 categories:
 Horizon is currently in beta with 100 total spots at 75% off regular pricing.
 
 The marketing site reflects this across all pages:
+
 - All primary CTAs say "Join Beta" and link to `SIGNUP_URL("beta")`
 - Homepage has a top notification bar and CTA strip between hero and business types
 - Pricing page has a beta banner pill below the hero
@@ -149,11 +150,11 @@ Live at `/feed.xml` — all blog posts in RSS 2.0 format. Autodiscovery link tag
 
 ## Environment Variables
 
-| Variable | Purpose |
-|----------|---------|
-| `DATABASE_URL` | Neon PostgreSQL connection string |
-| `JWT_SECRET` | Secret for signing JWT session tokens |
-| `NODE_ENV` | `production` or `development` |
-| `HCAPTCHA_SECRET_KEY` | hCaptcha server-side secret |
-| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time) |
-| `ADMIN_EMAIL` | Email that gets auto-promoted to admin on registration |
+| Variable                 | Purpose                                                |
+| ------------------------ | ------------------------------------------------------ |
+| `DATABASE_URL`           | Neon PostgreSQL connection string                      |
+| `JWT_SECRET`             | Secret for signing JWT session tokens                  |
+| `NODE_ENV`               | `production` or `development`                          |
+| `HCAPTCHA_SECRET_KEY`    | hCaptcha server-side secret                            |
+| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time)             |
+| `ADMIN_EMAIL`            | Email that gets auto-promoted to admin on registration |

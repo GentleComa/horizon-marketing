@@ -18,7 +18,7 @@ export default function DownloadForm() {
   const captchaRef = useRef<HCaptcha>(null);
 
   const downloadMutation = trpc.pdf.requestDownload.useMutation({
-    onSuccess: (data) => {
+    onSuccess: data => {
       setIsSubmitted(true);
       toast.success("Download link sent! Opening PDF...");
       // Open PDF in new tab
@@ -27,7 +27,7 @@ export default function DownloadForm() {
       captchaRef.current?.resetCaptcha();
       setCaptchaToken(null);
     },
-    onError: (error) => {
+    onError: error => {
       toast.error(error.message || "Failed to process download request");
       // Reset CAPTCHA on error
       captchaRef.current?.resetCaptcha();
@@ -61,7 +61,8 @@ export default function DownloadForm() {
         </div>
         <h3 className="text-2xl font-bold mb-2">Thank You!</h3>
         <p className="text-muted-foreground mb-6">
-          Your download should start automatically. If it doesn't, check your browser's download folder or popup blocker.
+          Your download should start automatically. If it doesn't, check your
+          browser's download folder or popup blocker.
         </p>
         <Button
           variant="outline"
@@ -89,12 +90,13 @@ export default function DownloadForm() {
             type="email"
             placeholder="you@company.com"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={e => setEmail(e.target.value)}
             required
             className="border-border"
           />
           <p className="text-xs text-muted-foreground">
-            We'll use this to send you updates about Horizon and Startup Anthology.
+            We'll use this to send you updates about Horizon and Startup
+            Anthology.
           </p>
         </div>
 
@@ -107,7 +109,7 @@ export default function DownloadForm() {
             type="text"
             placeholder="Your name"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={e => setName(e.target.value)}
             className="border-border"
           />
         </div>
@@ -121,7 +123,7 @@ export default function DownloadForm() {
             type="text"
             placeholder="Your company"
             value={company}
-            onChange={(e) => setCompany(e.target.value)}
+            onChange={e => setCompany(e.target.value)}
             className="border-border"
           />
         </div>
@@ -131,7 +133,7 @@ export default function DownloadForm() {
           <HCaptcha
             ref={captchaRef}
             sitekey={import.meta.env.VITE_HCAPTCHA_SITE_KEY}
-            onVerify={(token) => setCaptchaToken(token)}
+            onVerify={token => setCaptchaToken(token)}
             onExpire={() => setCaptchaToken(null)}
             onError={() => {
               setCaptchaToken(null);
@@ -165,8 +167,8 @@ export default function DownloadForm() {
         </Button>
 
         <p className="text-xs text-center text-muted-foreground">
-          By downloading, you agree to receive occasional updates from Startup Anthology.
-          You can unsubscribe at any time.
+          By downloading, you agree to receive occasional updates from Startup
+          Anthology. You can unsubscribe at any time.
         </p>
       </form>
     </Card>

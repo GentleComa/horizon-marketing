@@ -93,9 +93,7 @@
         "blog_posts_slug_unique": {
           "name": "blog_posts_slug_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "slug"
-          ]
+          "columns": ["slug"]
         }
       },
       "policies": {},
@@ -556,9 +554,7 @@
         "newsletter_subscribers_email_unique": {
           "name": "newsletter_subscribers_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -753,9 +749,7 @@
         "site_content_key_unique": {
           "name": "site_content_key_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "key"
-          ]
+          "columns": ["key"]
         }
       },
       "policies": {},
@@ -846,9 +840,7 @@
         "users_email_unique": {
           "name": "users_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -860,58 +852,32 @@
     "public.changelog_type": {
       "name": "changelog_type",
       "schema": "public",
-      "values": [
-        "new",
-        "improved",
-        "fix"
-      ]
+      "values": ["new", "improved", "fix"]
     },
     "public.experiment_status": {
       "name": "experiment_status",
       "schema": "public",
-      "values": [
-        "draft",
-        "running",
-        "paused",
-        "completed"
-      ]
+      "values": ["draft", "running", "paused", "completed"]
     },
     "public.priority": {
       "name": "priority",
       "schema": "public",
-      "values": [
-        "low",
-        "medium",
-        "high",
-        "urgent"
-      ]
+      "values": ["low", "medium", "high", "urgent"]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": [
-        "user",
-        "admin"
-      ]
+      "values": ["user", "admin"]
     },
     "public.site_content_type": {
       "name": "site_content_type",
       "schema": "public",
-      "values": [
-        "text",
-        "image",
-        "html"
-      ]
+      "values": ["text", "image", "html"]
     },
     "public.status": {
       "name": "status",
       "schema": "public",
-      "values": [
-        "new",
-        "read",
-        "replied",
-        "archived"
-      ]
+      "values": ["new", "read", "replied", "archived"]
     },
     "public.topic": {
       "name": "topic",

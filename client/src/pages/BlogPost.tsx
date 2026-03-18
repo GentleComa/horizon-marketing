@@ -79,15 +79,20 @@ export default function BlogPost() {
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://startupanthology.com/blog/${post.slug}`} />
+        <meta
+          property="og:url"
+          content={`https://startupanthology.com/blog/${post.slug}`}
+        />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href={`https://startupanthology.com/blog/${post.slug}`} />
+        <link
+          rel="canonical"
+          href={`https://startupanthology.com/blog/${post.slug}`}
+        />
       </Helmet>
       <Nav />
       <main className="pt-16">
-
         {/* Article header */}
         <section className="py-16 lg:py-20">
           <div className="max-w-2xl mx-auto px-4">
@@ -105,7 +110,10 @@ export default function BlogPost() {
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <span
                 className="text-xs font-medium px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+                style={{
+                  backgroundColor: `${BRAND.gold}15`,
+                  color: BRAND.gold,
+                }}
               >
                 {post.category}
               </span>
@@ -126,7 +134,8 @@ export default function BlogPost() {
               {post.excerpt}
             </p>
             <div className="border-t border-border/50 pt-6 text-sm text-muted-foreground">
-              By <span className="font-medium text-foreground">{post.author}</span>
+              By{" "}
+              <span className="font-medium text-foreground">{post.author}</span>
             </div>
           </div>
         </section>
@@ -139,7 +148,11 @@ export default function BlogPost() {
                 prose-headings:font-bold prose-headings:tracking-tight
                 prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4
                 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5"
-              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content, { USE_PROFILES: { html: true } }) }}
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(post.content, {
+                  USE_PROFILES: { html: true },
+                }),
+              }}
             />
           </div>
         </section>
@@ -148,17 +161,27 @@ export default function BlogPost() {
         {related.length > 0 && (
           <section className="py-16 border-t border-border/50">
             <div className="max-w-2xl mx-auto px-4">
-              <h2 className="text-lg font-bold mb-6">More in {post.category}</h2>
+              <h2 className="text-lg font-bold mb-6">
+                More in {post.category}
+              </h2>
               <div className="space-y-4">
-                {related.map((r) => (
-                  <div key={r.slug} className="flex items-start justify-between gap-4">
+                {related.map(r => (
+                  <div
+                    key={r.slug}
+                    className="flex items-start justify-between gap-4"
+                  >
                     <div className="flex-1 min-w-0">
                       <Link href={`/blog/${r.slug}`}>
-                        <span className="font-medium text-sm hover:underline cursor-pointer" style={{ color: BRAND.gold }}>
+                        <span
+                          className="font-medium text-sm hover:underline cursor-pointer"
+                          style={{ color: BRAND.gold }}
+                        >
                           {r.title}
                         </span>
                       </Link>
-                      <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{r.excerpt}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                        {r.excerpt}
+                      </p>
                     </div>
                     <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
                       <Clock className="h-3 w-3" />
@@ -174,19 +197,24 @@ export default function BlogPost() {
         {/* CTA */}
         <section className="py-16 bg-secondary/30">
           <div className="max-w-2xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-4">See these concepts in your own model</h2>
+            <h2 className="text-2xl font-bold mb-4">
+              See these concepts in your own model
+            </h2>
             <p className="text-muted-foreground mb-6">
-              Horizon applies these principles automatically. Build your first forecast free — no credit card required.
+              Horizon applies these principles automatically. Build your first
+              forecast free — no credit card required.
             </p>
             <a href={SIGNUP_URL("beta")}>
-              <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
+              <Button
+                className="text-white"
+                style={{ backgroundColor: BRAND.gold }}
+              >
                 Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </a>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>

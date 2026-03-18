@@ -8,6 +8,7 @@
 **Design Movement:** Swiss International Style meets modern data visualization aesthetics. Think Edward Tufte's clarity principles applied to a SaaS marketing site.
 
 **Core Principles:**
+
 1. Information density without clutter — every element earns its space
 2. Typographic hierarchy as navigation — readers scan headings like a map legend
 3. Structured asymmetry — content blocks shift off-center to create visual momentum
@@ -18,6 +19,7 @@
 **Layout Paradigm:** Modular grid with intentional breaks. Content sections alternate between full-width immersive blocks and narrow reading columns. Feature cards use a staggered masonry-like arrangement rather than uniform grids.
 
 **Signature Elements:**
+
 1. Thin horizontal rules and subtle grid overlays that evoke financial charts
 2. Oversized serif numerals used as section markers (01, 02, 03...)
 3. Topographic/contour line patterns as section dividers — referencing "Horizon" as a landscape metaphor
@@ -40,6 +42,7 @@
 **Design Movement:** Neo-brutalism adapted for B2B SaaS. Bold, unapologetic, and structurally honest. Inspired by Gumroad's redesign and Linear's confidence.
 
 **Core Principles:**
+
 1. Bold borders and hard shadows — no soft gradients or rounded everything
 2. Typography as architecture — massive headlines that command attention
 3. High contrast, high confidence — black, white, and one electric accent
@@ -50,6 +53,7 @@
 **Layout Paradigm:** Stacked full-width sections with hard horizontal dividers. No rounded corners. Content blocks use thick 2-3px borders. Feature grids are strict and uniform — the structure IS the design.
 
 **Signature Elements:**
+
 1. Thick black borders on all cards and containers (3px solid)
 2. Hard drop shadows offset 4-6px (no blur) creating a sticker/stacked-paper effect
 3. Oversized monospace text for key statistics and pricing
@@ -72,6 +76,7 @@
 **Design Movement:** Scandinavian-influenced digital design. Clean, warm, human. Think Notion meets Stripe, but with more warmth and less sterility.
 
 **Core Principles:**
+
 1. Warm minimalism — generous whitespace with warm tones, not cold grays
 2. Soft depth — layered cards with subtle shadows create a paper-on-desk feel
 3. Human-centered hierarchy — content flows like a well-written letter, not a billboard
@@ -82,6 +87,7 @@
 **Layout Paradigm:** Flowing editorial layout. Hero sections use generous vertical spacing. Feature sections alternate between left-aligned text with right-aligned visuals and full-width immersive blocks. Content breathes.
 
 **Signature Elements:**
+
 1. Soft abstract gradient blobs (sage/gold/cream) as background accents in hero and CTA sections
 2. Rounded but not bubbly containers (12-16px radius) with warm shadow (slightly tinted, not pure gray)
 3. Subtle dotted grid patterns as section backgrounds, evoking graph paper / financial planning

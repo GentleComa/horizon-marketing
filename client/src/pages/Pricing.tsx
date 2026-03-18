@@ -10,9 +10,7 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, SIGNUP_URL } from "@/lib/constants";
-import {
-  CheckCircle2, ArrowRight, HelpCircle, X as XIcon,
-} from "lucide-react";
+import { CheckCircle2, ArrowRight, HelpCircle, X as XIcon } from "lucide-react";
 
 type Billing = "monthly" | "annual";
 
@@ -39,7 +37,7 @@ const PLANS = [
   {
     name: "Pro",
     monthly: 25,
-    annual: 22.50,
+    annual: 22.5,
     tagline: "Unlimited models. Enhanced scenario planning.",
     features: [
       "Everything in Free",
@@ -71,23 +69,62 @@ const PLANS = [
   },
 ];
 
-
 const COMPARISON_ROWS = [
-  { feature: "Financial Models", free: "1", pro: "Unlimited", premium: "Unlimited" },
-  { feature: "Business Types", free: "All 11", pro: "All 11", premium: "All 11" },
-  { feature: "Financial Statements (P&L, Cash Flow, Balance Sheet)", free: true, pro: true, premium: true },
+  {
+    feature: "Financial Models",
+    free: "1",
+    pro: "Unlimited",
+    premium: "Unlimited",
+  },
+  {
+    feature: "Business Types",
+    free: "All 11",
+    pro: "All 11",
+    premium: "All 11",
+  },
+  {
+    feature: "Financial Statements (P&L, Cash Flow, Balance Sheet)",
+    free: true,
+    pro: true,
+    premium: true,
+  },
   { feature: "All KPIs and Metrics", free: true, pro: true, premium: true },
   { feature: "Scenario Planning", free: true, pro: true, premium: true },
   { feature: "What-If Simulations", free: false, pro: true, premium: true },
   { feature: "Scenario Snapshots", free: false, pro: true, premium: true },
-  { feature: "Charts and Visualizations", free: true, pro: true, premium: true },
+  {
+    feature: "Charts and Visualizations",
+    free: true,
+    pro: true,
+    premium: true,
+  },
   { feature: "Shared Dashboards", free: true, pro: true, premium: true },
-  { feature: "PDF, Excel, and CSV Export", free: true, pro: true, premium: true },
+  {
+    feature: "PDF, Excel, and CSV Export",
+    free: true,
+    pro: true,
+    premium: true,
+  },
   { feature: "Basic AI Assistant", free: true, pro: true, premium: true },
-  { feature: "Forecaster Pro (AI Agent)", free: false, pro: false, premium: true },
-  { feature: "Deep Financial Analysis", free: false, pro: false, premium: true },
+  {
+    feature: "Forecaster Pro (AI Agent)",
+    free: false,
+    pro: false,
+    premium: true,
+  },
+  {
+    feature: "Deep Financial Analysis",
+    free: false,
+    pro: false,
+    premium: true,
+  },
   { feature: "P&L Import Analysis", free: false, pro: false, premium: true },
-  { feature: "AI Health Scores & Benchmarks", free: false, pro: false, premium: true },
+  {
+    feature: "AI Health Scores & Benchmarks",
+    free: false,
+    pro: false,
+    premium: true,
+  },
   { feature: "Priority Support", free: false, pro: true, premium: true },
   { feature: "Ad-Free Experience", free: false, pro: true, premium: true },
 ];
@@ -113,11 +150,11 @@ const FAQ = [
     q: "What business types are supported?",
     a: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom/Hybrid models.",
   },
-
 ] satisfies { q: string; a: React.ReactNode }[];
 
 function CellValue({ val }: { val: boolean | string }) {
-  if (typeof val === "string") return <span className="text-sm text-foreground">{val}</span>;
+  if (typeof val === "string")
+    return <span className="text-sm text-foreground">{val}</span>;
   return val ? (
     <CheckCircle2 className="h-4 w-4 text-green-600 mx-auto" />
   ) : (
@@ -129,7 +166,8 @@ export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   useEffect(() => {
-    document.title = "Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup Anthology";
+    document.title =
+      "Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup Anthology";
   }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -137,7 +175,6 @@ export default function Pricing() {
     <div className="min-h-screen bg-background">
       <Nav />
       <main className="pt-16">
-
         {/* Hero */}
         <section className="py-24 lg:py-32">
           <div className="max-w-4xl mx-auto px-4 text-center">
@@ -145,10 +182,15 @@ export default function Pricing() {
               Simple, Transparent Pricing
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
-              Start free. Upgrade when you need more. No surprises, no hidden fees, no credit card required to begin.
+              Start free. Upgrade when you need more. No surprises, no hidden
+              fees, no credit card required to begin.
             </p>
-            <p className="text-sm font-medium px-4 py-2 rounded-full inline-block mb-10" style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}>
-              Horizon is currently in beta. All plans are live — start building today.
+            <p
+              className="text-sm font-medium px-4 py-2 rounded-full inline-block mb-10"
+              style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+            >
+              Horizon is currently in beta. All plans are live — start building
+              today.
             </p>
 
             {/* Billing toggle */}
@@ -171,7 +213,10 @@ export default function Pricing() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Annual <span className="text-xs ml-1" style={{ color: BRAND.gold }}>Save 10%</span>
+                Annual{" "}
+                <span className="text-xs ml-1" style={{ color: BRAND.gold }}>
+                  Save 10%
+                </span>
               </button>
             </div>
           </div>
@@ -181,17 +226,18 @@ export default function Pricing() {
         <section className="pb-20">
           <div className="max-w-5xl mx-auto px-4">
             <div className="grid gap-6 md:grid-cols-3">
-              {PLANS.map((plan) => {
-                const price = billing === "monthly" ? plan.monthly : plan.annual;
+              {PLANS.map(plan => {
+                const price =
+                  billing === "monthly" ? plan.monthly : plan.annual;
                 return (
                   <Card
                     key={plan.name}
                     className={`p-6 bg-card shadow-sm relative ${
-                      plan.highlight
-                        ? "border-2 shadow-lg"
-                        : "border-border/60"
+                      plan.highlight ? "border-2 shadow-lg" : "border-border/60"
                     }`}
-                    style={plan.highlight ? { borderColor: BRAND.gold } : undefined}
+                    style={
+                      plan.highlight ? { borderColor: BRAND.gold } : undefined
+                    }
                   >
                     {plan.highlight && (
                       <div
@@ -201,29 +247,47 @@ export default function Pricing() {
                         Most Popular
                       </div>
                     )}
-                    <h3 className="text-xl font-semibold font-sans mb-1">{plan.name}</h3>
+                    <h3 className="text-xl font-semibold font-sans mb-1">
+                      {plan.name}
+                    </h3>
                     <div className="flex items-baseline gap-1 mb-4">
-                      <span className="text-3xl font-bold font-sans">${price}</span>
+                      <span className="text-3xl font-bold font-sans">
+                        ${price}
+                      </span>
                       <span className="text-sm text-muted-foreground">
-                        {price === 0 ? "/month" : billing === "monthly" ? "/month" : "/mo, billed annually"}
+                        {price === 0
+                          ? "/month"
+                          : billing === "monthly"
+                            ? "/month"
+                            : "/mo, billed annually"}
                       </span>
                     </div>
-                    <p className="text-sm text-muted-foreground mb-6">{plan.tagline}</p>
+                    <p className="text-sm text-muted-foreground mb-6">
+                      {plan.tagline}
+                    </p>
                     <ul className="space-y-2.5 text-sm mb-6">
-                      {plan.features.map((f) => (
+                      {plan.features.map(f => (
                         <li key={f} className="flex items-start gap-2">
                           <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                           <span>{f}</span>
                         </li>
                       ))}
                     </ul>
-                    <a href={SIGNUP_URL(plan.name.toLowerCase() as "free" | "pro" | "premium")}>
+                    <a
+                      href={SIGNUP_URL(
+                        plan.name.toLowerCase() as "free" | "pro" | "premium"
+                      )}
+                    >
                       <Button
                         className={`w-full ${
                           plan.highlight ? "text-white" : ""
                         }`}
                         variant={plan.highlight ? "default" : "outline"}
-                        style={plan.highlight ? { backgroundColor: BRAND.gold } : undefined}
+                        style={
+                          plan.highlight
+                            ? { backgroundColor: BRAND.gold }
+                            : undefined
+                        }
                       >
                         {plan.cta}
                       </Button>
@@ -232,31 +296,51 @@ export default function Pricing() {
                 );
               })}
             </div>
-
           </div>
         </section>
 
         {/* Comparison Table */}
         <section className="py-20 bg-secondary/30">
           <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-12">Compare Plans</h2>
+            <h2 className="text-3xl font-bold text-center mb-12">
+              Compare Plans
+            </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="py-3 pr-4 text-sm font-semibold text-foreground w-1/3">Feature</th>
-                    <th className="py-3 px-4 text-sm font-semibold text-foreground text-center">Free</th>
-                    <th className="py-3 px-4 text-sm font-semibold text-center" style={{ color: BRAND.gold }}>Pro</th>
-                    <th className="py-3 pl-4 text-sm font-semibold text-foreground text-center">Premium</th>
+                    <th className="py-3 pr-4 text-sm font-semibold text-foreground w-1/3">
+                      Feature
+                    </th>
+                    <th className="py-3 px-4 text-sm font-semibold text-foreground text-center">
+                      Free
+                    </th>
+                    <th
+                      className="py-3 px-4 text-sm font-semibold text-center"
+                      style={{ color: BRAND.gold }}
+                    >
+                      Pro
+                    </th>
+                    <th className="py-3 pl-4 text-sm font-semibold text-foreground text-center">
+                      Premium
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {COMPARISON_ROWS.map((row) => (
+                  {COMPARISON_ROWS.map(row => (
                     <tr key={row.feature} className="border-b border-border/50">
-                      <td className="py-3 pr-4 text-sm text-foreground">{row.feature}</td>
-                      <td className="py-3 px-4 text-center"><CellValue val={row.free} /></td>
-                      <td className="py-3 px-4 text-center"><CellValue val={row.pro} /></td>
-                      <td className="py-3 pl-4 text-center"><CellValue val={row.premium} /></td>
+                      <td className="py-3 pr-4 text-sm text-foreground">
+                        {row.feature}
+                      </td>
+                      <td className="py-3 px-4 text-center">
+                        <CellValue val={row.free} />
+                      </td>
+                      <td className="py-3 px-4 text-center">
+                        <CellValue val={row.pro} />
+                      </td>
+                      <td className="py-3 pl-4 text-center">
+                        <CellValue val={row.premium} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -268,20 +352,31 @@ export default function Pricing() {
         {/* FAQ */}
         <section className="py-20">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <h2 className="text-3xl font-bold text-center mb-12">
+              Frequently Asked Questions
+            </h2>
             <div className="space-y-3">
               {FAQ.map((item, i) => (
-                <div key={i} className="border border-border/60 rounded-xl overflow-hidden bg-card">
+                <div
+                  key={i}
+                  className="border border-border/60 rounded-xl overflow-hidden bg-card"
+                >
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     className="w-full flex items-center justify-between p-5 text-left"
                   >
-                    <span className="text-sm font-medium text-foreground pr-4">{item.q}</span>
-                    <HelpCircle className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${openFaq === i ? "rotate-45" : ""}`} />
+                    <span className="text-sm font-medium text-foreground pr-4">
+                      {item.q}
+                    </span>
+                    <HelpCircle
+                      className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${openFaq === i ? "rotate-45" : ""}`}
+                    />
                   </button>
                   {openFaq === i && (
                     <div className="px-5 pb-5">
-                      <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {item.a}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -291,7 +386,10 @@ export default function Pricing() {
         </section>
 
         {/* CTA */}
-        <section className="py-20" style={{ backgroundColor: `${BRAND.gold}08` }}>
+        <section
+          className="py-20"
+          style={{ backgroundColor: `${BRAND.gold}08` }}
+        >
           <div className="max-w-3xl mx-auto px-4 text-center">
             {/* SA Logo */}
             <div className="flex justify-center mb-8">
@@ -301,13 +399,20 @@ export default function Pricing() {
                 className="h-20 w-auto object-contain opacity-90"
               />
             </div>
-            <h2 className="text-3xl font-bold mb-4">Stop building spreadsheets. Start modeling.</h2>
+            <h2 className="text-3xl font-bold mb-4">
+              Stop building spreadsheets. Start modeling.
+            </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Get a complete financial forecast in minutes. Free to start, no credit card required.
+              Get a complete financial forecast in minutes. Free to start, no
+              credit card required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={SIGNUP_URL("beta")}>
-                <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                <Button
+                  size="lg"
+                  className="text-white shadow-lg"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -320,7 +425,6 @@ export default function Pricing() {
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>

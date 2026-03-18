@@ -1,13 +1,53 @@
-import { boolean, integer, pgEnum, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  integer,
+  pgEnum,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/pg-core";
 
 // ─── Enums ───
 export const roleEnum = pgEnum("role", ["user", "admin"]);
-export const topicEnum = pgEnum("topic", ["demo_request", "pricing_question", "contractor_construction", "partnership", "support", "feedback", "other"]);
-export const priorityEnum = pgEnum("priority", ["low", "medium", "high", "urgent"]);
-export const statusEnum = pgEnum("status", ["new", "read", "replied", "archived"]);
-export const experimentStatusEnum = pgEnum("experiment_status", ["draft", "running", "paused", "completed"]);
-export const siteContentTypeEnum = pgEnum("site_content_type", ["text", "image", "html"]);
-export const changelogTypeEnum = pgEnum("changelog_type", ["new", "improved", "fix"]);
+export const topicEnum = pgEnum("topic", [
+  "demo_request",
+  "pricing_question",
+  "contractor_construction",
+  "partnership",
+  "support",
+  "feedback",
+  "other",
+]);
+export const priorityEnum = pgEnum("priority", [
+  "low",
+  "medium",
+  "high",
+  "urgent",
+]);
+export const statusEnum = pgEnum("status", [
+  "new",
+  "read",
+  "replied",
+  "archived",
+]);
+export const experimentStatusEnum = pgEnum("experiment_status", [
+  "draft",
+  "running",
+  "paused",
+  "completed",
+]);
+export const siteContentTypeEnum = pgEnum("site_content_type", [
+  "text",
+  "image",
+  "html",
+]);
+export const changelogTypeEnum = pgEnum("changelog_type", [
+  "new",
+  "improved",
+  "fix",
+]);
 
 /**
  * Core user table backing auth flow.
@@ -69,7 +109,9 @@ export const contactFormSubmissions = pgTable("contact_form_submissions", {
   status: statusEnum("status").default("new").notNull(),
   autoReplySent: boolean("autoReplySent").default(false).notNull(),
   slackNotified: boolean("slackNotified").default(false).notNull(),
-  calendarEventCreated: boolean("calendarEventCreated").default(false).notNull(),
+  calendarEventCreated: boolean("calendarEventCreated")
+    .default(false)
+    .notNull(),
   ownerNotified: boolean("ownerNotified").default(false).notNull(),
   experimentId: integer("experimentId"),
   variantId: integer("variantId"),
@@ -77,7 +119,8 @@ export const contactFormSubmissions = pgTable("contact_form_submissions", {
 });
 
 export type ContactFormSubmission = typeof contactFormSubmissions.$inferSelect;
-export type InsertContactFormSubmission = typeof contactFormSubmissions.$inferInsert;
+export type InsertContactFormSubmission =
+  typeof contactFormSubmissions.$inferInsert;
 
 /**
  * Page views tracking table
@@ -149,7 +192,8 @@ export const experimentAssignments = pgTable("experiment_assignments", {
 });
 
 export type ExperimentAssignment = typeof experimentAssignments.$inferSelect;
-export type InsertExperimentAssignment = typeof experimentAssignments.$inferInsert;
+export type InsertExperimentAssignment =
+  typeof experimentAssignments.$inferInsert;
 
 /**
  * Site content management table
@@ -181,7 +225,8 @@ export const newsletterSubscribers = pgTable("newsletter_subscribers", {
 });
 
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
-export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+export type InsertNewsletterSubscriber =
+  typeof newsletterSubscribers.$inferInsert;
 
 /**
  * Changelog entries table
@@ -209,7 +254,9 @@ export const blogPosts = pgTable("blog_posts", {
   title: varchar("title", { length: 500 }).notNull(),
   excerpt: text("excerpt").notNull(),
   category: varchar("category", { length: 100 }).notNull(),
-  author: varchar("author", { length: 255 }).default("Startup Anthology").notNull(),
+  author: varchar("author", { length: 255 })
+    .default("Startup Anthology")
+    .notNull(),
   content: text("content").notNull(),
   readTime: varchar("readTime", { length: 50 }).default("5 min read").notNull(),
   publishedAt: varchar("publishedAt", { length: 50 }).notNull(),

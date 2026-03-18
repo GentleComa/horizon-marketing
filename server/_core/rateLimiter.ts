@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import rateLimit from "express-rate-limit";
 
 /**
  * General API rate limiter for all tRPC endpoints
@@ -7,7 +7,7 @@ import rateLimit from 'express-rate-limit';
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // 100 requests per window
-  message: 'Too many requests from this IP, please try again later',
+  message: "Too many requests from this IP, please try again later",
   standardHeaders: true, // Return rate limit info in `RateLimit-*` headers
   legacyHeaders: false, // Disable `X-RateLimit-*` headers
   validate: { xForwardedForHeader: false }, // Trust proxy is set in index.ts
@@ -24,7 +24,7 @@ export const apiLimiter = rateLimit({
 export const strictLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
   max: 5, // 5 requests per hour
-  message: 'Too many requests, please try again in an hour',
+  message: "Too many requests, please try again in an hour",
   standardHeaders: true,
   legacyHeaders: false,
   validate: { xForwardedForHeader: false },
@@ -32,9 +32,9 @@ export const strictLimiter = rateLimit({
   handler: (req, res) => {
     res.status(429).json({
       error: {
-        message: 'Too many requests from this IP. Please try again later.',
-        code: 'RATE_LIMIT_EXCEEDED',
-        retryAfter: res.getHeader('RateLimit-Reset'),
+        message: "Too many requests from this IP. Please try again later.",
+        code: "RATE_LIMIT_EXCEEDED",
+        retryAfter: res.getHeader("RateLimit-Reset"),
       },
     });
   },
@@ -47,7 +47,7 @@ export const strictLimiter = rateLimit({
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 10, // 10 requests per window
-  message: 'Too many authentication attempts, please try again later',
+  message: "Too many authentication attempts, please try again later",
   standardHeaders: true,
   legacyHeaders: false,
   validate: { xForwardedForHeader: false },

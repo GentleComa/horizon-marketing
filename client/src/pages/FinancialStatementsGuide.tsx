@@ -8,9 +8,16 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
-  ArrowRight, ArrowLeft, ChevronRight,
-  FileText, TrendingUp, Droplets, Scale,
-  AlertCircle, CheckCircle2, ArrowUpDown,
+  ArrowRight,
+  ArrowLeft,
+  ChevronRight,
+  FileText,
+  TrendingUp,
+  Droplets,
+  Scale,
+  AlertCircle,
+  CheckCircle2,
+  ArrowUpDown,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
@@ -141,20 +148,36 @@ export default function FinancialStatementsGuide() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Understanding Your Financial Statements | Startup Anthology</title>
-        <meta name="description" content="Learn how Income Statements, Balance Sheets, and Cash Flow Statements work together to tell the complete story of your business. A practical guide for startup employees and founders." />
-        <meta property="og:title" content="Understanding Your Financial Statements | Startup Anthology" />
-        <meta property="og:description" content="How Income Statements, Balance Sheets, and Cash Flow Statements connect — and what to look for in each one." />
+        <title>
+          Understanding Your Financial Statements | Startup Anthology
+        </title>
+        <meta
+          name="description"
+          content="Learn how Income Statements, Balance Sheets, and Cash Flow Statements work together to tell the complete story of your business. A practical guide for startup employees and founders."
+        />
+        <meta
+          property="og:title"
+          content="Understanding Your Financial Statements | Startup Anthology"
+        />
+        <meta
+          property="og:description"
+          content="How Income Statements, Balance Sheets, and Cash Flow Statements connect — and what to look for in each one."
+        />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://startupanthology.com/guides/financial-statements" />
+        <meta
+          property="og:url"
+          content="https://startupanthology.com/guides/financial-statements"
+        />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://startupanthology.com/guides/financial-statements" />
+        <link
+          rel="canonical"
+          href="https://startupanthology.com/guides/financial-statements"
+        />
       </Helmet>
       <Nav />
       <main className="pt-16">
-
         {/* Header */}
         <section className="py-16 lg:py-20 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
@@ -172,19 +195,29 @@ export default function FinancialStatementsGuide() {
             <div className="flex flex-wrap items-center gap-2 mb-6">
               <span
                 className="text-xs font-medium px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+                style={{
+                  backgroundColor: `${BRAND.gold}15`,
+                  color: BRAND.gold,
+                }}
               >
                 Financial Fundamentals
               </span>
-              <span className="text-xs text-muted-foreground">7-part guide</span>
-              <span className="text-xs text-muted-foreground">~20 min read</span>
+              <span className="text-xs text-muted-foreground">
+                7-part guide
+              </span>
+              <span className="text-xs text-muted-foreground">
+                ~20 min read
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
               Understanding Your Financial Statements
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              The Income Statement, Balance Sheet, and Cash Flow Statement each answer a different question about your business. This guide explains what each one shows, how they connect, and what to look for when something looks off.
+              The Income Statement, Balance Sheet, and Cash Flow Statement each
+              answer a different question about your business. This guide
+              explains what each one shows, how they connect, and what to look
+              for when something looks off.
             </p>
           </div>
         </section>
@@ -192,11 +225,18 @@ export default function FinancialStatementsGuide() {
         {/* Table of Contents */}
         <section className="py-10 bg-secondary/30 border-b border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">In this guide</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+              In this guide
+            </p>
             <ol className="space-y-2">
-              {SECTIONS.map((s) => (
+              {SECTIONS.map(s => (
                 <li key={s.number} className="flex items-center gap-3">
-                  <span className="text-xs font-mono" style={{ color: BRAND.gold }}>{s.number}</span>
+                  <span
+                    className="text-xs font-mono"
+                    style={{ color: BRAND.gold }}
+                  >
+                    {s.number}
+                  </span>
                   <a
                     href={`#section-${s.number}`}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -219,19 +259,30 @@ export default function FinancialStatementsGuide() {
                     className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                     style={{ backgroundColor: `${BRAND.gold}15` }}
                   >
-                    <section.Icon className="h-5 w-5" style={{ color: BRAND.gold }} />
+                    <section.Icon
+                      className="h-5 w-5"
+                      style={{ color: BRAND.gold }}
+                    />
                   </div>
                   <div>
-                    <span className="text-xs font-mono font-semibold" style={{ color: BRAND.gold }}>
+                    <span
+                      className="text-xs font-mono font-semibold"
+                      style={{ color: BRAND.gold }}
+                    >
                       Part {section.number}
                     </span>
-                    <h2 className="text-xl font-bold mt-0.5">{section.title}</h2>
+                    <h2 className="text-xl font-bold mt-0.5">
+                      {section.title}
+                    </h2>
                   </div>
                 </div>
 
                 <div className="space-y-4">
                   {section.content.split("\n\n").map((para, i) => (
-                    <p key={i} className="text-base text-foreground leading-relaxed">
+                    <p
+                      key={i}
+                      className="text-base text-foreground leading-relaxed"
+                    >
                       {para}
                     </p>
                   ))}
@@ -240,10 +291,15 @@ export default function FinancialStatementsGuide() {
                     className="mt-6 p-4 rounded-lg border-l-4 bg-secondary/40"
                     style={{ borderColor: BRAND.gold }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: BRAND.gold }}>
+                    <p
+                      className="text-xs font-semibold uppercase tracking-wider mb-1"
+                      style={{ color: BRAND.gold }}
+                    >
                       Tip
                     </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{section.tip}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {section.tip}
+                    </p>
                   </div>
                 </div>
 
@@ -260,25 +316,45 @@ export default function FinancialStatementsGuide() {
           <div className="max-w-3xl mx-auto px-4">
             <h2 className="text-2xl font-bold mb-2">Quick reference</h2>
             <p className="text-muted-foreground mb-8">
-              The three statements at a glance — what each one shows and what to watch for.
+              The three statements at a glance — what each one shows and what to
+              watch for.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border/60">
-                    <th className="text-left py-3 pr-4 font-semibold text-foreground">Statement</th>
-                    <th className="text-left py-3 pr-4 font-semibold text-foreground">Answers</th>
-                    <th className="text-left py-3 pr-4 font-semibold text-foreground hidden sm:table-cell">Key lines</th>
-                    <th className="text-left py-3 font-semibold text-foreground hidden md:table-cell">Watch for</th>
+                    <th className="text-left py-3 pr-4 font-semibold text-foreground">
+                      Statement
+                    </th>
+                    <th className="text-left py-3 pr-4 font-semibold text-foreground">
+                      Answers
+                    </th>
+                    <th className="text-left py-3 pr-4 font-semibold text-foreground hidden sm:table-cell">
+                      Key lines
+                    </th>
+                    <th className="text-left py-3 font-semibold text-foreground hidden md:table-cell">
+                      Watch for
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {STATEMENT_SUMMARY.map((row, i) => (
-                    <tr key={row.statement} className={`border-b border-border/30 ${i % 2 === 0 ? "bg-background/50" : ""}`}>
-                      <td className="py-3 pr-4 font-medium text-foreground align-top">{row.statement}</td>
-                      <td className="py-3 pr-4 text-muted-foreground align-top">{row.question}</td>
-                      <td className="py-3 pr-4 text-muted-foreground align-top hidden sm:table-cell">{row.keyLines}</td>
-                      <td className="py-3 text-muted-foreground align-top hidden md:table-cell">{row.watchFor}</td>
+                    <tr
+                      key={row.statement}
+                      className={`border-b border-border/30 ${i % 2 === 0 ? "bg-background/50" : ""}`}
+                    >
+                      <td className="py-3 pr-4 font-medium text-foreground align-top">
+                        {row.statement}
+                      </td>
+                      <td className="py-3 pr-4 text-muted-foreground align-top">
+                        {row.question}
+                      </td>
+                      <td className="py-3 pr-4 text-muted-foreground align-top hidden sm:table-cell">
+                        {row.keyLines}
+                      </td>
+                      <td className="py-3 text-muted-foreground align-top hidden md:table-cell">
+                        {row.watchFor}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -290,12 +366,20 @@ export default function FinancialStatementsGuide() {
         {/* Quick Wins */}
         <section className="py-16 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4">
-            <h2 className="text-2xl font-bold mb-2">Four habits for reading statements well</h2>
-            <p className="text-muted-foreground mb-8">These apply whether you're reading your own model or reviewing a company's financials.</p>
+            <h2 className="text-2xl font-bold mb-2">
+              Four habits for reading statements well
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              These apply whether you're reading your own model or reviewing a
+              company's financials.
+            </p>
             <ul className="space-y-4">
               {QUICK_WINS.map((win, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" style={{ color: BRAND.gold }} />
+                  <CheckCircle2
+                    className="h-5 w-5 shrink-0 mt-0.5"
+                    style={{ color: BRAND.gold }}
+                  />
                   <p className="text-base text-foreground">{win}</p>
                 </li>
               ))}
@@ -310,20 +394,46 @@ export default function FinancialStatementsGuide() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Link href="/guides/getting-started">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer bg-card">
-                  <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>Getting Started</p>
-                  <h3 className="font-semibold text-sm mb-1">Getting Started with Financial Modeling</h3>
-                  <p className="text-xs text-muted-foreground">Build your first model in Horizon — step by step.</p>
-                  <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Getting Started
+                  </p>
+                  <h3 className="font-semibold text-sm mb-1">
+                    Getting Started with Financial Modeling
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Build your first model in Horizon — step by step.
+                  </p>
+                  <div
+                    className="flex items-center gap-1 mt-3 text-xs"
+                    style={{ color: BRAND.gold }}
+                  >
                     Read guide <ChevronRight className="h-3 w-3" />
                   </div>
                 </div>
               </Link>
               <Link href="/blog/understanding-forecast-logic-flow">
                 <div className="p-5 border border-border/60 rounded-xl hover:border-border transition-colors cursor-pointer bg-card">
-                  <p className="text-xs font-medium mb-1" style={{ color: BRAND.gold }}>Financial Fundamentals</p>
-                  <h3 className="font-semibold text-sm mb-1">Understanding Your Forecast's Flow: From Inputs to Net Income</h3>
-                  <p className="text-xs text-muted-foreground">How revenue, expenses, and cash connect across your Income Statement, Balance Sheet, and Cash Flow Statement.</p>
-                  <div className="flex items-center gap-1 mt-3 text-xs" style={{ color: BRAND.gold }}>
+                  <p
+                    className="text-xs font-medium mb-1"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Financial Fundamentals
+                  </p>
+                  <h3 className="font-semibold text-sm mb-1">
+                    Understanding Your Forecast's Flow: From Inputs to Net
+                    Income
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    How revenue, expenses, and cash connect across your Income
+                    Statement, Balance Sheet, and Cash Flow Statement.
+                  </p>
+                  <div
+                    className="flex items-center gap-1 mt-3 text-xs"
+                    style={{ color: BRAND.gold }}
+                  >
                     Read article <ChevronRight className="h-3 w-3" />
                   </div>
                 </div>
@@ -335,13 +445,20 @@ export default function FinancialStatementsGuide() {
         {/* CTA */}
         <section className="py-16 border-t border-border/50">
           <div className="max-w-3xl mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold mb-4">See your statements in Horizon</h2>
+            <h2 className="text-2xl font-bold mb-4">
+              See your statements in Horizon
+            </h2>
             <p className="text-muted-foreground mb-6">
-              Horizon generates all three financial statements automatically from your model inputs. Free plan available — no credit card required.
+              Horizon generates all three financial statements automatically
+              from your model inputs. Free plan available — no credit card
+              required.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a href={SIGNUP_URL("free")}>
-                <Button className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                <Button
+                  className="text-white shadow-lg"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
                   Start Building Free
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -354,7 +471,6 @@ export default function FinancialStatementsGuide() {
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>

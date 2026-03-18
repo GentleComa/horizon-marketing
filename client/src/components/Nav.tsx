@@ -6,7 +6,16 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, BookOpen, FileText, Newspaper, Layers, Sparkles } from "lucide-react";
+import {
+  Menu,
+  X,
+  ChevronDown,
+  BookOpen,
+  FileText,
+  Newspaper,
+  Layers,
+  Sparkles,
+} from "lucide-react";
 import { BRAND, LOGIN_URL, SIGNUP_URL } from "@/lib/constants";
 
 const MAIN_LINKS = [
@@ -18,11 +27,36 @@ const MAIN_LINKS = [
 ];
 
 const RESOURCES_DROPDOWN = [
-  { href: "/resources", label: "All Resources", Icon: Layers, desc: "Tools, reports, and guides" },
-  { href: "/guides", label: "Guides", Icon: BookOpen, desc: "Step-by-step modeling guides" },
-  { href: "/blog", label: "Blog", Icon: Newspaper, desc: "Articles and insights" },
-  { href: "/methodology", label: "Methodology", Icon: FileText, desc: "Our financial modeling approach" },
-  { href: "/whats-new", label: "What's New", Icon: Sparkles, desc: "Latest updates and releases" },
+  {
+    href: "/resources",
+    label: "All Resources",
+    Icon: Layers,
+    desc: "Tools, reports, and guides",
+  },
+  {
+    href: "/guides",
+    label: "Guides",
+    Icon: BookOpen,
+    desc: "Step-by-step modeling guides",
+  },
+  {
+    href: "/blog",
+    label: "Blog",
+    Icon: Newspaper,
+    desc: "Articles and insights",
+  },
+  {
+    href: "/methodology",
+    label: "Methodology",
+    Icon: FileText,
+    desc: "Our financial modeling approach",
+  },
+  {
+    href: "/whats-new",
+    label: "What's New",
+    Icon: Sparkles,
+    desc: "Latest updates and releases",
+  },
 ];
 
 export default function Nav() {
@@ -34,7 +68,10 @@ export default function Nav() {
   // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
         setResourcesOpen(false);
       }
     }
@@ -42,13 +79,21 @@ export default function Nav() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const isResourcesActive = ["/resources", "/guides", "/blog", "/methodology"].includes(location);
+  const isResourcesActive = [
+    "/resources",
+    "/guides",
+    "/blog",
+    "/methodology",
+  ].includes(location);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 no-underline shrink-0">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 no-underline shrink-0"
+        >
           <img
             src={BRAND.logoHorizontalLight}
             alt="Startup Anthology"
@@ -60,7 +105,7 @@ export default function Nav() {
 
         {/* Desktop nav */}
         <div className="hidden lg:flex items-center gap-7">
-          {MAIN_LINKS.map((link) => (
+          {MAIN_LINKS.map(link => (
             <Link
               key={link.href}
               href={link.href}
@@ -108,8 +153,12 @@ export default function Nav() {
                       <Icon className="h-4 w-4" style={{ color: BRAND.gold }} />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-foreground">{label}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{desc}</p>
+                      <p className="text-sm font-medium text-foreground">
+                        {label}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {desc}
+                      </p>
                     </div>
                   </Link>
                 ))}
@@ -126,7 +175,11 @@ export default function Nav() {
             </Button>
           </a>
           <a href={SIGNUP_URL("beta")} className="no-underline">
-            <Button size="sm" className="text-white" style={{ backgroundColor: BRAND.gold }}>
+            <Button
+              size="sm"
+              className="text-white"
+              style={{ backgroundColor: BRAND.gold }}
+            >
               Join Beta
             </Button>
           </a>
@@ -146,12 +199,14 @@ export default function Nav() {
       {open && (
         <div className="lg:hidden bg-background border-b border-border px-4 pb-4">
           <div className="flex flex-col gap-1">
-            {MAIN_LINKS.map((link) => (
+            {MAIN_LINKS.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium py-2 no-underline ${
-                  location === link.href ? "text-foreground" : "text-muted-foreground"
+                  location === link.href
+                    ? "text-foreground"
+                    : "text-muted-foreground"
                 }`}
                 onClick={() => setOpen(false)}
               >
@@ -169,7 +224,9 @@ export default function Nav() {
                   key={href}
                   href={href}
                   className={`text-sm font-medium py-2 no-underline block ${
-                    location === href ? "text-foreground" : "text-muted-foreground"
+                    location === href
+                      ? "text-foreground"
+                      : "text-muted-foreground"
                   }`}
                   onClick={() => setOpen(false)}
                 >
@@ -185,7 +242,11 @@ export default function Nav() {
                 </Button>
               </a>
               <a href={SIGNUP_URL("beta")} className="no-underline flex-1">
-                <Button size="sm" className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>
+                <Button
+                  size="sm"
+                  className="w-full text-white"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
                   Join Beta
                 </Button>
               </a>

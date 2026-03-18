@@ -12,9 +12,26 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
 import {
-  Layers, ShoppingCart, Briefcase, Store, MapPin, Building, Home as HomeIcon, Target,
-  BarChart3, Brain, Wallet, GitCompare,
-  ArrowRight, CheckCircle2, HardHat, Shield, Users, Truck, ShieldCheck, Rocket,
+  Layers,
+  ShoppingCart,
+  Briefcase,
+  Store,
+  MapPin,
+  Building,
+  Home as HomeIcon,
+  Target,
+  BarChart3,
+  Brain,
+  Wallet,
+  GitCompare,
+  ArrowRight,
+  CheckCircle2,
+  HardHat,
+  Shield,
+  Users,
+  Truck,
+  ShieldCheck,
+  Rocket,
 } from "lucide-react";
 
 const BUSINESS_TYPES = [
@@ -35,41 +52,49 @@ const CORE_FEATURES = [
   {
     Icon: BarChart3,
     title: "Custom Revenue Models",
-    description: "Configure revenue drivers that match how you actually make money — subscriptions, transactions, retainers, project fees, rental income, or any combination of revenue streams.",
+    description:
+      "Configure revenue drivers that match how you actually make money — subscriptions, transactions, retainers, project fees, rental income, or any combination of revenue streams.",
   },
   {
     Icon: Wallet,
     title: "Funding & Financing",
-    description: "Track grants, investments, and loans. Auto-calculated payment schedules flow directly into your financial statements.",
+    description:
+      "Track grants, investments, and loans. Auto-calculated payment schedules flow directly into your financial statements.",
   },
   {
     Icon: GitCompare,
     title: "Scenario Planning",
-    description: "Compare optimistic, base, and pessimistic scenarios to prepare for any outcome with confidence.",
+    description:
+      "Compare optimistic, base, and pessimistic scenarios to prepare for any outcome with confidence.",
   },
   {
     Icon: Brain,
     title: "AI-Powered Insights",
-    description: "Every plan includes an AI assistant that explains KPIs and metrics. Premium adds Forecaster Pro — a 23-tool AI agent that builds models through conversation.",
+    description:
+      "Every plan includes an AI assistant that explains KPIs and metrics. Premium adds Forecaster Pro — a 23-tool AI agent that builds models through conversation.",
   },
 ];
 
 const PAIN_BLOCKS = [
   {
     problem: "You're spending hours fixing broken formulas.",
-    solution: "Horizon handles every formula, cross-reference, and financial statement linkage automatically.",
+    solution:
+      "Horizon handles every formula, cross-reference, and financial statement linkage automatically.",
   },
   {
     problem: "Your forecast is out of date the moment you finish it.",
-    solution: "Change one assumption and every metric, chart, and statement updates in real time.",
+    solution:
+      "Change one assumption and every metric, chart, and statement updates in real time.",
   },
   {
     problem: "You need a financial model but not a finance degree.",
-    solution: "Choose your business type, answer a few questions, and get a complete forecast in minutes.",
+    solution:
+      "Choose your business type, answer a few questions, and get a complete forecast in minutes.",
   },
   {
     problem: "You can't get a clear answer on runway or burn rate.",
-    solution: "Horizon calculates the numbers that matter and shows them on a single dashboard — no digging required.",
+    solution:
+      "Horizon calculates the numbers that matter and shows them on a single dashboard — no digging required.",
   },
 ];
 
@@ -82,25 +107,72 @@ const MODEL_TABS: { key: Tab; label: string }[] = [
   { key: "specialty", label: "Specialty" },
 ];
 
-const MODEL_CONTENT: Record<Tab, { title: string; desc: string; best: string }[]> = {
+const MODEL_CONTENT: Record<
+  Tab,
+  { title: string; desc: string; best: string }[]
+> = {
   digital: [
-    { title: "SaaS", desc: "Subscription-based revenue with MRR, ARR, churn, and customer acquisition metrics. Built for recurring revenue businesses.", best: "Software companies, apps, subscription platforms" },
-    { title: "E-Commerce", desc: "Transaction-based revenue with order value, purchase frequency, and seasonal adjustments for product-based businesses.", best: "Online stores, DTC brands, product businesses, retail operators" },
-    { title: "Marketplace", desc: "GMV-based revenue with take rates, buyer-seller dynamics, and network effects modeling for two-sided platforms.", best: "Two-sided platforms, peer-to-peer, gig economy, booking platforms" },
+    {
+      title: "SaaS",
+      desc: "Subscription-based revenue with MRR, ARR, churn, and customer acquisition metrics. Built for recurring revenue businesses.",
+      best: "Software companies, apps, subscription platforms",
+    },
+    {
+      title: "E-Commerce",
+      desc: "Transaction-based revenue with order value, purchase frequency, and seasonal adjustments for product-based businesses.",
+      best: "Online stores, DTC brands, product businesses, retail operators",
+    },
+    {
+      title: "Marketplace",
+      desc: "GMV-based revenue with take rates, buyer-seller dynamics, and network effects modeling for two-sided platforms.",
+      best: "Two-sided platforms, peer-to-peer, gig economy, booking platforms",
+    },
   ],
   services: [
-    { title: "Professional Services", desc: "Retainer and project-based revenue modeling with utilization rates and billing structures for service businesses.", best: "Consulting firms, agencies, freelancers, law firms" },
-    { title: "Hybrid & Custom", desc: "Combine multiple revenue streams or build a completely custom model for any business structure.", best: "Unique business models, multi-revenue companies" },
+    {
+      title: "Professional Services",
+      desc: "Retainer and project-based revenue modeling with utilization rates and billing structures for service businesses.",
+      best: "Consulting firms, agencies, freelancers, law firms",
+    },
+    {
+      title: "Hybrid & Custom",
+      desc: "Combine multiple revenue streams or build a completely custom model for any business structure.",
+      best: "Unique business models, multi-revenue companies",
+    },
   ],
   property: [
-    { title: "Land Development", desc: "Project-based lot sale modeling with entitlement timelines, absorption rates, and development phase tracking.", best: "Land developers, subdivision projects, lot sales" },
-    { title: "Real Estate", desc: "Rental unit modeling with vacancy rates, lease-up periods, rent escalation, and property management costs.", best: "Rental properties, commercial real estate, REITs" },
-    { title: "Homestead Development", desc: "Phased construction with memberships, events, and multi-stream revenue modeling for mixed-use developments.", best: "Homestead communities, mixed-use developments" },
+    {
+      title: "Land Development",
+      desc: "Project-based lot sale modeling with entitlement timelines, absorption rates, and development phase tracking.",
+      best: "Land developers, subdivision projects, lot sales",
+    },
+    {
+      title: "Real Estate",
+      desc: "Rental unit modeling with vacancy rates, lease-up periods, rent escalation, and property management costs.",
+      best: "Rental properties, commercial real estate, REITs",
+    },
+    {
+      title: "Homestead Development",
+      desc: "Phased construction with memberships, events, and multi-stream revenue modeling for mixed-use developments.",
+      best: "Homestead communities, mixed-use developments",
+    },
   ],
   specialty: [
-    { title: "Contractor", desc: "Job-based revenue modeling with bid pipeline tracking, win rates, and job costing for materials, labor, and overhead.", best: "General contractors, construction companies, subcontractors" },
-    { title: "Equipment Leasing", desc: "Fleet-based revenue modeling with fleet utilization, lease terms, maintenance costs, and depreciation tracking.", best: "Equipment rental companies, fleet operators, leasing firms" },
-    { title: "Insurance Broker", desc: "Commission-based revenue modeling with policy renewals, carrier bonuses, and multi-line portfolio management.", best: "Insurance brokers, agencies, independent agents" },
+    {
+      title: "Contractor",
+      desc: "Job-based revenue modeling with bid pipeline tracking, win rates, and job costing for materials, labor, and overhead.",
+      best: "General contractors, construction companies, subcontractors",
+    },
+    {
+      title: "Equipment Leasing",
+      desc: "Fleet-based revenue modeling with fleet utilization, lease terms, maintenance costs, and depreciation tracking.",
+      best: "Equipment rental companies, fleet operators, leasing firms",
+    },
+    {
+      title: "Insurance Broker",
+      desc: "Commission-based revenue modeling with policy renewals, carrier bonuses, and multi-line portfolio management.",
+      best: "Insurance brokers, agencies, independent agents",
+    },
   ],
 };
 
@@ -115,13 +187,27 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <Nav />
       <main className="pt-16">
-
         {/* ─── BETA BANNER (TOP) ─── */}
-        <div className="border-b border-border/50" style={{ backgroundColor: `${BRAND.gold}10` }}>
+        <div
+          className="border-b border-border/50"
+          style={{ backgroundColor: `${BRAND.gold}10` }}
+        >
           <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-center gap-3 text-sm">
-            <span className="font-semibold px-2 py-0.5 rounded-full text-xs text-white" style={{ backgroundColor: BRAND.gold }}>Beta</span>
-            <span className="text-foreground">Horizon is now in beta — 75% off regular pricing. 100 spots available.</span>
-            <a href={SIGNUP_URL("beta")} className="font-medium no-underline hover:underline" style={{ color: BRAND.gold }}>
+            <span
+              className="font-semibold px-2 py-0.5 rounded-full text-xs text-white"
+              style={{ backgroundColor: BRAND.gold }}
+            >
+              Beta
+            </span>
+            <span className="text-foreground">
+              Horizon is now in beta — 75% off regular pricing. 100 spots
+              available.
+            </span>
+            <a
+              href={SIGNUP_URL("beta")}
+              className="font-medium no-underline hover:underline"
+              style={{ color: BRAND.gold }}
+            >
               Join Beta <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -132,25 +218,42 @@ export default function Home() {
           <div className="relative max-w-6xl mx-auto px-4">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
               <div className="space-y-8">
-                <p className="text-sm font-medium uppercase tracking-wider" style={{ color: BRAND.gold }}>
+                <p
+                  className="text-sm font-medium uppercase tracking-wider"
+                  style={{ color: BRAND.gold }}
+                >
                   Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Financial Modeling,<br />
-                  <span style={{ color: BRAND.gold }}>without the spreadsheets.</span>
+                  Financial Modeling,
+                  <br />
+                  <span style={{ color: BRAND.gold }}>
+                    without the spreadsheets.
+                  </span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Horizon is the financial modeling tool for people who'd rather run their business than wrestle with formulas. Get clear forecasts, actionable KPIs, and professional financial statements — without the spreadsheet headache.
+                  Horizon is the financial modeling tool for people who'd rather
+                  run their business than wrestle with formulas. Get clear
+                  forecasts, actionable KPIs, and professional financial
+                  statements — without the spreadsheet headache.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={SIGNUP_URL("beta")}>
-                    <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                    <Button
+                      size="lg"
+                      className="text-white shadow-lg"
+                      style={{ backgroundColor: BRAND.gold }}
+                    >
                       Join Beta
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
                   <Link href="/demo">
-                    <Button size="lg" variant="outline" className="border-border bg-background/50 backdrop-blur-sm">
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="border-border bg-background/50 backdrop-blur-sm"
+                    >
                       See Live Demo
                     </Button>
                   </Link>
@@ -183,14 +286,24 @@ export default function Home() {
         </section>
 
         {/* ─── BETA CTA STRIP ─── */}
-        <section className="py-6" style={{ backgroundColor: `${BRAND.gold}08` }}>
+        <section
+          className="py-6"
+          style={{ backgroundColor: `${BRAND.gold}08` }}
+        >
           <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
             <div>
-              <p className="text-base font-semibold text-foreground">Join the Horizon Beta</p>
-              <p className="text-sm text-muted-foreground">75% off regular pricing. Free plan available. Limited spots.</p>
+              <p className="text-base font-semibold text-foreground">
+                Join the Horizon Beta
+              </p>
+              <p className="text-sm text-muted-foreground">
+                75% off regular pricing. Free plan available. Limited spots.
+              </p>
             </div>
             <a href={SIGNUP_URL("beta")} className="shrink-0">
-              <Button className="text-white" style={{ backgroundColor: BRAND.gold }}>
+              <Button
+                className="text-white"
+                style={{ backgroundColor: BRAND.gold }}
+              >
                 Join Beta
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
@@ -212,14 +325,19 @@ export default function Home() {
                 decoding="async"
               />
             </div>
-            <p className="text-center text-sm text-muted-foreground mb-4 font-medium">Built for every business type</p>
+            <p className="text-center text-sm text-muted-foreground mb-4 font-medium">
+              Built for every business type
+            </p>
             <div className="flex flex-wrap justify-center gap-3">
               {BUSINESS_TYPES.map(({ label, Icon }) => (
                 <div
                   key={label}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border/60 bg-card text-sm font-medium text-card-foreground shadow-sm"
                 >
-                  <Icon className="h-4 w-4 shrink-0" style={{ color: BRAND.gold }} />
+                  <Icon
+                    className="h-4 w-4 shrink-0"
+                    style={{ color: BRAND.gold }}
+                  />
                   <span>{label}</span>
                 </div>
               ))}
@@ -235,14 +353,20 @@ export default function Home() {
                 Your job isn't building spreadsheets.
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Horizon handles the financial modeling so you can focus on running your business.
+                Horizon handles the financial modeling so you can focus on
+                running your business.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
               {PAIN_BLOCKS.map((o, i) => (
-                <div key={i} className="bg-card rounded-xl p-6 border border-border/60 shadow-sm">
+                <div
+                  key={i}
+                  className="bg-card rounded-xl p-6 border border-border/60 shadow-sm"
+                >
                   <p className="text-sm font-medium text-destructive/80 mb-3 flex items-start gap-2">
-                    <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-destructive/10 flex items-center justify-center text-xs text-destructive">✕</span>
+                    <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-destructive/10 flex items-center justify-center text-xs text-destructive">
+                      ✕
+                    </span>
                     {o.problem}
                   </p>
                   <p className="text-sm text-foreground flex items-start gap-2">
@@ -263,20 +387,27 @@ export default function Home() {
                 Your Financial Dashboard, Not a Spreadsheet
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                See the numbers that matter at a glance — revenue, margins, cash runway, break-even, and more — all in one customizable dashboard built for decision-making.
+                See the numbers that matter at a glance — revenue, margins, cash
+                runway, break-even, and more — all in one customizable dashboard
+                built for decision-making.
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {CORE_FEATURES.map((f) => (
+              {CORE_FEATURES.map(f => (
                 <Card
                   key={f.title}
                   className="p-6 space-y-4 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300"
                 >
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${BRAND.gold}12` }}>
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: `${BRAND.gold}12` }}
+                  >
                     <f.Icon className="h-6 w-6" style={{ color: BRAND.gold }} />
                   </div>
                   <h3 className="text-lg font-semibold font-sans">{f.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{f.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {f.description}
+                  </p>
                 </Card>
               ))}
             </div>
@@ -299,21 +430,50 @@ export default function Home() {
                 If you need a financial model, Horizon is for you.
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                You don't need to be a finance expert. You just need to know your business.
+                You don't need to be a finance expert. You just need to know
+                your business.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                { title: "Business Owners", desc: "Get a clear picture of revenue, expenses, and runway without hiring a CFO or learning Excel." },
-                { title: "Founders & Operators", desc: "Model growth, plan fundraising, and answer investor questions with confidence." },
-                { title: "Contractors & Builders", desc: "Track job pipeline, costs, and cash flow across multiple projects without a custom spreadsheet." },
-                { title: "Real Estate Investors", desc: "Model rental income, vacancy rates, debt service, and property-level returns in one place." },
-                { title: "Land Developers", desc: "Forecast lot sales, absorption rates, and development phases with purpose-built inputs." },
-                { title: "Pre-Revenue Teams", desc: "Model runway and burn rate before you've earned your first dollar. Know how long you have." },
-              ].map((item) => (
-                <div key={item.title} className="p-5 rounded-xl border border-border/60 bg-card">
-                  <h4 className="font-semibold font-sans mb-2" style={{ color: BRAND.gold }}>{item.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                {
+                  title: "Business Owners",
+                  desc: "Get a clear picture of revenue, expenses, and runway without hiring a CFO or learning Excel.",
+                },
+                {
+                  title: "Founders & Operators",
+                  desc: "Model growth, plan fundraising, and answer investor questions with confidence.",
+                },
+                {
+                  title: "Contractors & Builders",
+                  desc: "Track job pipeline, costs, and cash flow across multiple projects without a custom spreadsheet.",
+                },
+                {
+                  title: "Real Estate Investors",
+                  desc: "Model rental income, vacancy rates, debt service, and property-level returns in one place.",
+                },
+                {
+                  title: "Land Developers",
+                  desc: "Forecast lot sales, absorption rates, and development phases with purpose-built inputs.",
+                },
+                {
+                  title: "Pre-Revenue Teams",
+                  desc: "Model runway and burn rate before you've earned your first dollar. Know how long you have.",
+                },
+              ].map(item => (
+                <div
+                  key={item.title}
+                  className="p-5 rounded-xl border border-border/60 bg-card"
+                >
+                  <h4
+                    className="font-semibold font-sans mb-2"
+                    style={{ color: BRAND.gold }}
+                  >
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -328,12 +488,14 @@ export default function Home() {
                 Find the Right Model for Your Business
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Eleven business types organized by category. Each comes with tailored revenue drivers, industry-specific KPIs, and smart defaults to get you started fast.
+                Eleven business types organized by category. Each comes with
+                tailored revenue drivers, industry-specific KPIs, and smart
+                defaults to get you started fast.
               </p>
             </div>
 
             <div className="flex justify-center gap-2 mb-10">
-              {MODEL_TABS.map((t) => (
+              {MODEL_TABS.map(t => (
                 <button
                   key={t.key}
                   onClick={() => setActiveTab(t.key)}
@@ -342,7 +504,11 @@ export default function Home() {
                       ? "text-white shadow-md"
                       : "bg-card text-muted-foreground border border-border/60 hover:text-foreground hover:border-border"
                   }`}
-                  style={activeTab === t.key ? { backgroundColor: BRAND.gold } : undefined}
+                  style={
+                    activeTab === t.key
+                      ? { backgroundColor: BRAND.gold }
+                      : undefined
+                  }
                 >
                   {t.label}
                 </button>
@@ -350,11 +516,18 @@ export default function Home() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {MODEL_CONTENT[activeTab].map((m) => (
-                <Card key={m.title} className="p-6 space-y-4 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow">
+              {MODEL_CONTENT[activeTab].map(m => (
+                <Card
+                  key={m.title}
+                  className="p-6 space-y-4 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow"
+                >
                   <h3 className="text-xl font-semibold font-sans">{m.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p>
-                  <p className="text-xs text-muted-foreground/70 italic">Best for: {m.best}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {m.desc}
+                  </p>
+                  <p className="text-xs text-muted-foreground/70 italic">
+                    Best for: {m.best}
+                  </p>
                 </Card>
               ))}
             </div>
@@ -369,7 +542,8 @@ export default function Home() {
                 Simple, Transparent Pricing
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-                Start free and upgrade when you're ready. No surprises, no hidden fees.
+                Start free and upgrade when you're ready. No surprises, no
+                hidden fees.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-3 max-w-4xl mx-auto">
@@ -380,9 +554,18 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$0</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Try it with one model. No card required.</p>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Try it with one model. No card required.
+                </p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["1 financial model", "All 11 business types", "Full financial statements", "All KPIs and metrics", "Scenario planning", "PDF, Excel, and CSV export"].map((f) => (
+                  {[
+                    "1 financial model",
+                    "All 11 business types",
+                    "Full financial statements",
+                    "All KPIs and metrics",
+                    "Scenario planning",
+                    "PDF, Excel, and CSV export",
+                  ].map(f => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
@@ -390,12 +573,17 @@ export default function Home() {
                   ))}
                 </ul>
                 <a href={SIGNUP_URL("free")}>
-                  <Button variant="outline" className="w-full border-border">Join Beta — Free</Button>
+                  <Button variant="outline" className="w-full border-border">
+                    Join Beta — Free
+                  </Button>
                 </a>
               </Card>
 
               {/* Pro */}
-              <Card className="p-6 bg-card border-2 shadow-lg relative" style={{ borderColor: BRAND.gold }}>
+              <Card
+                className="p-6 bg-card border-2 shadow-lg relative"
+                style={{ borderColor: BRAND.gold }}
+              >
                 <div
                   className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 text-white text-xs font-medium rounded-full"
                   style={{ backgroundColor: BRAND.gold }}
@@ -407,9 +595,18 @@ export default function Home() {
                   <span className="text-3xl font-bold font-sans">$25</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Unlimited models. Enhanced scenario planning.</p>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Unlimited models. Enhanced scenario planning.
+                </p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["Everything in Free", "Unlimited financial models", "What-If simulations", "Scenario snapshots", "Priority support", "Ad-free experience"].map((f) => (
+                  {[
+                    "Everything in Free",
+                    "Unlimited financial models",
+                    "What-If simulations",
+                    "Scenario snapshots",
+                    "Priority support",
+                    "Ad-free experience",
+                  ].map(f => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
@@ -417,20 +614,35 @@ export default function Home() {
                   ))}
                 </ul>
                 <a href={SIGNUP_URL("pro")}>
-                  <Button className="w-full text-white" style={{ backgroundColor: BRAND.gold }}>Join Beta — Pro</Button>
+                  <Button
+                    className="w-full text-white"
+                    style={{ backgroundColor: BRAND.gold }}
+                  >
+                    Join Beta — Pro
+                  </Button>
                 </a>
               </Card>
 
               {/* Premium */}
               <Card className="p-6 bg-card border-border/60 shadow-sm">
-                <h3 className="text-xl font-semibold font-sans mb-1">Premium</h3>
+                <h3 className="text-xl font-semibold font-sans mb-1">
+                  Premium
+                </h3>
                 <div className="flex items-baseline gap-1 mb-4">
                   <span className="text-3xl font-bold font-sans">$50</span>
                   <span className="text-sm text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground mb-6">Forecaster Pro AI agent included.</p>
+                <p className="text-sm text-muted-foreground mb-6">
+                  Forecaster Pro AI agent included.
+                </p>
                 <ul className="space-y-2.5 text-sm mb-6">
-                  {["Everything in Pro", "Forecaster Pro — 23-tool AI agent", "Deep financial analysis", "P&L import analysis", "AI health scores & risk flags"].map((f) => (
+                  {[
+                    "Everything in Pro",
+                    "Forecaster Pro — 23-tool AI agent",
+                    "Deep financial analysis",
+                    "P&L import analysis",
+                    "AI health scores & risk flags",
+                  ].map(f => (
                     <li key={f} className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-green-600 shrink-0 mt-0.5" />
                       <span>{f}</span>
@@ -438,13 +650,18 @@ export default function Home() {
                   ))}
                 </ul>
                 <a href={SIGNUP_URL("premium")}>
-                  <Button variant="outline" className="w-full border-border">Join Beta — Premium</Button>
+                  <Button variant="outline" className="w-full border-border">
+                    Join Beta — Premium
+                  </Button>
                 </a>
               </Card>
             </div>
             <div className="text-center mt-8">
               <Link href="/pricing">
-                <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   View full pricing details
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -456,7 +673,13 @@ export default function Home() {
         {/* ─── FINAL CTA ─── */}
         <section className="relative py-24 overflow-hidden">
           <div className="absolute inset-0">
-            <img src={IMAGES.ctaBackground} alt="Abstract background pattern" className="w-full h-full object-cover opacity-40" loading="lazy" decoding="async" />
+            <img
+              src={IMAGES.ctaBackground}
+              alt="Abstract background pattern"
+              className="w-full h-full object-cover opacity-40"
+              loading="lazy"
+              decoding="async"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/50" />
           </div>
           <div className="relative max-w-3xl mx-auto px-4 text-center">
@@ -475,24 +698,32 @@ export default function Home() {
               Stop guessing. Start modeling.
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-              Get a complete financial forecast in minutes — no formulas, no version control, no spreadsheet skills required.
+              Get a complete financial forecast in minutes — no formulas, no
+              version control, no spreadsheet skills required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={SIGNUP_URL("beta")}>
-                <Button size="lg" className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+                <Button
+                  size="lg"
+                  className="text-white shadow-lg"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
                   Join Beta
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </a>
               <Link href="/demo">
-                <Button size="lg" variant="outline" className="border-border bg-background/50 backdrop-blur-sm">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-border bg-background/50 backdrop-blur-sm"
+                >
                   See Live Demo
                 </Button>
               </Link>
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>

@@ -20,29 +20,74 @@ type LeadResult = {
 
 // High-value email domains (enterprise/corporate)
 const HIGH_VALUE_DOMAINS = [
-  "google.com", "microsoft.com", "apple.com", "amazon.com", "meta.com",
-  "salesforce.com", "oracle.com", "ibm.com", "adobe.com", "stripe.com",
-  "shopify.com", "hubspot.com", "slack.com", "zoom.us", "atlassian.com",
+  "google.com",
+  "microsoft.com",
+  "apple.com",
+  "amazon.com",
+  "meta.com",
+  "salesforce.com",
+  "oracle.com",
+  "ibm.com",
+  "adobe.com",
+  "stripe.com",
+  "shopify.com",
+  "hubspot.com",
+  "slack.com",
+  "zoom.us",
+  "atlassian.com",
 ];
 
 // Low-value / free email domains
 const FREE_EMAIL_DOMAINS = [
-  "gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "aol.com",
-  "icloud.com", "protonmail.com", "mail.com", "yandex.com", "zoho.com",
+  "gmail.com",
+  "yahoo.com",
+  "hotmail.com",
+  "outlook.com",
+  "aol.com",
+  "icloud.com",
+  "protonmail.com",
+  "mail.com",
+  "yandex.com",
+  "zoho.com",
 ];
 
 // High-intent keywords in message
 const HIGH_INTENT_KEYWORDS = [
-  "demo", "pricing", "enterprise", "team", "budget", "purchase",
-  "buy", "subscribe", "upgrade", "contract", "proposal", "quote",
-  "implement", "integrate", "deploy", "timeline", "onboard",
+  "demo",
+  "pricing",
+  "enterprise",
+  "team",
+  "budget",
+  "purchase",
+  "buy",
+  "subscribe",
+  "upgrade",
+  "contract",
+  "proposal",
+  "quote",
+  "implement",
+  "integrate",
+  "deploy",
+  "timeline",
+  "onboard",
 ];
 
 // Medium-intent keywords
 const MEDIUM_INTENT_KEYWORDS = [
-  "interested", "learn more", "features", "compare", "trial",
-  "evaluate", "consider", "explore", "looking for", "need",
-  "solution", "tool", "platform", "software",
+  "interested",
+  "learn more",
+  "features",
+  "compare",
+  "trial",
+  "evaluate",
+  "consider",
+  "explore",
+  "looking for",
+  "need",
+  "solution",
+  "tool",
+  "platform",
+  "software",
 ];
 
 // Topic priority weights
@@ -96,19 +141,27 @@ export function scoreContact(input: LeadInput): LeadResult {
   const messageLower = input.message.toLowerCase();
 
   // High-intent keywords
-  const highIntentMatches = HIGH_INTENT_KEYWORDS.filter(kw => messageLower.includes(kw));
+  const highIntentMatches = HIGH_INTENT_KEYWORDS.filter(kw =>
+    messageLower.includes(kw)
+  );
   if (highIntentMatches.length > 0) {
     const keywordScore = Math.min(highIntentMatches.length * 5, 20);
     score += keywordScore;
-    signals.push(`High-intent keywords: ${highIntentMatches.slice(0, 3).join(", ")}`);
+    signals.push(
+      `High-intent keywords: ${highIntentMatches.slice(0, 3).join(", ")}`
+    );
   }
 
   // Medium-intent keywords
-  const mediumIntentMatches = MEDIUM_INTENT_KEYWORDS.filter(kw => messageLower.includes(kw));
+  const mediumIntentMatches = MEDIUM_INTENT_KEYWORDS.filter(kw =>
+    messageLower.includes(kw)
+  );
   if (mediumIntentMatches.length > 0 && highIntentMatches.length === 0) {
     const keywordScore = Math.min(mediumIntentMatches.length * 3, 10);
     score += keywordScore;
-    signals.push(`Interest keywords: ${mediumIntentMatches.slice(0, 3).join(", ")}`);
+    signals.push(
+      `Interest keywords: ${mediumIntentMatches.slice(0, 3).join(", ")}`
+    );
   }
 
   // 6. Message length/quality (0-10)
@@ -144,7 +197,10 @@ export function scoreContact(input: LeadInput): LeadResult {
 /**
  * Generate auto-reply content based on topic
  */
-export function getAutoReplyContent(topic: string, name: string): { subject: string; body: string } {
+export function getAutoReplyContent(
+  topic: string,
+  name: string
+): { subject: string; body: string } {
   const firstName = name.split(" ")[0] || "there";
 
   const replies: Record<string, { subject: string; body: string }> = {

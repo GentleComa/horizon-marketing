@@ -35,74 +35,67 @@ async function startServer() {
   const server = createServer(app);
 
   // Trust proxy - required for rate limiting behind reverse proxy
-  app.set('trust proxy', 1);
+  app.set("trust proxy", 1);
 
   // Security headers with Helmet
-  app.use(helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          "https://formspree.io",
-          "https://fonts.googleapis.com",
-          "https://js.hcaptcha.com",
-          "https://*.hcaptcha.com",
-        ],
-        styleSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          "https://fonts.googleapis.com",
-          "https://hcaptcha.com",
-          "https://*.hcaptcha.com",
-        ],
-        fontSrc: [
-          "'self'",
-          "https://fonts.gstatic.com",
-        ],
-        imgSrc: [
-          "'self'",
-          "data:",
-          "https:",
-        ],
-        connectSrc: [
-          "'self'",
-          "https://formspree.io",
-          "https://hcaptcha.com",
-          "https://*.hcaptcha.com",
-          process.env.NODE_ENV === 'development' ? 'ws://localhost:*' : '',
-          process.env.NODE_ENV === 'development' ? 'ws://*:*' : '',
-        ].filter(Boolean),
-        frameSrc: [
-          "https://hcaptcha.com",
-          "https://*.hcaptcha.com",
-        ],
-        objectSrc: ["'none'"],
-        upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null,
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: [
+            "'self'",
+            "'unsafe-inline'",
+            "https://formspree.io",
+            "https://fonts.googleapis.com",
+            "https://js.hcaptcha.com",
+            "https://*.hcaptcha.com",
+          ],
+          styleSrc: [
+            "'self'",
+            "'unsafe-inline'",
+            "https://fonts.googleapis.com",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+          ],
+          fontSrc: ["'self'", "https://fonts.gstatic.com"],
+          imgSrc: ["'self'", "data:", "https:"],
+          connectSrc: [
+            "'self'",
+            "https://formspree.io",
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+            process.env.NODE_ENV === "development" ? "ws://localhost:*" : "",
+            process.env.NODE_ENV === "development" ? "ws://*:*" : "",
+          ].filter(Boolean),
+          frameSrc: ["https://hcaptcha.com", "https://*.hcaptcha.com"],
+          objectSrc: ["'none'"],
+          upgradeInsecureRequests:
+            process.env.NODE_ENV === "production" ? [] : null,
+        },
       },
-    },
-    hsts: {
-      maxAge: 31536000,
-      includeSubDomains: true,
-      preload: true,
-    },
-    frameguard: {
-      action: 'deny',
-    },
-    xssFilter: true,
-    noSniff: true,
-    referrerPolicy: {
-      policy: 'strict-origin-when-cross-origin',
-    },
-  }));
+      hsts: {
+        maxAge: 31536000,
+        includeSubDomains: true,
+        preload: true,
+      },
+      frameguard: {
+        action: "deny",
+      },
+      xssFilter: true,
+      noSniff: true,
+      referrerPolicy: {
+        policy: "strict-origin-when-cross-origin",
+      },
+    })
+  );
 
   // Body parser
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ limit: "1mb", extended: true }));
 
   // Auth routes with rate limiting
-  app.use('/api/auth', authLimiter);
+  app.use("/api/auth", authLimiter);
   registerAuthRoutes(app);
 
   // RSS feed

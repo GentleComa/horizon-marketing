@@ -6,14 +6,33 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Pencil, Trash2, Eye, EyeOff, X, Check, Loader2, Newspaper } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Eye,
+  EyeOff,
+  X,
+  Check,
+  Loader2,
+  Newspaper,
+} from "lucide-react";
 import { toast } from "sonner";
 
 type EntryType = "new" | "improved" | "fix";
 
-const TYPE_COLORS: Record<EntryType, { bg: string; text: string; label: string }> = {
+const TYPE_COLORS: Record<
+  EntryType,
+  { bg: string; text: string; label: string }
+> = {
   new: { bg: "#bb935b18", text: "#bb935b", label: "New" },
   improved: { bg: "#3b82f618", text: "#3b82f6", label: "Improved" },
   fix: { bg: "#22c55e18", text: "#22c55e", label: "Fix" },
@@ -55,7 +74,7 @@ export default function ChangelogManager() {
       setForm(EMPTY_FORM);
       toast.success("Changelog entry added successfully.");
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const updateMutation = trpc.changelog.update.useMutation({
@@ -66,7 +85,7 @@ export default function ChangelogManager() {
       setForm(EMPTY_FORM);
       toast.success("Changelog entry saved.");
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const deleteMutation = trpc.changelog.delete.useMutation({
@@ -76,10 +95,10 @@ export default function ChangelogManager() {
       setDeletingId(null);
       toast.success("Changelog entry removed.");
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
-  function handleEdit(entry: typeof entries[0]) {
+  function handleEdit(entry: (typeof entries)[0]) {
     setEditingId(entry.id);
     setForm({
       version: entry.version,
@@ -110,7 +129,7 @@ export default function ChangelogManager() {
     setForm(EMPTY_FORM);
   }
 
-  function togglePublish(entry: typeof entries[0]) {
+  function togglePublish(entry: (typeof entries)[0]) {
     updateMutation.mutate({ id: entry.id, published: !entry.published });
   }
 
@@ -133,12 +152,18 @@ export default function ChangelogManager() {
             <Newspaper className="h-6 w-6" style={{ color: BRAND.gold }} />
             <div>
               <h1 className="text-2xl font-bold">Changelog Manager</h1>
-              <p className="text-sm text-muted-foreground">Manage entries for the What's New page</p>
+              <p className="text-sm text-muted-foreground">
+                Manage entries for the What's New page
+              </p>
             </div>
           </div>
           {!showForm && editingId === null && (
             <Button
-              onClick={() => { setShowForm(true); setEditingId(null); setForm(EMPTY_FORM); }}
+              onClick={() => {
+                setShowForm(true);
+                setEditingId(null);
+                setForm(EMPTY_FORM);
+              }}
               className="text-white"
               style={{ backgroundColor: BRAND.gold }}
             >
@@ -160,7 +185,7 @@ export default function ChangelogManager() {
                 <Input
                   placeholder="e.g. v2.0"
                   value={form.version}
-                  onChange={(e) => setForm({ ...form, version: e.target.value })}
+                  onChange={e => setForm({ ...form, version: e.target.value })}
                 />
               </div>
               <div className="space-y-1">
@@ -168,20 +193,27 @@ export default function ChangelogManager() {
                 <Input
                   placeholder="e.g. March 1, 2026"
                   value={form.date}
-                  onChange={(e) => setForm({ ...form, date: e.target.value })}
+                  onChange={e => setForm({ ...form, date: e.target.value })}
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <label className="text-sm font-medium">Title / Headline *</label>
+                <label className="text-sm font-medium">
+                  Title / Headline *
+                </label>
                 <Input
                   placeholder="e.g. Contractor model and blog launch"
                   value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  onChange={e => setForm({ ...form, title: e.target.value })}
                 />
               </div>
               <div className="space-y-1">
                 <label className="text-sm font-medium">Type *</label>
-                <Select value={form.type} onValueChange={(v) => setForm({ ...form, type: v as EntryType })}>
+                <Select
+                  value={form.type}
+                  onValueChange={v =>
+                    setForm({ ...form, type: v as EntryType })
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -196,7 +228,9 @@ export default function ChangelogManager() {
                 <label className="text-sm font-medium">Status</label>
                 <Select
                   value={form.published ? "published" : "draft"}
-                  onValueChange={(v) => setForm({ ...form, published: v === "published" })}
+                  onValueChange={v =>
+                    setForm({ ...form, published: v === "published" })
+                  }
                 >
                   <SelectTrigger>
                     <SelectValue />
@@ -212,17 +246,32 @@ export default function ChangelogManager() {
                 <Textarea
                   placeholder="Describe what changed in plain language..."
                   value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  onChange={e =>
+                    setForm({ ...form, description: e.target.value })
+                  }
                   rows={3}
                 />
               </div>
             </div>
             <div className="flex gap-3 mt-4">
-              <Button onClick={handleSubmit} disabled={isSaving} className="text-white" style={{ backgroundColor: BRAND.gold }}>
-                {isSaving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Check className="h-4 w-4 mr-2" />}
+              <Button
+                onClick={handleSubmit}
+                disabled={isSaving}
+                className="text-white"
+                style={{ backgroundColor: BRAND.gold }}
+              >
+                {isSaving ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <Check className="h-4 w-4 mr-2" />
+                )}
                 {editingId !== null ? "Save Changes" : "Create Entry"}
               </Button>
-              <Button variant="outline" onClick={handleCancel} disabled={isSaving}>
+              <Button
+                variant="outline"
+                onClick={handleCancel}
+                disabled={isSaving}
+              >
                 <X className="h-4 w-4 mr-2" />
                 Cancel
               </Button>
@@ -233,33 +282,45 @@ export default function ChangelogManager() {
         {/* Entries List */}
         {isLoading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 animate-spin" style={{ color: BRAND.gold }} />
+            <Loader2
+              className="h-8 w-8 animate-spin"
+              style={{ color: BRAND.gold }}
+            />
           </div>
         ) : entries.length === 0 ? (
           <Card className="p-12 text-center border-border/60">
             <Newspaper className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
             <p className="text-muted-foreground">No changelog entries yet.</p>
-            <p className="text-sm text-muted-foreground mt-1">Click "New Entry" to add the first one.</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              Click "New Entry" to add the first one.
+            </p>
           </Card>
         ) : (
           <div className="space-y-8">
-            {versions.map((version) => (
+            {versions.map(version => (
               <div key={version}>
                 <div className="flex items-center gap-3 mb-3">
                   <span
                     className="text-sm font-mono font-semibold px-2 py-0.5 rounded"
-                    style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
+                    style={{
+                      backgroundColor: `${BRAND.gold}15`,
+                      color: BRAND.gold,
+                    }}
                   >
                     {version}
                   </span>
-                  <span className="text-sm text-muted-foreground">{grouped[version][0]?.date}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {grouped[version][0]?.date}
+                  </span>
                   <span className="text-xs text-muted-foreground">
-                    {grouped[version].length} {grouped[version].length === 1 ? "entry" : "entries"}
+                    {grouped[version].length}{" "}
+                    {grouped[version].length === 1 ? "entry" : "entries"}
                   </span>
                 </div>
                 <div className="space-y-2">
-                  {grouped[version].map((entry) => {
-                    const cfg = TYPE_COLORS[entry.type as EntryType] ?? TYPE_COLORS.new;
+                  {grouped[version].map(entry => {
+                    const cfg =
+                      TYPE_COLORS[entry.type as EntryType] ?? TYPE_COLORS.new;
                     const isEditing = editingId === entry.id;
                     return (
                       <Card
@@ -273,10 +334,17 @@ export default function ChangelogManager() {
                           >
                             {cfg.label}
                           </span>
-                          <p className="text-sm flex-1 leading-relaxed">{entry.description}</p>
+                          <p className="text-sm flex-1 leading-relaxed">
+                            {entry.description}
+                          </p>
                           <div className="flex items-center gap-1 shrink-0">
                             {!entry.published && (
-                              <Badge variant="outline" className="text-xs text-muted-foreground">Draft</Badge>
+                              <Badge
+                                variant="outline"
+                                className="text-xs text-muted-foreground"
+                              >
+                                Draft
+                              </Badge>
                             )}
                             <Button
                               variant="ghost"
@@ -286,10 +354,11 @@ export default function ChangelogManager() {
                               onClick={() => togglePublish(entry)}
                               disabled={updateMutation.isPending}
                             >
-                              {entry.published
-                                ? <Eye className="h-3.5 w-3.5 text-muted-foreground" />
-                                : <EyeOff className="h-3.5 w-3.5 text-muted-foreground" />
-                              }
+                              {entry.published ? (
+                                <Eye className="h-3.5 w-3.5 text-muted-foreground" />
+                              ) : (
+                                <EyeOff className="h-3.5 w-3.5 text-muted-foreground" />
+                              )}
                             </Button>
                             <Button
                               variant="ghost"
@@ -307,10 +376,16 @@ export default function ChangelogManager() {
                                   variant="ghost"
                                   size="sm"
                                   className="h-7 px-2 text-xs text-destructive"
-                                  onClick={() => deleteMutation.mutate({ id: entry.id })}
+                                  onClick={() =>
+                                    deleteMutation.mutate({ id: entry.id })
+                                  }
                                   disabled={deleteMutation.isPending}
                                 >
-                                  {deleteMutation.isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : "Confirm"}
+                                  {deleteMutation.isPending ? (
+                                    <Loader2 className="h-3 w-3 animate-spin" />
+                                  ) : (
+                                    "Confirm"
+                                  )}
                                 </Button>
                                 <Button
                                   variant="ghost"
