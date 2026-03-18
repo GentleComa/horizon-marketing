@@ -64,6 +64,8 @@ Email/password → bcrypt hash → JWT session cookie (`app_session_id`) → tRP
 
 Neon PostgreSQL via `@neondatabase/serverless` driver. Schema in `drizzle/schema.ts`. Key tables: users, blogPosts, contactFormSubmissions, pdfDownloads, pageViews, experiments/variants/assignments (A/B testing), siteContent (CMS), newsletterSubscribers, changelogEntries. All DB operations in `server/db.ts`. Boolean fields use native `boolean` type (not int 0/1).
 
+All DB functions in `server/db.ts` must wrap queries in try/catch and throw a sanitized error — never let raw Neon/Postgres error messages propagate to the client (they expose full SQL and query params). tRPC has no global errorFormatter, so unhandled errors leak verbatim.
+
 ### Admin Dashboard
 
 Stripped to essentials: blog CMS, changelog manager, MFA setup. Routes: `/admin`, `/admin/mfa`, `/admin/blog`, `/admin/changelog`. Other admin features (analytics, A/B testing, user management, content manager) were removed and will be rebuilt later.

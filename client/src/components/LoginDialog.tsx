@@ -4,7 +4,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
@@ -129,7 +128,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                 />
               )}
 
-              <DialogFooter className="flex flex-col gap-2 pt-2">
+              <div className="flex flex-col gap-2 pt-2">
                 <Button type="submit" disabled={isLoading} className="w-full">
                   {isLoading
                     ? "Please wait..."
@@ -165,7 +164,7 @@ export function LoginDialog({ open, onOpenChange, onSuccess }: LoginDialogProps)
                     {mode === "login" ? "Don't have an account? Sign up" : "Already have an account? Sign in"}
                   </button>
                 )}
-              </DialogFooter>
+              </div>
             </>
           )}
         </form>
