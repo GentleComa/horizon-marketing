@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Local Config
+
+`.claude/settings.local.json` — project-local Claude Code settings (gitignored). Includes permitted bash commands and `additionalDirectories: ["/Users/gentlecoma/Documents/Skills"]` so the Skills folder is always in scope.
+
 ## Project Overview
 
 Marketing website for Startup Anthology and its product **Horizon** (financial forecasting platform). Live at startupanthology.com. Full-stack React + Express app with admin dashboard (blog CMS + changelog manager).
@@ -69,7 +73,7 @@ All DB functions in `server/db.ts` must wrap queries in try/catch and throw a sa
 
 ### Admin Dashboard
 
-Stripped to essentials: blog CMS, changelog manager, MFA setup. Routes: `/admin`, `/admin/mfa`, `/admin/blog`, `/admin/changelog`. Other admin features (analytics, A/B testing, user management, content manager) were removed and will be rebuilt later.
+Stripped to essentials: blog CMS, changelog manager, MFA setup, and contact submissions viewer. Routes: `/admin`, `/admin/mfa`, `/admin/blog`, `/admin/changelog`, `/admin/contacts`. Analytics dashboard and A/B testing UI are placeholder — tracked in [#10](https://github.com/GentleComa/StartupAnthology.com/issues/10) and [#11](https://github.com/GentleComa/StartupAnthology.com/issues/11).
 
 ### Testing
 
