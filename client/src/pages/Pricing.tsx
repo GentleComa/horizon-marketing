@@ -31,7 +31,7 @@ const PLANS = [
       "PDF, Excel, and CSV export",
       "Basic AI assistant",
     ],
-    cta: "Join Beta — Free",
+    cta: "Get Started — Free",
     highlight: false,
   },
   {
@@ -47,7 +47,7 @@ const PLANS = [
       "Priority support",
       "Ad-free experience",
     ],
-    cta: "Join Beta — Pro",
+    cta: "Get Started — Pro",
     highlight: true,
   },
   {
@@ -64,7 +64,7 @@ const PLANS = [
       "AI-generated action items",
       "Extended AI context for detailed walkthroughs",
     ],
-    cta: "Join Beta — Premium",
+    cta: "Get Started — Premium",
     highlight: false,
   },
 ];

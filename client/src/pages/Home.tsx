@@ -574,7 +574,7 @@ export default function Home() {
                 </ul>
                 <a href={SIGNUP_URL("free")}>
                   <Button variant="outline" className="w-full border-border">
-                    Join Beta — Free
+                    Get Started — Free
                   </Button>
                 </a>
               </Card>
@@ -618,7 +618,7 @@ export default function Home() {
                     className="w-full text-white"
                     style={{ backgroundColor: BRAND.gold }}
                   >
-                    Join Beta — Pro
+                    Get Started — Pro
                   </Button>
                 </a>
               </Card>
@@ -651,7 +651,7 @@ export default function Home() {
                 </ul>
                 <a href={SIGNUP_URL("premium")}>
                   <Button variant="outline" className="w-full border-border">
-                    Join Beta — Premium
+                    Get Started — Premium
                   </Button>
                 </a>
               </Card>
