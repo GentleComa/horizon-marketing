@@ -9,6 +9,7 @@ function requireEnvVar(key: string): string {
 export const ENV = {
   cookieSecret: requireEnvVar("JWT_SECRET"),
   databaseUrl: requireEnvVar("DATABASE_URL"),
+  hcaptchaSecret: requireEnvVar("HCAPTCHA_SECRET_KEY"),
   isProduction: process.env.NODE_ENV === "production",
   adminEmail: process.env.ADMIN_EMAIL ?? "",
   resendApiKey: process.env.RESEND_API_KEY ?? "",

@@ -320,9 +320,9 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         try {
           const verifyResponse = await axios.post(
-            "https://hcaptcha.com/siteverify",
+            "https://api.hcaptcha.com/siteverify",
             new URLSearchParams({
-              secret: process.env.HCAPTCHA_SECRET_KEY!,
+              secret: ENV.hcaptchaSecret,
               response: input.captchaToken,
             }),
             {
@@ -333,6 +333,10 @@ export const appRouter = router({
           );
 
           if (!verifyResponse.data.success) {
+            console.error(
+              "[hCaptcha] Verification failed:",
+              verifyResponse.data["error-codes"]
+            );
             throw new TRPCError({
               code: "BAD_REQUEST",
               message: "CAPTCHA verification failed. Please try again.",
@@ -734,9 +738,9 @@ export const appRouter = router({
         // Verify hCaptcha token
         try {
           const verifyResponse = await axios.post(
-            "https://hcaptcha.com/siteverify",
+            "https://api.hcaptcha.com/siteverify",
             new URLSearchParams({
-              secret: process.env.HCAPTCHA_SECRET_KEY!,
+              secret: ENV.hcaptchaSecret,
               response: input.captchaToken,
             }),
             {
@@ -744,6 +748,10 @@ export const appRouter = router({
             }
           );
           if (!verifyResponse.data.success) {
+            console.error(
+              "[hCaptcha] Verification failed:",
+              verifyResponse.data["error-codes"]
+            );
             throw new TRPCError({
               code: "BAD_REQUEST",
               message: "CAPTCHA verification failed. Please try again.",

@@ -13,5 +13,7 @@ services:
         value: production
       - key: HCAPTCHA_SECRET_KEY
         sync: false
+      - key: VITE_HCAPTCHA_SITE_KEY
+        sync: false
       - key: ADMIN_EMAIL
         sync: false

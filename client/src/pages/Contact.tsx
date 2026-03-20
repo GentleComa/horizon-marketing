@@ -23,7 +23,7 @@ import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 
-const HCAPTCHA_SITE_KEY = import.meta.env.VITE_HCAPTCHA_SITE_KEY || "";
+const HCAPTCHA_SITE_KEY = import.meta.env.VITE_HCAPTCHA_SITE_KEY as string;
 
 const TOPICS = [
   { value: "demo_request", label: "Request a Demo" },
@@ -278,24 +278,19 @@ export default function Contact() {
                   </div>
 
                   {/* hCaptcha */}
-                  {HCAPTCHA_SITE_KEY && (
-                    <div className="flex justify-center">
-                      <HCaptcha
-                        ref={captchaRef}
-                        sitekey={HCAPTCHA_SITE_KEY}
-                        onVerify={token => setCaptchaToken(token)}
-                        onExpire={() => setCaptchaToken("")}
-                        onError={() => setCaptchaToken("")}
-                      />
-                    </div>
-                  )}
+                  <div className="flex justify-center">
+                    <HCaptcha
+                      ref={captchaRef}
+                      sitekey={HCAPTCHA_SITE_KEY}
+                      onVerify={token => setCaptchaToken(token)}
+                      onExpire={() => setCaptchaToken("")}
+                      onError={() => setCaptchaToken("")}
+                    />
+                  </div>
 
                   <Button
                     type="submit"
-                    disabled={
-                      submitMutation.isPending ||
-                      (!captchaToken && !!HCAPTCHA_SITE_KEY)
-                    }
+                    disabled={submitMutation.isPending || !captchaToken}
                     className="w-full text-white"
                     style={{ backgroundColor: BRAND.gold }}
                   >
