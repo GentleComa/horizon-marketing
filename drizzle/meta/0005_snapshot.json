@@ -1,5 +1,5 @@
 {
-  "id": "f2122a45-bd32-4ac7-98c7-8762ddfe293a",
+  "id": "4281899d-f3a4-45ef-8354-211232c4d7ca",
   "prevId": "b4c551de-51cf-4139-b38f-d0ec1e956716",
   "version": "7",
   "dialect": "postgresql",
@@ -73,7 +73,8 @@
         },
         "status": {
           "name": "status",
-          "type": "varchar(20)",
+          "type": "blog_status",
+          "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
           "default": "'draft'"
@@ -1132,6 +1133,15 @@
     }
   },
   "enums": {
+    "public.blog_status": {
+      "name": "blog_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "published",
+        "scheduled"
+      ]
+    },
     "public.changelog_type": {
       "name": "changelog_type",
       "schema": "public",

@@ -49,6 +49,11 @@ export const changelogTypeEnum = pgEnum("changelog_type", [
   "improved",
   "fix",
 ]);
+export const blogStatusEnum = pgEnum("blog_status", [
+  "draft",
+  "published",
+  "scheduled",
+]);
 
 /**
  * Core user table backing auth flow.
@@ -293,14 +298,17 @@ export const blogPosts = pgTable(
     readTime: varchar("readTime", { length: 50 })
       .default("5 min read")
       .notNull(),
+    /** @deprecated Human-readable display string (e.g. "March 15, 2026"). Use `publishedDate` (timestamp) instead. Will be dropped in Phase 3. */
     publishedAt: varchar("publishedAt", { length: 50 }).notNull(),
+    /** @deprecated Use `status` instead. Kept for backward compat; will be dropped in Phase 3. */
     published: boolean("published").default(true).notNull(),
-    status: varchar("status", { length: 20 }).default("draft").notNull(),
+    status: blogStatusEnum("status").default("draft").notNull(),
     subtitle: text("subtitle"),
     featuredImage: text("featuredImage"),
     metaTitle: varchar("metaTitle", { length: 255 }),
     metaDescription: text("metaDescription"),
     scheduledAt: timestamp("scheduledAt"),
+    /** Timestamp version of publishedAt. Set when a post is published. Replaces publishedAt varchar. */
     publishedDate: timestamp("publishedDate"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     updatedAt: timestamp("updatedAt").defaultNow().notNull(),
