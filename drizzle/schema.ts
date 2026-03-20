@@ -96,28 +96,35 @@ export type InsertPdfDownload = typeof pdfDownloads.$inferInsert;
 /**
  * Contact form submissions tracking table
  */
-export const contactFormSubmissions = pgTable("contact_form_submissions", {
-  id: serial("id").primaryKey(),
-  sessionId: varchar("sessionId", { length: 255 }),
-  name: varchar("name", { length: 255 }).notNull(),
-  email: varchar("email", { length: 320 }).notNull(),
-  message: text("message").notNull(),
-  topic: topicEnum("topic").default("other").notNull(),
-  company: varchar("company", { length: 255 }),
-  phone: varchar("phone", { length: 50 }),
-  leadScore: integer("leadScore").default(0).notNull(),
-  priority: priorityEnum("priority").default("medium").notNull(),
-  status: statusEnum("status").default("new").notNull(),
-  autoReplySent: boolean("autoReplySent").default(false).notNull(),
-  slackNotified: boolean("slackNotified").default(false).notNull(),
-  calendarEventCreated: boolean("calendarEventCreated")
-    .default(false)
-    .notNull(),
-  ownerNotified: boolean("ownerNotified").default(false).notNull(),
-  experimentId: integer("experimentId"),
-  variantId: integer("variantId"),
-  submittedAt: timestamp("submittedAt").defaultNow().notNull(),
-});
+export const contactFormSubmissions = pgTable(
+  "contact_form_submissions",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: varchar("sessionId", { length: 255 }),
+    name: varchar("name", { length: 255 }).notNull(),
+    email: varchar("email", { length: 320 }).notNull(),
+    message: text("message").notNull(),
+    topic: topicEnum("topic").default("other").notNull(),
+    company: varchar("company", { length: 255 }),
+    phone: varchar("phone", { length: 50 }),
+    leadScore: integer("leadScore").default(0).notNull(),
+    priority: priorityEnum("priority").default("medium").notNull(),
+    status: statusEnum("status").default("new").notNull(),
+    autoReplySent: boolean("autoReplySent").default(false).notNull(),
+    slackNotified: boolean("slackNotified").default(false).notNull(),
+    calendarEventCreated: boolean("calendarEventCreated")
+      .default(false)
+      .notNull(),
+    ownerNotified: boolean("ownerNotified").default(false).notNull(),
+    experimentId: integer("experimentId"),
+    variantId: integer("variantId"),
+    submittedAt: timestamp("submittedAt").defaultNow().notNull(),
+  },
+  table => [
+    index("contact_submissions_status_idx").on(table.status),
+    index("contact_submissions_submitted_at_idx").on(table.submittedAt),
+  ]
+);
 
 export type ContactFormSubmission = typeof contactFormSubmissions.$inferSelect;
 export type InsertContactFormSubmission =
@@ -126,18 +133,25 @@ export type InsertContactFormSubmission =
 /**
  * Page views tracking table
  */
-export const pageViews = pgTable("page_views", {
-  id: serial("id").primaryKey(),
-  sessionId: varchar("sessionId", { length: 255 }).notNull(),
-  userId: varchar("userId", { length: 255 }),
-  path: varchar("path", { length: 500 }).notNull(),
-  referrer: varchar("referrer", { length: 500 }),
-  userAgent: text("userAgent"),
-  experimentId: integer("experimentId"),
-  variantId: integer("variantId"),
-  viewedAt: timestamp("viewedAt").defaultNow().notNull(),
-  timeOnPage: integer("timeOnPage"),
-});
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: varchar("sessionId", { length: 255 }).notNull(),
+    userId: varchar("userId", { length: 255 }),
+    path: varchar("path", { length: 500 }).notNull(),
+    referrer: varchar("referrer", { length: 500 }),
+    userAgent: text("userAgent"),
+    experimentId: integer("experimentId"),
+    variantId: integer("variantId"),
+    viewedAt: timestamp("viewedAt").defaultNow().notNull(),
+    timeOnPage: integer("timeOnPage"),
+  },
+  table => [
+    index("page_views_session_id_idx").on(table.sessionId),
+    index("page_views_viewed_at_idx").on(table.viewedAt),
+  ]
+);
 
 export type PageView = typeof pageViews.$inferSelect;
 export type InsertPageView = typeof pageViews.$inferInsert;
@@ -164,16 +178,22 @@ export type InsertExperiment = typeof experiments.$inferInsert;
 /**
  * A/B testing experiment variants table
  */
-export const experimentVariants = pgTable("experiment_variants", {
-  id: serial("id").primaryKey(),
-  experimentId: integer("experimentId").notNull(),
-  name: varchar("name", { length: 255 }).notNull(),
-  description: text("description"),
-  config: text("config").notNull(),
-  trafficWeight: integer("trafficWeight").default(50).notNull(),
-  isControl: boolean("isControl").default(false).notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
+export const experimentVariants = pgTable(
+  "experiment_variants",
+  {
+    id: serial("id").primaryKey(),
+    experimentId: integer("experimentId").notNull(),
+    name: varchar("name", { length: 255 }).notNull(),
+    description: text("description"),
+    config: text("config").notNull(),
+    trafficWeight: integer("trafficWeight").default(50).notNull(),
+    isControl: boolean("isControl").default(false).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  table => [
+    index("experiment_variants_experiment_id_idx").on(table.experimentId),
+  ]
+);
 
 export type ExperimentVariant = typeof experimentVariants.$inferSelect;
 export type InsertExperimentVariant = typeof experimentVariants.$inferInsert;
@@ -181,16 +201,25 @@ export type InsertExperimentVariant = typeof experimentVariants.$inferInsert;
 /**
  * A/B testing experiment assignments table
  */
-export const experimentAssignments = pgTable("experiment_assignments", {
-  id: serial("id").primaryKey(),
-  experimentId: integer("experimentId").notNull(),
-  variantId: integer("variantId").notNull(),
-  sessionId: varchar("sessionId", { length: 255 }).notNull(),
-  userId: varchar("userId", { length: 255 }),
-  assignedAt: timestamp("assignedAt").defaultNow().notNull(),
-  converted: boolean("converted").default(false).notNull(),
-  convertedAt: timestamp("convertedAt"),
-});
+export const experimentAssignments = pgTable(
+  "experiment_assignments",
+  {
+    id: serial("id").primaryKey(),
+    experimentId: integer("experimentId").notNull(),
+    variantId: integer("variantId").notNull(),
+    sessionId: varchar("sessionId", { length: 255 }).notNull(),
+    userId: varchar("userId", { length: 255 }),
+    assignedAt: timestamp("assignedAt").defaultNow().notNull(),
+    converted: boolean("converted").default(false).notNull(),
+    convertedAt: timestamp("convertedAt"),
+  },
+  table => [
+    index("experiment_assignments_session_experiment_idx").on(
+      table.sessionId,
+      table.experimentId
+    ),
+  ]
+);
 
 export type ExperimentAssignment = typeof experimentAssignments.$inferSelect;
 export type InsertExperimentAssignment =
@@ -249,22 +278,28 @@ export type InsertChangelogEntry = typeof changelogEntries.$inferInsert;
 /**
  * Blog posts table
  */
-export const blogPosts = pgTable("blog_posts", {
-  id: serial("id").primaryKey(),
-  slug: varchar("slug", { length: 255 }).notNull().unique(),
-  title: varchar("title", { length: 500 }).notNull(),
-  excerpt: text("excerpt").notNull(),
-  category: varchar("category", { length: 100 }).notNull(),
-  author: varchar("author", { length: 255 })
-    .default("Startup Anthology")
-    .notNull(),
-  content: text("content").notNull(),
-  readTime: varchar("readTime", { length: 50 }).default("5 min read").notNull(),
-  publishedAt: varchar("publishedAt", { length: 50 }).notNull(),
-  published: boolean("published").default(true).notNull(),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
-});
+export const blogPosts = pgTable(
+  "blog_posts",
+  {
+    id: serial("id").primaryKey(),
+    slug: varchar("slug", { length: 255 }).notNull().unique(),
+    title: varchar("title", { length: 500 }).notNull(),
+    excerpt: text("excerpt").notNull(),
+    category: varchar("category", { length: 100 }).notNull(),
+    author: varchar("author", { length: 255 })
+      .default("Startup Anthology")
+      .notNull(),
+    content: text("content").notNull(),
+    readTime: varchar("readTime", { length: 50 })
+      .default("5 min read")
+      .notNull(),
+    publishedAt: varchar("publishedAt", { length: 50 }).notNull(),
+    published: boolean("published").default(true).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+  },
+  table => [index("blog_posts_published_idx").on(table.published)]
+);
 
 export type BlogPost = typeof blogPosts.$inferSelect;
 export type InsertBlogPost = typeof blogPosts.$inferInsert;
@@ -283,7 +318,10 @@ export const refreshTokens = pgTable(
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     expiresAt: timestamp("expiresAt").notNull(),
   },
-  table => [index("refresh_tokens_token_hash_idx").on(table.tokenHash)]
+  table => [
+    index("refresh_tokens_token_hash_idx").on(table.tokenHash),
+    index("refresh_tokens_user_id_idx").on(table.userId),
+  ]
 );
 
 export type RefreshToken = typeof refreshTokens.$inferSelect;

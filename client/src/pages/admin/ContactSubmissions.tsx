@@ -33,11 +33,18 @@ const PRIORITY_COLORS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   new: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400",
-  contacted:
-    "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400",
-  qualified:
+  read: "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400",
+  replied:
     "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400",
-  closed: "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400",
+  archived:
+    "bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400",
+};
+
+const STATUS_LABELS: Record<string, string> = {
+  new: "New",
+  read: "Read",
+  replied: "Replied",
+  archived: "Archived",
 };
 
 export default function ContactSubmissions() {
@@ -180,7 +187,7 @@ export default function ContactSubmissions() {
                         <span
                           className={`text-xs px-2 py-0.5 rounded-full font-medium ${STATUS_COLORS[submission.status] ?? ""}`}
                         >
-                          {submission.status}
+                          {STATUS_LABELS[submission.status] ?? submission.status}
                         </span>
                       </div>
                       <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
