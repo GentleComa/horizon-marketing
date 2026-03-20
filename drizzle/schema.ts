@@ -61,7 +61,7 @@ export const users = pgTable("users", {
   passwordHash: text("passwordHash").notNull(),
   name: text("name"),
   role: roleEnum("role").default("user").notNull(),
-  /** TOTP MFA secret (encrypted, base32-encoded). Null if MFA not set up. */
+  /** AES-256-GCM encrypted; use encryptSecret/decryptSecret from server/lib/crypto.ts */
   mfaSecret: text("mfaSecret"),
   /** Whether MFA is enabled for this user */
   mfaEnabled: boolean("mfaEnabled").default(false).notNull(),

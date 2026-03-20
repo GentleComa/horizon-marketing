@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
 import { users } from "../drizzle/schema";
+import { encryptSecret, decryptSecret } from "./lib/crypto";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -326,14 +327,15 @@ export async function saveMfaSecret(userId: number, secret: string) {
   }
 
   try {
+    const encryptedSecret = encryptSecret(secret);
     const result = await db
       .update(users)
-      .set({ mfaSecret: secret, updatedAt: new Date() })
+      .set({ mfaSecret: encryptedSecret, updatedAt: new Date() })
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
     console.error("[Database] Failed to save MFA secret:", error);
-    throw error;
+    throw new Error("Failed to save MFA secret. Please try again.");
   }
 }
 
@@ -477,6 +479,24 @@ export async function getUserById(userId: number) {
     .where(eq(users.id, userId))
     .limit(1);
   return result.length > 0 ? result[0] : undefined;
+}
+
+/**
+ * Get the decrypted TOTP MFA secret for a user.
+ * Returns null if the user has no secret.
+ * Throws if decryption fails (e.g. key mismatch or corrupt data).
+ */
+export async function getDecryptedMfaSecret(
+  userId: number
+): Promise<string | null> {
+  const user = await getUserById(userId);
+  if (!user || !user.mfaSecret) return null;
+  try {
+    return decryptSecret(user.mfaSecret);
+  } catch (error) {
+    console.error("[Database] Failed to decrypt MFA secret:", error);
+    throw new Error("Failed to read MFA secret. Please contact support.");
+  }
 }
 
 /**

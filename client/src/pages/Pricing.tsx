@@ -206,6 +206,54 @@ export default function Pricing() {
           name="twitter:description"
           content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
         />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Can I try Horizon before committing?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. The Free plan gives you full access to one financial model with core features. No credit card required.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What happens when I upgrade or downgrade?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Plan changes take effect immediately. If you downgrade, you'll retain access to your current plan's features until the end of your billing period.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What is Forecaster Pro?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Forecaster Pro is a 23-tool AI agent included in the Premium plan ($50/mo) and the Beta program ($25/mo). It builds and modifies financial models through natural conversation, runs deep analysis, imports P&L data, and generates health scores with benchmarks and risk flags.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Do you offer annual billing?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. Annual billing saves you 10% compared to monthly pricing on Pro and Premium plans.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What business types are supported?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Horizon supports SaaS, E-Commerce, Professional Services, Marketplace, Contractor, Land Development, Real Estate, Homestead Development, Equipment Leasing, Insurance Broker, and Custom/Hybrid models.",
+                },
+              },
+            ],
+          })}
+        </script>
       </Helmet>
       <Nav />
       <main className="pt-16">

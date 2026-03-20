@@ -21,6 +21,7 @@ import {
   disableMfa,
   updateMfaVerifiedAt,
   getUserById,
+  getDecryptedMfaSecret,
   getUserByEmail,
   getAllPdfDownloads,
   getAllContactSubmissions,
@@ -402,7 +403,15 @@ export const appRouter = router({
       .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
-        if (!user || !user.mfaSecret) {
+        if (!user) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "MFA not set up. Please start setup first.",
+          });
+        }
+
+        const plainSecret = await getDecryptedMfaSecret(ctx.user.id);
+        if (!plainSecret) {
           throw new TRPCError({
             code: "BAD_REQUEST",
             message: "MFA not set up. Please start setup first.",
@@ -415,7 +424,7 @@ export const appRouter = router({
           algorithm: "SHA1",
           digits: 6,
           period: 30,
-          secret: OTPAuth.Secret.fromBase32(user.mfaSecret),
+          secret: OTPAuth.Secret.fromBase32(plainSecret),
         });
 
         const delta = totp.validate({ token: input.code, window: 1 });
@@ -434,7 +443,15 @@ export const appRouter = router({
       .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
-        if (!user || !user.mfaSecret || !user.mfaEnabled) {
+        if (!user || !user.mfaEnabled) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "MFA is not enabled for this account.",
+          });
+        }
+
+        const plainSecret = await getDecryptedMfaSecret(ctx.user.id);
+        if (!plainSecret) {
           throw new TRPCError({
             code: "BAD_REQUEST",
             message: "MFA is not enabled for this account.",
@@ -447,7 +464,7 @@ export const appRouter = router({
           algorithm: "SHA1",
           digits: 6,
           period: 30,
-          secret: OTPAuth.Secret.fromBase32(user.mfaSecret),
+          secret: OTPAuth.Secret.fromBase32(plainSecret),
         });
 
         const delta = totp.validate({ token: input.code, window: 1 });
@@ -466,7 +483,15 @@ export const appRouter = router({
       .input(z.object({ code: z.string().length(6, "Code must be 6 digits") }))
       .mutation(async ({ ctx, input }) => {
         const user = await getUserById(ctx.user.id);
-        if (!user || !user.mfaSecret || !user.mfaEnabled) {
+        if (!user || !user.mfaEnabled) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "MFA is not enabled.",
+          });
+        }
+
+        const plainSecret = await getDecryptedMfaSecret(ctx.user.id);
+        if (!plainSecret) {
           throw new TRPCError({
             code: "BAD_REQUEST",
             message: "MFA is not enabled.",
@@ -479,7 +504,7 @@ export const appRouter = router({
           algorithm: "SHA1",
           digits: 6,
           period: 30,
-          secret: OTPAuth.Secret.fromBase32(user.mfaSecret),
+          secret: OTPAuth.Secret.fromBase32(plainSecret),
         });
 
         const delta = totp.validate({ token: input.code, window: 1 });
@@ -778,8 +803,7 @@ export const appRouter = router({
       return rows;
     }),
 
-    listAll: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+    listAll: adminProcedure.query(async () => {
       const { getDb } = await import("./db");
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -791,7 +815,7 @@ export const appRouter = router({
       return rows;
     }),
 
-    create: protectedProcedure
+    create: adminProcedure
       .input(
         z.object({
           version: z.string().min(1).max(20),
@@ -802,9 +826,7 @@ export const appRouter = router({
           published: z.boolean().default(true),
         })
       )
-      .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin")
-          throw new TRPCError({ code: "FORBIDDEN" });
+      .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -813,7 +835,7 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    update: protectedProcedure
+    update: adminProcedure
       .input(
         z.object({
           id: z.number().int(),
@@ -825,9 +847,7 @@ export const appRouter = router({
           published: z.boolean().optional(),
         })
       )
-      .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin")
-          throw new TRPCError({ code: "FORBIDDEN" });
+      .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -840,11 +860,9 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    delete: protectedProcedure
+    delete: adminProcedure
       .input(z.object({ id: z.number().int() }))
-      .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin")
-          throw new TRPCError({ code: "FORBIDDEN" });
+      .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -930,8 +948,7 @@ export const appRouter = router({
           .slice(0, input.limit);
       }),
 
-    listAll: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+    listAll: adminProcedure.query(async () => {
       const { getDb } = await import("./db");
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -944,7 +961,7 @@ export const appRouter = router({
       return rows;
     }),
 
-    create: protectedProcedure
+    create: adminProcedure
       .input(
         z.object({
           slug: z
@@ -965,9 +982,7 @@ export const appRouter = router({
           published: z.boolean().default(true),
         })
       )
-      .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin")
-          throw new TRPCError({ code: "FORBIDDEN" });
+      .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -976,7 +991,7 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    update: protectedProcedure
+    update: adminProcedure
       .input(
         z.object({
           id: z.number().int(),
@@ -996,9 +1011,7 @@ export const appRouter = router({
           published: z.boolean().optional(),
         })
       )
-      .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin")
-          throw new TRPCError({ code: "FORBIDDEN" });
+      .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -1011,11 +1024,9 @@ export const appRouter = router({
         return { success: true };
       }),
 
-    delete: protectedProcedure
+    delete: adminProcedure
       .input(z.object({ id: z.number().int() }))
-      .mutation(async ({ ctx, input }) => {
-        if (ctx.user.role !== "admin")
-          throw new TRPCError({ code: "FORBIDDEN" });
+      .mutation(async ({ input }) => {
         const { getDb } = await import("./db");
         const db = await getDb();
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
@@ -1026,8 +1037,7 @@ export const appRouter = router({
   }),
 
   newsletter: router({
-    listSubscribers: protectedProcedure.query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+    listSubscribers: adminProcedure.query(async () => {
       const { getDb } = await import("./db");
       const db = await getDb();
       if (!db)

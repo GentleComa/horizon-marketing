@@ -6,8 +6,14 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
-import { Download, Loader2, CheckCircle2, Shield } from "lucide-react";
-import { BRAND } from "@/lib/constants";
+import {
+  Download,
+  Loader2,
+  CheckCircle2,
+  Shield,
+  ArrowRight,
+} from "lucide-react";
+import { BRAND, SIGNUP_URL } from "@/lib/constants";
 
 export default function DownloadForm() {
   const [email, setEmail] = useState("");
@@ -59,11 +65,31 @@ export default function DownloadForm() {
             <CheckCircle2 className="h-8 w-8" style={{ color: BRAND.gold }} />
           </div>
         </div>
-        <h3 className="text-2xl font-bold mb-2">Thank You!</h3>
+        <h3 className="text-2xl font-bold mb-2">Your guide is on its way</h3>
         <p className="text-muted-foreground mb-6">
           Your download should start automatically. If it doesn't, check your
           browser's download folder or popup blocker.
         </p>
+        <div
+          className="rounded-xl border border-border/60 p-6 mb-6 text-left"
+          style={{ backgroundColor: `${BRAND.gold}08` }}
+        >
+          <p className="font-semibold text-foreground mb-1">
+            Want to put it into practice right now?
+          </p>
+          <p className="text-sm text-muted-foreground mb-4">
+            Create a free Horizon account — no credit card required.
+          </p>
+          <a href={SIGNUP_URL("free")}>
+            <Button
+              className="w-full text-white"
+              style={{ backgroundColor: BRAND.gold }}
+            >
+              Create free account
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </a>
+        </div>
         <Button
           variant="outline"
           onClick={() => {

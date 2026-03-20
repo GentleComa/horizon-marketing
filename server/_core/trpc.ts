@@ -63,12 +63,30 @@ const requireUser = t.middleware(async opts => {
 
 export const protectedProcedure = t.procedure.use(requireUser);
 
+const MFA_GRACE_WINDOW_MS = 30 * 60 * 1000; // 30 minutes
+
 export const adminProcedure = t.procedure.use(
   t.middleware(async opts => {
     const { ctx, next } = opts;
 
     if (!ctx.user || ctx.user.role !== "admin") {
       throw new TRPCError({ code: "FORBIDDEN", message: NOT_ADMIN_ERR_MSG });
+    }
+
+    // Server-side MFA grace window enforcement.
+    // mfaVerifiedAt is the timestamp of the last successful MFA verification,
+    // stored in the DB and loaded into ctx.user on every request.
+    if (ctx.user.mfaEnabled) {
+      const lastVerified = ctx.user.mfaVerifiedAt;
+      if (
+        !lastVerified ||
+        Date.now() - lastVerified.getTime() > MFA_GRACE_WINDOW_MS
+      ) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "MFA verification required",
+        });
+      }
     }
 
     return next({

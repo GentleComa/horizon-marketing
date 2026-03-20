@@ -212,6 +212,31 @@ export default function Home() {
           name="twitter:description"
           content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
         />
+        <script type="application/ld+json">
+          {JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Startup Anthology",
+              url: "https://www.startupanthology.com",
+              logo: BRAND.logoSquare,
+              sameAs: [],
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "Horizon",
+              applicationCategory: "FinancialApplication",
+              operatingSystem: "Web",
+              offers: {
+                "@type": "Offer",
+                priceCurrency: "USD",
+                price: "0",
+                description: "Free plan available",
+              },
+            },
+          ])}
+        </script>
       </Helmet>
       <Nav />
       <main className="pt-16">
@@ -504,6 +529,27 @@ export default function Home() {
                   </p>
                 </div>
               ))}
+              {/* Business Coaches & Consultants */}
+              <div className="p-5 rounded-xl border border-border/60 bg-card">
+                <h4
+                  className="font-semibold font-sans mb-2"
+                  style={{ color: BRAND.gold }}
+                >
+                  Business Coaches &amp; Consultants
+                </h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Recommend a tool your clients can use on their own.
+                  Export-quality financials. 25% recurring commission.{" "}
+                  <Link
+                    href="/contact"
+                    className="underline hover:no-underline"
+                    style={{ color: BRAND.gold }}
+                  >
+                    Become a partner
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
           </div>
         </section>
