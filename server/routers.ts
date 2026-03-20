@@ -37,6 +37,14 @@ import {
   deleteRefreshToken,
   deleteAllRefreshTokensForUser,
   getRefreshToken,
+  listPublishedBlogPosts,
+  getBlogPostBySlug,
+  getRelatedBlogPosts,
+  listAllBlogPosts,
+  getBlogPostById,
+  createBlogPost,
+  updateBlogPost,
+  deleteBlogPost,
 } from "./db";
 import { createSessionToken, generateRefreshToken } from "./_core/auth";
 import { ENV } from "./_core/env";
@@ -46,6 +54,13 @@ import { METHODOLOGY_PDF_URL } from "../shared/const";
 import { eq, desc } from "drizzle-orm";
 import * as OTPAuth from "otpauth";
 import QRCode from "qrcode";
+
+function calcReadTime(html: string): string {
+  const text = html.replace(/<[^>]+>/g, " ");
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
 
 export const appRouter = router({
   system: systemRouter,
@@ -884,43 +899,27 @@ export const appRouter = router({
 
   blog: router({
     list: publicProcedure.query(async () => {
-      const { getDb } = await import("./db");
-      const db = await getDb();
-      if (!db) return [];
-      const { blogPosts } = await import("../drizzle/schema");
-      const { desc } = await import("drizzle-orm");
-      const rows = await db
-        .select({
-          id: blogPosts.id,
-          slug: blogPosts.slug,
-          title: blogPosts.title,
-          excerpt: blogPosts.excerpt,
-          category: blogPosts.category,
-          author: blogPosts.author,
-          readTime: blogPosts.readTime,
-          publishedAt: blogPosts.publishedAt,
-        })
-        .from(blogPosts)
-        .where(eq(blogPosts.published, true))
-        .orderBy(desc(blogPosts.createdAt));
-      return rows;
+      try {
+        return await listPublishedBlogPosts();
+      } catch (error) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to load blog posts. Please try again.",
+        });
+      }
     }),
 
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string().min(1).max(255) }))
       .query(async ({ input }) => {
-        const { getDb } = await import("./db");
-        const db = await getDb();
-        if (!db) return null;
-        const { blogPosts } = await import("../drizzle/schema");
-        const rows = await db
-          .select()
-          .from(blogPosts)
-          .where(eq(blogPosts.slug, input.slug))
-          .limit(1);
-        const post = rows[0];
-        if (!post || !post.published) return null;
-        return post;
+        try {
+          return await getBlogPostBySlug(input.slug);
+        } catch (error) {
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to load blog post. Please try again.",
+          });
+        }
       }),
 
     getRelated: publicProcedure
@@ -932,42 +931,47 @@ export const appRouter = router({
         })
       )
       .query(async ({ input }) => {
-        const { getDb } = await import("./db");
-        const db = await getDb();
-        if (!db) return [];
-        const { blogPosts } = await import("../drizzle/schema");
-        const { desc } = await import("drizzle-orm");
-        const rows = await db
-          .select({
-            id: blogPosts.id,
-            slug: blogPosts.slug,
-            title: blogPosts.title,
-            excerpt: blogPosts.excerpt,
-            category: blogPosts.category,
-            readTime: blogPosts.readTime,
-            publishedAt: blogPosts.publishedAt,
-          })
-          .from(blogPosts)
-          .where(eq(blogPosts.published, true))
-          .orderBy(desc(blogPosts.createdAt))
-          .limit(20);
-        return rows
-          .filter(p => p.category === input.category && p.slug !== input.slug)
-          .slice(0, input.limit);
+        try {
+          return await getRelatedBlogPosts(input.slug, input.category, input.limit);
+        } catch (error) {
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to load related posts. Please try again.",
+          });
+        }
       }),
 
     listAll: adminProcedure.query(async () => {
-      const { getDb } = await import("./db");
-      const db = await getDb();
-      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-      const { blogPosts } = await import("../drizzle/schema");
-      const { desc } = await import("drizzle-orm");
-      const rows = await db
-        .select()
-        .from(blogPosts)
-        .orderBy(desc(blogPosts.createdAt));
-      return rows;
+      try {
+        return await listAllBlogPosts();
+      } catch (error) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Database error. Please try again later.",
+        });
+      }
     }),
+
+    getById: adminProcedure
+      .input(z.object({ id: z.number().int() }))
+      .query(async ({ input }) => {
+        try {
+          const post = await getBlogPostById(input.id);
+          if (!post) {
+            throw new TRPCError({
+              code: "NOT_FOUND",
+              message: "Blog post not found.",
+            });
+          }
+          return post;
+        } catch (error) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Database error. Please try again later.",
+          });
+        }
+      }),
 
     create: adminProcedure
       .input(
@@ -981,22 +985,54 @@ export const appRouter = router({
               "Slug must be lowercase letters, numbers, and hyphens only"
             ),
           title: z.string().min(1).max(500),
+          subtitle: z.string().max(500).nullable().optional(),
           excerpt: z.string().min(1).max(1000),
           category: z.string().min(1).max(100),
           author: z.string().max(255).default("Startup Anthology"),
           content: z.string().min(1),
-          readTime: z.string().max(50).default("5 min read"),
           publishedAt: z.string().min(1).max(50),
-          published: z.boolean().default(true),
+          published: z.boolean().default(false),
+          status: z.enum(["draft", "published", "scheduled"]).default("draft"),
+          featuredImage: z.string().nullable().optional(),
+          metaTitle: z.string().max(255).nullable().optional(),
+          metaDescription: z.string().nullable().optional(),
+          scheduledAt: z.date().nullable().optional(),
+          publishedDate: z.date().nullable().optional(),
         })
       )
       .mutation(async ({ input }) => {
-        const { getDb } = await import("./db");
-        const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-        const { blogPosts } = await import("../drizzle/schema");
-        await db.insert(blogPosts).values(input);
-        return { success: true };
+        try {
+          const readTime = calcReadTime(input.content);
+          const publishedDate =
+            input.status === "published"
+              ? (input.publishedDate ?? new Date())
+              : (input.publishedDate ?? null);
+          const result = await createBlogPost({
+            slug: input.slug,
+            title: input.title,
+            subtitle: input.subtitle ?? null,
+            excerpt: input.excerpt,
+            category: input.category,
+            author: input.author,
+            content: input.content,
+            readTime,
+            publishedAt: input.publishedAt,
+            published: input.published,
+            status: input.status,
+            featuredImage: input.featuredImage ?? null,
+            metaTitle: input.metaTitle ?? null,
+            metaDescription: input.metaDescription ?? null,
+            scheduledAt: input.scheduledAt ?? null,
+            publishedDate,
+          });
+          return result;
+        } catch (error) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to create post. Please try again.",
+          });
+        }
       }),
 
     update: adminProcedure
@@ -1010,37 +1046,61 @@ export const appRouter = router({
             .regex(/^[a-z0-9-]+$/)
             .optional(),
           title: z.string().min(1).max(500).optional(),
+          subtitle: z.string().max(500).nullable().optional(),
           excerpt: z.string().min(1).max(1000).optional(),
           category: z.string().min(1).max(100).optional(),
           author: z.string().max(255).optional(),
           content: z.string().min(1).optional(),
-          readTime: z.string().max(50).optional(),
           publishedAt: z.string().min(1).max(50).optional(),
           published: z.boolean().optional(),
+          status: z.enum(["draft", "published", "scheduled"]).optional(),
+          featuredImage: z.string().nullable().optional(),
+          metaTitle: z.string().max(255).nullable().optional(),
+          metaDescription: z.string().nullable().optional(),
+          scheduledAt: z.date().nullable().optional(),
+          publishedDate: z.date().nullable().optional(),
         })
       )
       .mutation(async ({ input }) => {
-        const { getDb } = await import("./db");
-        const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-        const { blogPosts } = await import("../drizzle/schema");
-        const { id, ...data } = input;
-        await db
-          .update(blogPosts)
-          .set({ ...data, updatedAt: new Date() })
-          .where(eq(blogPosts.id, id));
-        return { success: true };
+        try {
+          const { id, content, status, publishedDate, ...rest } = input;
+          const updateData: Parameters<typeof updateBlogPost>[1] = { ...rest };
+          if (content !== undefined) {
+            updateData.content = content;
+            updateData.readTime = calcReadTime(content);
+          }
+          if (status !== undefined) {
+            updateData.status = status;
+            if (status === "published" && publishedDate === undefined) {
+              updateData.publishedDate = new Date();
+            } else {
+              updateData.publishedDate = publishedDate ?? null;
+            }
+          } else if (publishedDate !== undefined) {
+            updateData.publishedDate = publishedDate ?? null;
+          }
+          return await updateBlogPost(id, updateData);
+        } catch (error) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to update post. Please try again.",
+          });
+        }
       }),
 
     delete: adminProcedure
       .input(z.object({ id: z.number().int() }))
       .mutation(async ({ input }) => {
-        const { getDb } = await import("./db");
-        const db = await getDb();
-        if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-        const { blogPosts } = await import("../drizzle/schema");
-        await db.delete(blogPosts).where(eq(blogPosts.id, input.id));
-        return { success: true };
+        try {
+          return await deleteBlogPost(input.id);
+        } catch (error) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to delete post. Please try again.",
+          });
+        }
       }),
   }),
 
