@@ -5,6 +5,7 @@
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -185,6 +186,36 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Horizon — Financial Modeling Without the Spreadsheet</title>
+        <meta
+          name="description"
+          content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
+        />
+        <meta
+          property="og:title"
+          content="Horizon — Financial Modeling Without the Spreadsheet"
+        />
+        <meta
+          property="og:description"
+          content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
+        />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta
+          property="og:url"
+          content="https://www.startupanthology.com/"
+        />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Horizon — Financial Modeling Without the Spreadsheet"
+        />
+        <meta
+          name="twitter:description"
+          content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
+        />
+      </Helmet>
       <Nav />
       <main className="pt-16">
         {/* ─── BETA BANNER (TOP) ─── */}
@@ -269,7 +300,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="relative hidden lg:block">
+              <div className="relative max-w-sm mx-auto lg:max-w-none">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-border/50">
                   <img
                     src={IMAGES.dashboardShowcase}

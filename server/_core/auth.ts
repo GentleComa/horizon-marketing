@@ -1,7 +1,9 @@
+import crypto from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { ENV } from "./env";
 
-const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 function getSecretKey() {
   return new TextEncoder().encode(ENV.cookieSecret);
@@ -21,7 +23,7 @@ export async function createSessionToken(
   options: { expiresInMs?: number } = {}
 ): Promise<string> {
   const issuedAt = Date.now();
-  const expiresInMs = options.expiresInMs ?? ONE_YEAR_MS;
+  const expiresInMs = options.expiresInMs ?? SEVEN_DAYS_MS;
   const expirationSeconds = Math.floor((issuedAt + expiresInMs) / 1000);
 
   return new SignJWT({ userId, email })
@@ -55,4 +57,19 @@ export async function verifySessionToken(
     console.warn("[Auth] Session verification failed", String(error));
     return null;
   }
+}
+
+/**
+ * Generate a refresh token, store its SHA-256 hash in the DB, and return the raw hex token.
+ * The raw token is set as a cookie; only the hash is stored server-side.
+ */
+export async function generateRefreshToken(userId: number): Promise<string> {
+  const rawToken = crypto.randomBytes(32).toString("hex");
+  const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
+  const expiresAt = new Date(Date.now() + THIRTY_DAYS_MS);
+
+  const { insertRefreshToken } = await import("../db");
+  await insertRefreshToken(userId, tokenHash, expiresAt);
+
+  return rawToken;
 }

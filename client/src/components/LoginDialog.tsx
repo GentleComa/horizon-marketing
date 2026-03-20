@@ -121,34 +121,61 @@ export function LoginDialog({
           ) : (
             <>
               {mode === "register" && (
-                <input
-                  type="text"
-                  placeholder="Name (optional)"
-                  value={name}
-                  onChange={e => setName(e.target.value)}
-                  className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
-                />
+                <div className="space-y-1">
+                  <label
+                    htmlFor="login-name"
+                    className="text-sm font-medium text-foreground"
+                  >
+                    Name (optional)
+                  </label>
+                  <input
+                    id="login-name"
+                    type="text"
+                    placeholder="Name (optional)"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
+                  />
+                </div>
               )}
 
-              <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                required
-                className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
-              />
-
-              {mode !== "forgot" && (
+              <div className="space-y-1">
+                <label
+                  htmlFor="login-email"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Email
+                </label>
                 <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  id="login-email"
+                  type="email"
+                  placeholder="Email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
                   required
-                  minLength={mode === "register" ? 8 : 1}
                   className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
                 />
+              </div>
+
+              {mode !== "forgot" && (
+                <div className="space-y-1">
+                  <label
+                    htmlFor="login-password"
+                    className="text-sm font-medium text-foreground"
+                  >
+                    Password
+                  </label>
+                  <input
+                    id="login-password"
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                    minLength={mode === "register" ? 8 : 1}
+                    className="w-full px-3 py-2 border border-border rounded-md text-sm bg-background"
+                  />
+                </div>
               )}
 
               <div className="flex flex-col gap-2 pt-2">

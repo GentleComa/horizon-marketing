@@ -4,11 +4,12 @@
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, SIGNUP_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import {
   ArrowRight,
   Clock,
@@ -35,6 +36,38 @@ export default function About() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>
+          About Startup Anthology — Your Finances Deserve Better Than a Spreadsheet
+        </title>
+        <meta
+          name="description"
+          content="Startup Anthology builds Horizon — financial modeling software for founders who are done wrestling with spreadsheets. Learn why we built it and what drives us."
+        />
+        <meta
+          property="og:title"
+          content="About Startup Anthology — The Team Behind Horizon"
+        />
+        <meta
+          property="og:description"
+          content="Startup Anthology builds Horizon — financial modeling software for founders who are done wrestling with spreadsheets. Learn why we built it and what drives us."
+        />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta
+          property="og:url"
+          content="https://www.startupanthology.com/about"
+        />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="About Startup Anthology — The Team Behind Horizon"
+        />
+        <meta
+          name="twitter:description"
+          content="Startup Anthology builds Horizon — financial modeling software for founders who are done wrestling with spreadsheets. Learn why we built it and what drives us."
+        />
+      </Helmet>
       <Nav />
       <main className="pt-16">
         {/* Hero */}

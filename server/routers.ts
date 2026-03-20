@@ -33,8 +33,11 @@ import {
   saveResetToken,
   clearResetToken,
   updatePasswordHash,
+  deleteRefreshToken,
+  deleteAllRefreshTokensForUser,
+  getRefreshToken,
 } from "./db";
-import { createSessionToken } from "./_core/auth";
+import { createSessionToken, generateRefreshToken } from "./_core/auth";
 import { ENV } from "./_core/env";
 import { sendPasswordResetEmail } from "./_core/email";
 import crypto from "crypto";
@@ -58,9 +61,25 @@ export const appRouter = router({
       } = opts.ctx.user;
       return safeUser;
     }),
-    logout: publicProcedure.mutation(({ ctx }) => {
+    logout: publicProcedure.mutation(async ({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
+
+      // Revoke the refresh token if present
+      const rawRefreshToken = ctx.req.cookies?.["refresh_token"];
+      if (rawRefreshToken) {
+        try {
+          const tokenHash = crypto
+            .createHash("sha256")
+            .update(rawRefreshToken)
+            .digest("hex");
+          await deleteRefreshToken(tokenHash);
+        } catch {
+          // Non-fatal: continue logout even if revocation fails
+        }
+        ctx.res.clearCookie("refresh_token", { ...cookieOptions, maxAge: 0 });
+      }
+
       return {
         success: true,
       } as const;
@@ -97,12 +116,19 @@ export const appRouter = router({
           lastSignedIn: new Date(),
         });
 
-        const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+        const THIRTY_DAYS_SECONDS = 30 * 24 * 60 * 60;
         const sessionToken = await createSessionToken(id, input.email);
         const cookieOptions = getSessionCookieOptions(ctx.req);
         ctx.res.cookie(COOKIE_NAME, sessionToken, {
           ...cookieOptions,
-          maxAge: ONE_YEAR_MS,
+          maxAge: SEVEN_DAYS_MS,
+        });
+
+        const rawRefreshToken = await generateRefreshToken(id);
+        ctx.res.cookie("refresh_token", rawRefreshToken, {
+          ...cookieOptions,
+          maxAge: THIRTY_DAYS_SECONDS * 1000,
         });
 
         return { success: true };
@@ -131,12 +157,19 @@ export const appRouter = router({
           });
         }
 
-        const ONE_YEAR_MS = 1000 * 60 * 60 * 24 * 365;
+        const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+        const THIRTY_DAYS_SECONDS = 30 * 24 * 60 * 60;
         const sessionToken = await createSessionToken(user.id, user.email);
         const cookieOptions = getSessionCookieOptions(ctx.req);
         ctx.res.cookie(COOKIE_NAME, sessionToken, {
           ...cookieOptions,
-          maxAge: ONE_YEAR_MS,
+          maxAge: SEVEN_DAYS_MS,
+        });
+
+        const rawRefreshToken = await generateRefreshToken(user.id);
+        ctx.res.cookie("refresh_token", rawRefreshToken, {
+          ...cookieOptions,
+          maxAge: THIRTY_DAYS_SECONDS * 1000,
         });
 
         return { success: true };
@@ -202,8 +235,48 @@ export const appRouter = router({
         await updatePasswordHash(user.id, passwordHash);
         await clearResetToken(user.id);
 
+        // Invalidate all existing sessions for this user
+        await deleteAllRefreshTokensForUser(user.id);
+
         return { success: true };
       }),
+
+    /** Refresh the access token using a valid refresh token cookie */
+    refresh: publicProcedure.mutation(async ({ ctx }) => {
+      const rawRefreshToken = ctx.req.cookies?.["refresh_token"];
+      if (!rawRefreshToken) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "No refresh token provided",
+        });
+      }
+
+      const tokenHash = crypto
+        .createHash("sha256")
+        .update(rawRefreshToken)
+        .digest("hex");
+
+      const tokenRow = await getRefreshToken(tokenHash);
+      if (!tokenRow || tokenRow.expiresAt < new Date()) {
+        throw new TRPCError({
+          code: "UNAUTHORIZED",
+          message: "Refresh token is invalid or expired",
+        });
+      }
+
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      const newSessionToken = await createSessionToken(
+        tokenRow.user.id,
+        tokenRow.user.email
+      );
+      const cookieOptions = getSessionCookieOptions(ctx.req);
+      ctx.res.cookie(COOKIE_NAME, newSessionToken, {
+        ...cookieOptions,
+        maxAge: SEVEN_DAYS_MS,
+      });
+
+      return { success: true };
+    }),
   }),
 
   pdf: router({
@@ -553,7 +626,7 @@ export const appRouter = router({
       .input(
         z.object({
           id: z.number(),
-          status: z.enum(["active", "paused", "running", "completed"]),
+          status: z.enum(["draft", "running", "paused", "completed"]),
         })
       )
       .mutation(async ({ input }) => {

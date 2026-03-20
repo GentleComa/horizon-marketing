@@ -4,12 +4,13 @@
  * All pricing verified from codebase: seed-stripe-products.ts
  */
 import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, SIGNUP_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
 import { CheckCircle2, ArrowRight, HelpCircle, X as XIcon } from "lucide-react";
 
 type Billing = "monthly" | "annual";
@@ -173,6 +174,38 @@ export default function Pricing() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>
+          Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup Anthology
+        </title>
+        <meta
+          name="description"
+          content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
+        />
+        <meta
+          property="og:title"
+          content="Horizon Pricing — Simple, Transparent Plans for Every Stage"
+        />
+        <meta
+          property="og:description"
+          content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
+        />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta
+          property="og:url"
+          content="https://www.startupanthology.com/pricing"
+        />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Horizon Pricing — Simple, Transparent Plans for Every Stage"
+        />
+        <meta
+          name="twitter:description"
+          content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
+        />
+      </Helmet>
       <Nav />
       <main className="pt-16">
         {/* Hero */}

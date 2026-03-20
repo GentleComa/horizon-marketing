@@ -9,7 +9,7 @@ import { registerRssRoute } from "../rss";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
-import { apiLimiter, authLimiter } from "./rateLimiter";
+import { apiLimiter, authLimiter, strictLimiter } from "./rateLimiter";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -102,9 +102,20 @@ async function startServer() {
   registerRssRoute(app as any);
 
   // tRPC API with rate limiting
+  // apiLimiter: 100 req/15min (all tRPC traffic)
+  // strictLimiter: 5 req/hour (auth.* and pdf.requestDownload only — not applied globally)
+  const strictProcedureFilter: express.RequestHandler = (req, res, next) => {
+    const path = req.path.slice(1); // "/auth.login" → "auth.login"
+    if (path.includes("auth.") || path.includes("pdf.requestDownload")) {
+      return strictLimiter(req, res, next);
+    }
+    next();
+  };
+
   app.use(
     "/api/trpc",
     apiLimiter,
+    strictProcedureFilter,
     createExpressMiddleware({
       router: appRouter,
       createContext,

@@ -4,6 +4,7 @@
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -171,6 +172,38 @@ export default function Features() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>
+          Horizon Features — Financial Modeling Without the Spreadsheet | Startup Anthology
+        </title>
+        <meta
+          name="description"
+          content="Explore Horizon's full feature set: custom revenue models for 11 business types, scenario planning, AI-powered insights, full financial statements, and real-time KPI dashboards."
+        />
+        <meta
+          property="og:title"
+          content="Horizon Features — Financial Modeling Without the Spreadsheet"
+        />
+        <meta
+          property="og:description"
+          content="Explore Horizon's full feature set: custom revenue models for 11 business types, scenario planning, AI-powered insights, full financial statements, and real-time KPI dashboards."
+        />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta
+          property="og:url"
+          content="https://www.startupanthology.com/features"
+        />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Horizon Features — Financial Modeling Without the Spreadsheet"
+        />
+        <meta
+          name="twitter:description"
+          content="Explore Horizon's full feature set: custom revenue models for 11 business types, scenario planning, AI-powered insights, full financial statements, and real-time KPI dashboards."
+        />
+      </Helmet>
       <Nav />
       <main className="pt-16">
         {/* Hero */}

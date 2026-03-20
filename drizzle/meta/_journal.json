@@ -15,6 +15,13 @@
       "when": 1773793742606,
       "tag": "0001_silky_prima",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1773985725521,
+      "tag": "0002_unique_rafael_vega",
+      "breakpoints": true
     }
   ]
 }

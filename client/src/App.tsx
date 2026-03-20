@@ -38,6 +38,9 @@ const AdminBlog = lazy(() => import("./pages/admin/AdminBlog"));
 const ContactSubmissions = lazy(
   () => import("./pages/admin/ContactSubmissions")
 );
+const AdminDashboardLayout = lazy(
+  () => import("./components/AdminDashboardLayout")
+);
 
 // Shared loading fallback
 function PageLoading() {
@@ -52,9 +55,6 @@ const AdminLoading = PageLoading;
 
 // Admin wrapper that applies MFA gate + layout
 function AdminPage({ children }: { children: React.ReactNode }) {
-  const AdminDashboardLayout = lazy(
-    () => import("./components/AdminDashboardLayout")
-  );
   return (
     <Suspense fallback={<AdminLoading />}>
       <AdminDashboardLayout>
@@ -66,9 +66,6 @@ function AdminPage({ children }: { children: React.ReactNode }) {
 
 // MFA setup page gets layout but no MFA gate (so user can set up MFA)
 function AdminMfaPage() {
-  const AdminDashboardLayout = lazy(
-    () => import("./components/AdminDashboardLayout")
-  );
   return (
     <Suspense fallback={<AdminLoading />}>
       <AdminDashboardLayout>

@@ -1,4 +1,5 @@
 import { ReactNode, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,12 @@ export default function AdminDashboardLayout({
   children,
 }: AdminDashboardLayoutProps) {
   const { user, loading, logout } = useAuth();
+
+  const noindexHelmet = (
+    <Helmet>
+      <meta name="robots" content="noindex, nofollow" />
+    </Helmet>
+  );
   const [location] = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -36,6 +43,7 @@ export default function AdminDashboardLayout({
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
+        {noindexHelmet}
         <div className="text-center space-y-4">
           <Loader2
             className="h-10 w-10 animate-spin mx-auto"
@@ -53,6 +61,7 @@ export default function AdminDashboardLayout({
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
+        {noindexHelmet}
         <Card className="w-full max-w-md p-8 space-y-6 shadow-lg border-border/60">
           <div className="flex flex-col items-center text-center space-y-4">
             <div
@@ -102,6 +111,7 @@ export default function AdminDashboardLayout({
   if (user.role !== "admin") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
+        {noindexHelmet}
         <Card className="w-full max-w-md p-8 space-y-6 shadow-lg border-border/60">
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="w-14 h-14 rounded-full bg-destructive/10 flex items-center justify-center">
@@ -186,6 +196,7 @@ export default function AdminDashboardLayout({
 
   return (
     <div className="min-h-screen bg-background">
+      {noindexHelmet}
       {/* Mobile header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-card border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
