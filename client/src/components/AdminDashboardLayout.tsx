@@ -17,6 +17,7 @@ import {
   Rss,
   Newspaper,
   Mail,
+  FlaskConical,
 } from "lucide-react";
 import { BRAND } from "@/lib/constants";
 import { LoginDialog } from "@/components/LoginDialog";
@@ -161,6 +162,12 @@ export default function AdminDashboardLayout({
       href: "/admin",
       icon: BarChart3,
       label: "Overview",
+      section: "Dashboard",
+    },
+    {
+      href: "/admin/experiments",
+      icon: FlaskConical,
+      label: "A/B Experiments",
       section: "Dashboard",
     },
     {
