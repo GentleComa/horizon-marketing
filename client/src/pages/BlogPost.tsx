@@ -75,16 +75,25 @@ export default function BlogPost() {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>{post.metaTitle ?? post.title} | Startup Anthology Blog</title>
-        <meta name="description" content={post.metaDescription ?? post.excerpt} />
+        <meta
+          name="description"
+          content={post.metaDescription ?? post.excerpt}
+        />
         <meta property="og:title" content={post.metaTitle ?? post.title} />
-        <meta property="og:description" content={post.metaDescription ?? post.excerpt} />
+        <meta
+          property="og:description"
+          content={post.metaDescription ?? post.excerpt}
+        />
         <meta property="og:type" content="article" />
         <meta
           property="og:url"
           content={`https://startupanthology.com/blog/${post.slug}`}
         />
         <meta property="og:site_name" content="Startup Anthology" />
-        <meta property="og:image" content={post.featuredImage ?? IMAGES.dashboardShowcase} />
+        <meta
+          property="og:image"
+          content={post.featuredImage ?? IMAGES.dashboardShowcase}
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <link
           rel="canonical"

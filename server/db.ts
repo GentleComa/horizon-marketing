@@ -813,7 +813,11 @@ export async function getBlogPostBySlug(slug: string) {
 /**
  * Get related published posts in same category, excluding the given slug.
  */
-export async function getRelatedBlogPosts(slug: string, category: string, limit: number) {
+export async function getRelatedBlogPosts(
+  slug: string,
+  category: string,
+  limit: number
+) {
   const db = await getDb();
   if (!db) return [];
   try {
@@ -855,10 +859,7 @@ export async function listAllBlogPosts() {
   try {
     const { blogPosts } = await import("../drizzle/schema");
     const { desc } = await import("drizzle-orm");
-    return await db
-      .select()
-      .from(blogPosts)
-      .orderBy(desc(blogPosts.createdAt));
+    return await db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
   } catch (error) {
     console.error("[Database] Failed to list all blog posts:", error);
     throw new Error("Database error. Please try again later.");
@@ -910,15 +911,18 @@ export async function createBlogPost(data: {
   if (!db) throw new Error("Database not available");
   try {
     const { blogPosts } = await import("../drizzle/schema");
-    const result = await db.insert(blogPosts).values({
-      ...data,
-      subtitle: data.subtitle ?? null,
-      featuredImage: data.featuredImage ?? null,
-      metaTitle: data.metaTitle ?? null,
-      metaDescription: data.metaDescription ?? null,
-      scheduledAt: data.scheduledAt ?? null,
-      publishedDate: data.publishedDate ?? null,
-    }).returning({ id: blogPosts.id });
+    const result = await db
+      .insert(blogPosts)
+      .values({
+        ...data,
+        subtitle: data.subtitle ?? null,
+        featuredImage: data.featuredImage ?? null,
+        metaTitle: data.metaTitle ?? null,
+        metaDescription: data.metaDescription ?? null,
+        scheduledAt: data.scheduledAt ?? null,
+        publishedDate: data.publishedDate ?? null,
+      })
+      .returning({ id: blogPosts.id });
     return result[0];
   } catch (error) {
     console.error("[Database] Failed to create blog post:", error);
@@ -929,24 +933,27 @@ export async function createBlogPost(data: {
 /**
  * Update an existing blog post.
  */
-export async function updateBlogPost(id: number, data: Partial<{
-  slug: string;
-  title: string;
-  subtitle: string | null;
-  excerpt: string;
-  category: string;
-  author: string;
-  content: string;
-  readTime: string;
-  publishedAt: string;
-  published: boolean;
-  status: "draft" | "published" | "scheduled";
-  featuredImage: string | null;
-  metaTitle: string | null;
-  metaDescription: string | null;
-  scheduledAt: Date | null;
-  publishedDate: Date | null;
-}>) {
+export async function updateBlogPost(
+  id: number,
+  data: Partial<{
+    slug: string;
+    title: string;
+    subtitle: string | null;
+    excerpt: string;
+    category: string;
+    author: string;
+    content: string;
+    readTime: string;
+    publishedAt: string;
+    published: boolean;
+    status: "draft" | "published" | "scheduled";
+    featuredImage: string | null;
+    metaTitle: string | null;
+    metaDescription: string | null;
+    scheduledAt: Date | null;
+    publishedDate: Date | null;
+  }>
+) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   try {
@@ -982,10 +989,7 @@ export async function publishScheduledPosts(): Promise<number> {
         updatedAt: now,
       })
       .where(
-        and(
-          eq(blogPosts.status, "scheduled"),
-          lte(blogPosts.scheduledAt, now)
-        )
+        and(eq(blogPosts.status, "scheduled"), lte(blogPosts.scheduledAt, now))
       )
       .returning({ id: blogPosts.id });
     if (result.length > 0) {

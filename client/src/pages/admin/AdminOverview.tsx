@@ -235,7 +235,9 @@ export default function AdminOverview() {
                     <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center shrink-0">
                       <item.Icon className="h-4 w-4 text-muted-foreground" />
                     </div>
-                    <p className="flex-1 text-sm truncate">{item.description}</p>
+                    <p className="flex-1 text-sm truncate">
+                      {item.description}
+                    </p>
                     <span className="text-xs text-muted-foreground shrink-0">
                       {relativeTime(item.time)}
                     </span>

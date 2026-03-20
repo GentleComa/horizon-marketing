@@ -134,7 +134,7 @@ export default function BlogPostEditor() {
 
   const { data: allPosts = [] } = trpc.blog.listAll.useQuery();
   const existingCategories = Array.from(
-    new Set(allPosts.map(p => p.category).filter(Boolean)),
+    new Set(allPosts.map(p => p.category).filter(Boolean))
   ).sort() as string[];
 
   // ─── Load existing post ───────────────────────────────────────────────────
@@ -637,13 +637,9 @@ export default function BlogPostEditor() {
               </label>
               <input
                 className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2"
-                style={
-                  { "--tw-ring-color": BRAND.gold } as React.CSSProperties
-                }
+                style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 value={form.author}
-                onChange={e =>
-                  setForm(f => ({ ...f, author: e.target.value }))
-                }
+                onChange={e => setForm(f => ({ ...f, author: e.target.value }))}
               />
             </section>
 
@@ -667,9 +663,7 @@ export default function BlogPostEditor() {
               </div>
               <input
                 className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background font-mono focus:outline-none focus:ring-2"
-                style={
-                  { "--tw-ring-color": BRAND.gold } as React.CSSProperties
-                }
+                style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 placeholder="my-article-slug"
                 value={form.slug}
                 onChange={e => handleSlugChange(e.target.value)}
@@ -684,9 +678,7 @@ export default function BlogPostEditor() {
                     <span className="opacity-40">your-slug-here</span>
                   )}
                 </span>
-                {slugIsAuto && (
-                  <span className="ml-1 opacity-60">(auto)</span>
-                )}
+                {slugIsAuto && <span className="ml-1 opacity-60">(auto)</span>}
               </p>
             </section>
 
@@ -700,9 +692,7 @@ export default function BlogPostEditor() {
               </label>
               <textarea
                 className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 resize-none"
-                style={
-                  { "--tw-ring-color": BRAND.gold } as React.CSSProperties
-                }
+                style={{ "--tw-ring-color": BRAND.gold } as React.CSSProperties}
                 rows={3}
                 maxLength={1000}
                 placeholder="One or two sentences shown on the blog index"

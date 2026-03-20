@@ -110,7 +110,7 @@ export default function BlogPostList() {
       utils.blog.listAll.invalidate();
       utils.blog.list.invalidate();
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const deleteMutation = trpc.blog.delete.useMutation({
@@ -119,7 +119,7 @@ export default function BlogPostList() {
       utils.blog.list.invalidate();
       setConfirmDelete(null);
     },
-    onError: (err) => toast.error(err.message),
+    onError: err => toast.error(err.message),
   });
 
   const toggleStatus = (post: Post) => {
@@ -131,9 +131,9 @@ export default function BlogPostList() {
   // ─── Counts ──────────────────────────────────────────────────────────────
 
   const total = posts.length;
-  const publishedCount = posts.filter((p) => p.status === "published").length;
-  const draftCount = posts.filter((p) => p.status === "draft").length;
-  const scheduledCount = posts.filter((p) => p.status === "scheduled").length;
+  const publishedCount = posts.filter(p => p.status === "published").length;
+  const draftCount = posts.filter(p => p.status === "draft").length;
+  const scheduledCount = posts.filter(p => p.status === "scheduled").length;
 
   // ─── Filter helpers ───────────────────────────────────────────────────────
 
@@ -141,10 +141,7 @@ export default function BlogPostList() {
     post.title.toLowerCase().includes(search.toLowerCase());
 
   const filterByTab = (tab: string): Post[] => {
-    const base =
-      tab === "all"
-        ? posts
-        : posts.filter((p) => p.status === tab);
+    const base = tab === "all" ? posts : posts.filter(p => p.status === tab);
     return base.filter(matchesSearch);
   };
 
@@ -286,7 +283,7 @@ export default function BlogPostList() {
     }
     return (
       <div className="space-y-3">
-        {filtered.map((post) => (
+        {filtered.map(post => (
           <PostRow key={post.id} post={post} />
         ))}
       </div>
@@ -302,7 +299,8 @@ export default function BlogPostList() {
         <div>
           <h1 className="text-2xl font-bold">Blog</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
-            {total} {total === 1 ? "post" : "posts"} — {publishedCount} published
+            {total} {total === 1 ? "post" : "posts"} — {publishedCount}{" "}
+            published
           </p>
         </div>
         <Button
@@ -321,7 +319,7 @@ export default function BlogPostList() {
           type="text"
           placeholder="Search by title…"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={e => setSearch(e.target.value)}
           className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring pr-8"
         />
         {search && (
@@ -339,9 +337,13 @@ export default function BlogPostList() {
       <Tabs defaultValue="all">
         <TabsList>
           <TabsTrigger value="all">All ({total})</TabsTrigger>
-          <TabsTrigger value="published">Published ({publishedCount})</TabsTrigger>
+          <TabsTrigger value="published">
+            Published ({publishedCount})
+          </TabsTrigger>
           <TabsTrigger value="draft">Drafts ({draftCount})</TabsTrigger>
-          <TabsTrigger value="scheduled">Scheduled ({scheduledCount})</TabsTrigger>
+          <TabsTrigger value="scheduled">
+            Scheduled ({scheduledCount})
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="all" className="mt-4">

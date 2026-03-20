@@ -59,7 +59,12 @@ const STATUS_BADGE: Record<
 function StatNote({
   variants,
 }: {
-  variants: { name: string; isControl: boolean; visitors: number; conversions: number }[];
+  variants: {
+    name: string;
+    isControl: boolean;
+    visitors: number;
+    conversions: number;
+  }[];
 }) {
   const control = variants.find(v => v.isControl);
   const challenger = variants.find(v => !v.isControl);
@@ -109,11 +114,7 @@ function StatNote({
   );
 }
 
-function CreateExperimentDialog({
-  onCreated,
-}: {
-  onCreated: () => void;
-}) {
+function CreateExperimentDialog({ onCreated }: { onCreated: () => void }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [page, setPage] = useState("");

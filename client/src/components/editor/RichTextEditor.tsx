@@ -12,13 +12,20 @@ interface RichTextEditorProps {
   placeholder?: string;
 }
 
-export default function RichTextEditor({ content, onChange, placeholder = "Start writing..." }: RichTextEditorProps) {
+export default function RichTextEditor({
+  content,
+  onChange,
+  placeholder = "Start writing...",
+}: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
         heading: { levels: [2, 3] }, // only H2 and H3
       }),
-      Link.configure({ openOnClick: false, HTMLAttributes: { rel: "noopener noreferrer" } }),
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: { rel: "noopener noreferrer" },
+      }),
       Image,
       Placeholder.configure({ placeholder }),
       Underline,
@@ -29,7 +36,8 @@ export default function RichTextEditor({ content, onChange, placeholder = "Start
     },
     editorProps: {
       attributes: {
-        class: "prose prose-neutral dark:prose-invert max-w-none min-h-[400px] focus:outline-none px-2 py-4 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5",
+        class:
+          "prose prose-neutral dark:prose-invert max-w-none min-h-[400px] focus:outline-none px-2 py-4 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5",
       },
     },
   });

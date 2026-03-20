@@ -5,7 +5,7 @@ const DEBOUNCE_MS = 2000;
 export function useAutosave<T>(
   key: string,
   data: T,
-  enabled: boolean = true,
+  enabled: boolean = true
 ): void {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dataRef = useRef(data);

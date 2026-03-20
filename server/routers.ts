@@ -932,7 +932,11 @@ export const appRouter = router({
       )
       .query(async ({ input }) => {
         try {
-          return await getRelatedBlogPosts(input.slug, input.category, input.limit);
+          return await getRelatedBlogPosts(
+            input.slug,
+            input.category,
+            input.limit
+          );
         } catch (error) {
           throw new TRPCError({
             code: "INTERNAL_SERVER_ERROR",
@@ -1003,7 +1007,13 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         try {
           const readTime = calcReadTime(input.content);
-          const publishedAt = input.publishedAt ?? new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+          const publishedAt =
+            input.publishedAt ??
+            new Date().toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            });
           const publishedDate =
             input.status === "published"
               ? (input.publishedDate ?? new Date())

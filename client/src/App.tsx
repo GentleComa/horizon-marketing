@@ -35,9 +35,7 @@ const MfaSetup = lazy(() => import("./pages/admin/MfaSetup"));
 const MfaGate = lazy(() => import("./pages/admin/MfaGate"));
 const ChangelogManager = lazy(() => import("./pages/admin/ChangelogManager"));
 const BlogPostList = lazy(() => import("./pages/admin/blog/BlogPostList"));
-const BlogPostEditor = lazy(
-  () => import("./pages/admin/blog/BlogPostEditor")
-);
+const BlogPostEditor = lazy(() => import("./pages/admin/blog/BlogPostEditor"));
 const ContactSubmissions = lazy(
   () => import("./pages/admin/ContactSubmissions")
 );

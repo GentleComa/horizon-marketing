@@ -44,7 +44,9 @@ async function startServer() {
           defaultSrc: ["'self'"],
           scriptSrc: [
             "'self'",
-            ...(process.env.NODE_ENV !== "production" ? ["'unsafe-inline'"] : []),
+            ...(process.env.NODE_ENV !== "production"
+              ? ["'unsafe-inline'"]
+              : []),
             "https://formspree.io",
             "https://fonts.googleapis.com",
             "https://js.hcaptcha.com",
