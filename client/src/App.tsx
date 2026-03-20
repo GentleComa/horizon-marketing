@@ -34,7 +34,7 @@ const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
 const MfaSetup = lazy(() => import("./pages/admin/MfaSetup"));
 const MfaGate = lazy(() => import("./pages/admin/MfaGate"));
 const ChangelogManager = lazy(() => import("./pages/admin/ChangelogManager"));
-const AdminBlog = lazy(() => import("./pages/admin/AdminBlog"));
+const BlogPostList = lazy(() => import("./pages/admin/blog/BlogPostList"));
 const BlogPostEditor = lazy(
   () => import("./pages/admin/blog/BlogPostEditor")
 );
@@ -147,13 +147,7 @@ function Router() {
               </Suspense>
             </AdminPage>
           </Route>
-          <Route path="/admin/blog">
-            <AdminPage>
-              <Suspense fallback={<AdminLoading />}>
-                <AdminBlog />
-              </Suspense>
-            </AdminPage>
-          </Route>
+          {/* Blog CMS — specific routes before general */}
           <Route path="/admin/blog/new">
             <AdminPage>
               <Suspense fallback={<AdminLoading />}>
@@ -165,6 +159,13 @@ function Router() {
             <AdminPage>
               <Suspense fallback={<AdminLoading />}>
                 <BlogPostEditor />
+              </Suspense>
+            </AdminPage>
+          </Route>
+          <Route path="/admin/blog">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <BlogPostList />
               </Suspense>
             </AdminPage>
           </Route>

@@ -1,4 +1,4 @@
-import AdminDashboardLayout from "@/components/AdminDashboardLayout";
+// Note: AdminDashboardLayout is applied by App.tsx — do not wrap here
 import { trpc } from "@/lib/trpc";
 import { BRAND } from "@/lib/constants";
 import { useState } from "react";
@@ -144,8 +144,7 @@ export default function ChangelogManager() {
   const versions = Object.keys(grouped).reverse();
 
   return (
-    <AdminDashboardLayout>
-      <div className="p-6 max-w-4xl mx-auto">
+    <div className="p-6 max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
@@ -417,7 +416,6 @@ export default function ChangelogManager() {
             ))}
           </div>
         )}
-      </div>
-    </AdminDashboardLayout>
+    </div>
   );
 }
