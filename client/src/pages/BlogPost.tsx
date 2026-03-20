@@ -74,17 +74,17 @@ export default function BlogPost() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>{post.title} | Startup Anthology Blog</title>
-        <meta name="description" content={post.excerpt} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.excerpt} />
+        <title>{post.metaTitle ?? post.title} | Startup Anthology Blog</title>
+        <meta name="description" content={post.metaDescription ?? post.excerpt} />
+        <meta property="og:title" content={post.metaTitle ?? post.title} />
+        <meta property="og:description" content={post.metaDescription ?? post.excerpt} />
         <meta property="og:type" content="article" />
         <meta
           property="og:url"
           content={`https://startupanthology.com/blog/${post.slug}`}
         />
         <meta property="og:site_name" content="Startup Anthology" />
-        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta property="og:image" content={post.featuredImage ?? IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
         <link
           rel="canonical"
@@ -92,6 +92,16 @@ export default function BlogPost() {
         />
       </Helmet>
       <Nav />
+      {/* Featured image hero — only shown when set */}
+      {post.featuredImage && (
+        <div className="w-full max-h-[400px] overflow-hidden">
+          <img
+            src={post.featuredImage}
+            alt={post.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      )}
       <main className="pt-16">
         {/* Article header */}
         <section className="py-16 lg:py-20">
@@ -130,6 +140,11 @@ export default function BlogPost() {
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-4">
               {post.title}
             </h1>
+            {post.subtitle && (
+              <p className="text-xl text-muted-foreground leading-relaxed mb-6">
+                {post.subtitle}
+              </p>
+            )}
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
               {post.excerpt}
             </p>

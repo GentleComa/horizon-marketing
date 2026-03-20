@@ -198,6 +198,15 @@ export default function Blog() {
                     key={post.slug}
                     className="p-6 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow"
                   >
+                    {post.featuredImage && (
+                      <div className="mb-3 rounded-lg overflow-hidden max-h-48">
+                        <img
+                          src={post.featuredImage}
+                          alt={post.title}
+                          className="w-full h-48 object-cover"
+                        />
+                      </div>
+                    )}
                     <div className="flex flex-wrap items-center gap-3 mb-3">
                       <span
                         className="text-xs font-medium px-2.5 py-1 rounded-full"
@@ -220,6 +229,11 @@ export default function Blog() {
                     <h2 className="text-xl font-bold mb-2 font-serif">
                       {post.title}
                     </h2>
+                    {post.subtitle && (
+                      <p className="text-sm font-medium text-foreground/80 mb-2 leading-snug">
+                        {post.subtitle}
+                      </p>
+                    )}
                     <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                       {post.excerpt}
                     </p>
