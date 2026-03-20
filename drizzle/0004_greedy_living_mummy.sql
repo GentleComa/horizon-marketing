@@ -1,0 +1,2 @@
+-- This migration was superseded by 0005_giant_jetstream.sql (added pgEnum for blog_status).
+-- Stub retained so the migration journal sequence is intact.
