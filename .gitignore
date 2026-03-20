@@ -111,3 +111,6 @@ temp/
 
 # Claude Code session artifacts
 .agent-log.md
+
+# Git worktrees
+.worktrees/
