@@ -925,8 +925,8 @@ export const appRouter = router({
     getRelated: publicProcedure
       .input(
         z.object({
-          slug: z.string(),
-          category: z.string(),
+          slug: z.string().min(1).max(255),
+          category: z.string().min(1).max(255),
           limit: z.number().int().min(1).max(5).default(3),
         })
       )
@@ -990,12 +990,12 @@ export const appRouter = router({
           category: z.string().min(1).max(100),
           author: z.string().max(255).default("Startup Anthology"),
           content: z.string().min(1),
-          publishedAt: z.string().min(1).max(50),
+          publishedAt: z.string().min(1).max(50).optional(),
           published: z.boolean().default(false),
           status: z.enum(["draft", "published", "scheduled"]).default("draft"),
-          featuredImage: z.string().nullable().optional(),
+          featuredImage: z.string().url().max(2048).nullable().optional(),
           metaTitle: z.string().max(255).nullable().optional(),
-          metaDescription: z.string().nullable().optional(),
+          metaDescription: z.string().max(500).nullable().optional(),
           scheduledAt: z.date().nullable().optional(),
           publishedDate: z.date().nullable().optional(),
         })
@@ -1003,6 +1003,7 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         try {
           const readTime = calcReadTime(input.content);
+          const publishedAt = input.publishedAt ?? new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
           const publishedDate =
             input.status === "published"
               ? (input.publishedDate ?? new Date())
@@ -1016,7 +1017,7 @@ export const appRouter = router({
             author: input.author,
             content: input.content,
             readTime,
-            publishedAt: input.publishedAt,
+            publishedAt,
             published: input.published,
             status: input.status,
             featuredImage: input.featuredImage ?? null,
@@ -1054,9 +1055,9 @@ export const appRouter = router({
           publishedAt: z.string().min(1).max(50).optional(),
           published: z.boolean().optional(),
           status: z.enum(["draft", "published", "scheduled"]).optional(),
-          featuredImage: z.string().nullable().optional(),
+          featuredImage: z.string().url().max(2048).nullable().optional(),
           metaTitle: z.string().max(255).nullable().optional(),
-          metaDescription: z.string().nullable().optional(),
+          metaDescription: z.string().max(500).nullable().optional(),
           scheduledAt: z.date().nullable().optional(),
           publishedDate: z.date().nullable().optional(),
         })

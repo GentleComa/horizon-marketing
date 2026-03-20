@@ -818,7 +818,7 @@ export async function getRelatedBlogPosts(slug: string, category: string, limit:
   if (!db) return [];
   try {
     const { blogPosts } = await import("../drizzle/schema");
-    const { desc } = await import("drizzle-orm");
+    const { and, ne, desc } = await import("drizzle-orm");
     const rows = await db
       .select({
         id: blogPosts.id,
@@ -830,12 +830,16 @@ export async function getRelatedBlogPosts(slug: string, category: string, limit:
         publishedAt: blogPosts.publishedAt,
       })
       .from(blogPosts)
-      .where(eq(blogPosts.status, "published"))
+      .where(
+        and(
+          eq(blogPosts.status, "published"),
+          eq(blogPosts.category, category),
+          ne(blogPosts.slug, slug)
+        )
+      )
       .orderBy(desc(blogPosts.createdAt))
-      .limit(20);
-    return rows
-      .filter(p => p.category === category && p.slug !== slug)
-      .slice(0, limit);
+      .limit(limit);
+    return rows;
   } catch (error) {
     console.error("[Database] Failed to get related blog posts:", error);
     throw new Error("Failed to load related posts. Please try again.");
