@@ -134,6 +134,16 @@ async function startServer() {
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
+
+  // Auto-publish scheduled posts every 60 seconds
+  setInterval(async () => {
+    try {
+      const { publishScheduledPosts } = await import("../db");
+      await publishScheduledPosts();
+    } catch (err) {
+      console.error("[Scheduler] Failed to publish scheduled posts:", err);
+    }
+  }, 60_000);
 }
 
 startServer().catch(console.error);

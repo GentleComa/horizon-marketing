@@ -963,6 +963,42 @@ export async function updateBlogPost(id: number, data: Partial<{
 }
 
 /**
+ * Publish all posts with status="scheduled" whose scheduledAt is in the past.
+ * Called by the server scheduler every 60 seconds.
+ */
+export async function publishScheduledPosts(): Promise<number> {
+  const db = await getDb();
+  if (!db) return 0;
+  try {
+    const { blogPosts } = await import("../drizzle/schema");
+    const { and, lte } = await import("drizzle-orm");
+    const now = new Date();
+    const result = await db
+      .update(blogPosts)
+      .set({
+        status: "published",
+        published: true, // keep legacy column in sync
+        publishedDate: now,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(blogPosts.status, "scheduled"),
+          lte(blogPosts.scheduledAt, now)
+        )
+      )
+      .returning({ id: blogPosts.id });
+    if (result.length > 0) {
+      console.log(`[Scheduler] Published ${result.length} scheduled post(s).`);
+    }
+    return result.length;
+  } catch (error) {
+    console.error("[Database] Failed to publish scheduled posts:", error);
+    throw new Error("Failed to publish scheduled posts.");
+  }
+}
+
+/**
  * Delete a blog post by ID.
  */
 export async function deleteBlogPost(id: number) {

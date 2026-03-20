@@ -2,7 +2,7 @@
  * BlogPostEditor — handles both /admin/blog/new (create) and /admin/blog/:id/edit (edit).
  * Does NOT wrap itself in AdminDashboardLayout — App.tsx AdminPage wrapper handles that.
  */
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { BRAND } from "@/lib/constants";
@@ -108,6 +108,11 @@ export default function BlogPostEditor() {
 
   const slugManuallyEdited = useRef(false);
   const formPopulated = useRef(false);
+
+  const wordCount = useMemo(() => {
+    const text = form.content.replace(/<[^>]+>/g, " ");
+    return text.trim().split(/\s+/).filter(Boolean).length;
+  }, [form.content]);
 
   // ─── Autosave ──────────────────────────────────────────────────────────────
 
@@ -469,6 +474,13 @@ export default function BlogPostEditor() {
               }))
             }
           />
+
+          {/* Word count / read time status bar */}
+          <div className="text-xs text-muted-foreground mt-2 px-1 flex items-center gap-3">
+            <span>{wordCount.toLocaleString()} words</span>
+            <span>·</span>
+            <span>{form.readTime}</span>
+          </div>
         </div>
 
         {/* Sidebar overlay backdrop (mobile) */}
