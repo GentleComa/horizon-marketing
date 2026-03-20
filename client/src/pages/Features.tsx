@@ -174,7 +174,8 @@ export default function Features() {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>
-          Horizon Features — Financial Modeling Without the Spreadsheet | Startup Anthology
+          Horizon Features — Financial Modeling Without the Spreadsheet |
+          Startup Anthology
         </title>
         <meta
           name="description"

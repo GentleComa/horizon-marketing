@@ -33,3 +33,9 @@ pnpm-lock.yaml
 # OS files
 .DS_Store
 Thumbs.db
+
+# Drizzle auto-generated metadata
+drizzle/meta/
+
+# Local Claude Code settings
+.claude/

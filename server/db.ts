@@ -706,7 +706,9 @@ export async function deleteRefreshToken(tokenHash: string): Promise<void> {
   if (!db) throw new Error("Database not available");
   try {
     const { refreshTokens } = await import("../drizzle/schema");
-    await db.delete(refreshTokens).where(eq(refreshTokens.tokenHash, tokenHash));
+    await db
+      .delete(refreshTokens)
+      .where(eq(refreshTokens.tokenHash, tokenHash));
   } catch (error) {
     console.error("[Database] Failed to delete refresh token:", error);
     throw new Error("Failed to revoke session. Please try again.");
@@ -716,14 +718,19 @@ export async function deleteRefreshToken(tokenHash: string): Promise<void> {
 /**
  * Delete all refresh tokens for a user (used on password reset).
  */
-export async function deleteAllRefreshTokensForUser(userId: number): Promise<void> {
+export async function deleteAllRefreshTokensForUser(
+  userId: number
+): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   try {
     const { refreshTokens } = await import("../drizzle/schema");
     await db.delete(refreshTokens).where(eq(refreshTokens.userId, userId));
   } catch (error) {
-    console.error("[Database] Failed to delete refresh tokens for user:", error);
+    console.error(
+      "[Database] Failed to delete refresh tokens for user:",
+      error
+    );
     throw new Error("Failed to invalidate sessions. Please try again.");
   }
 }

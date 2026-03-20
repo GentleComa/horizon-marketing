@@ -201,10 +201,7 @@ export default function Home() {
           content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
-        <meta
-          property="og:url"
-          content="https://www.startupanthology.com/"
-        />
+        <meta property="og:url" content="https://www.startupanthology.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta

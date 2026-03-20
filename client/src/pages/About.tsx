@@ -38,7 +38,8 @@ export default function About() {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>
-          About Startup Anthology — Your Finances Deserve Better Than a Spreadsheet
+          About Startup Anthology — Your Finances Deserve Better Than a
+          Spreadsheet
         </title>
         <meta
           name="description"

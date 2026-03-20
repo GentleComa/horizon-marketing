@@ -176,7 +176,8 @@ export default function Pricing() {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>
-          Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup Anthology
+          Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup
+          Anthology
         </title>
         <meta
           name="description"
