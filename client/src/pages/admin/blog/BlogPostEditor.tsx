@@ -9,9 +9,24 @@ import { BRAND } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import RichTextEditor from "@/components/editor/RichTextEditor";
-import { titleToSlug } from "@/lib/blogUtils";
+import { titleToSlug, calculateReadTime } from "@/lib/blogUtils";
+import { useAutosave, loadDraft, clearDraft } from "@/hooks/useAutosave";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import {
   ArrowLeft,
+  ChevronsUpDown,
   Image as ImageIcon,
   Loader2,
   RefreshCw,
@@ -29,6 +44,7 @@ interface PostForm {
   category: string;
   author: string;
   content: string;
+  readTime: string;
   featuredImage: string;
   metaTitle: string;
   metaDescription: string;
@@ -44,6 +60,7 @@ const EMPTY: PostForm = {
   category: "",
   author: "Startup Anthology",
   content: "",
+  readTime: "",
   featuredImage: "",
   metaTitle: "",
   metaDescription: "",
@@ -86,9 +103,34 @@ export default function BlogPostEditor() {
   const [showFeaturedImageInput, setShowFeaturedImageInput] = useState(false);
   const [featuredImageInputValue, setFeaturedImageInputValue] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [categoryOpen, setCategoryOpen] = useState(false);
+  const [hasDraft, setHasDraft] = useState(false);
 
   const slugManuallyEdited = useRef(false);
   const formPopulated = useRef(false);
+
+  // ─── Autosave ──────────────────────────────────────────────────────────────
+
+  const draftKey = `blog-draft-${isNew ? "new" : postId}`;
+  useAutosave(draftKey, form);
+
+  // ─── Draft restore offer ──────────────────────────────────────────────────
+
+  useEffect(() => {
+    const saved = loadDraft<PostForm>(draftKey);
+    if (saved && saved.title) {
+      setHasDraft(true);
+    }
+    // Only run once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ─── Category suggestions from existing posts ──────────────────────────────
+
+  const { data: allPosts = [] } = trpc.blog.listAll.useQuery();
+  const existingCategories = Array.from(
+    new Set(allPosts.map(p => p.category).filter(Boolean)),
+  ).sort() as string[];
 
   // ─── Load existing post ───────────────────────────────────────────────────
 
@@ -109,6 +151,7 @@ export default function BlogPostEditor() {
         category: post.category ?? "",
         author: post.author ?? "Startup Anthology",
         content: post.content ?? "",
+        readTime: post.readTime ?? "",
         featuredImage: post.featuredImage ?? "",
         metaTitle: post.metaTitle ?? "",
         metaDescription: post.metaDescription ?? "",
@@ -124,6 +167,7 @@ export default function BlogPostEditor() {
 
   const createMutation = trpc.blog.create.useMutation({
     onSuccess: () => {
+      clearDraft(draftKey);
       utils.blog.listAll.invalidate();
       utils.blog.list.invalidate();
       toast.success("Post created.");
@@ -134,6 +178,7 @@ export default function BlogPostEditor() {
 
   const updateMutation = trpc.blog.update.useMutation({
     onSuccess: () => {
+      clearDraft(draftKey);
       utils.blog.listAll.invalidate();
       utils.blog.list.invalidate();
       toast.success("Post saved.");
@@ -218,7 +263,6 @@ export default function BlogPostEditor() {
 
   // ─── Render ───────────────────────────────────────────────────────────────
 
-  const autoSlug = titleToSlug(form.title);
   const slugIsAuto = !slugManuallyEdited.current && !!form.title;
 
   // Convert scheduledAt Date to datetime-local string (local time)
@@ -230,6 +274,39 @@ export default function BlogPostEditor() {
 
   return (
     <div className="flex flex-col min-h-full">
+      {/* ── Draft restore banner ── */}
+      {hasDraft && (
+        <div className="bg-yellow-50 dark:bg-yellow-950/30 border-b border-yellow-200 dark:border-yellow-800 px-4 py-2.5 flex items-center gap-3 text-sm">
+          <span className="text-yellow-800 dark:text-yellow-200 flex-1">
+            You have unsaved changes from a previous session.
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              const saved = loadDraft<PostForm>(draftKey);
+              if (saved) {
+                setForm(saved);
+                slugManuallyEdited.current = true;
+              }
+              setHasDraft(false);
+            }}
+            className="text-xs font-medium px-2.5 py-1 rounded bg-yellow-200 dark:bg-yellow-800 text-yellow-900 dark:text-yellow-100 hover:bg-yellow-300 dark:hover:bg-yellow-700 transition-colors"
+          >
+            Restore
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              clearDraft(draftKey);
+              setHasDraft(false);
+            }}
+            className="text-xs font-medium px-2.5 py-1 rounded border border-yellow-300 dark:border-yellow-700 text-yellow-800 dark:text-yellow-200 hover:bg-yellow-100 dark:hover:bg-yellow-900 transition-colors"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* ── Header bar ── */}
       <div className="sticky top-0 z-10 border-b border-border bg-background">
         <div className="flex items-center justify-between px-4 py-3 gap-3">
@@ -384,7 +461,13 @@ export default function BlogPostEditor() {
           {/* Rich text editor */}
           <RichTextEditor
             content={form.content}
-            onChange={html => setForm(f => ({ ...f, content: html }))}
+            onChange={html =>
+              setForm(f => ({
+                ...f,
+                content: html,
+                readTime: calculateReadTime(html),
+              }))
+            }
           />
         </div>
 
@@ -476,17 +559,63 @@ export default function BlogPostEditor() {
               <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1">
                 Category
               </label>
-              <input
-                className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2"
-                style={
-                  { "--tw-ring-color": BRAND.gold } as React.CSSProperties
-                }
-                placeholder="e.g. SaaS & Subscriptions"
-                value={form.category}
-                onChange={e =>
-                  setForm(f => ({ ...f, category: e.target.value }))
-                }
-              />
+              <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className="w-full flex items-center justify-between text-sm px-3 py-2 rounded-lg border border-border bg-background hover:bg-secondary/40 transition-colors focus:outline-none focus:ring-2"
+                    style={
+                      { "--tw-ring-color": BRAND.gold } as React.CSSProperties
+                    }
+                  >
+                    <span
+                      className={
+                        form.category ? "" : "text-muted-foreground/60"
+                      }
+                    >
+                      {form.category || "e.g. SaaS & Subscriptions"}
+                    </span>
+                    <ChevronsUpDown className="h-3.5 w-3.5 text-muted-foreground shrink-0 ml-2" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent
+                  className="p-0 w-[--radix-popover-trigger-width]"
+                  align="start"
+                >
+                  <Command>
+                    <CommandInput
+                      placeholder="Search or type new..."
+                      value={form.category}
+                      onValueChange={val =>
+                        setForm(f => ({ ...f, category: val }))
+                      }
+                    />
+                    <CommandList>
+                      <CommandEmpty>
+                        <span className="text-xs text-muted-foreground">
+                          Press Enter to use &ldquo;{form.category}&rdquo;
+                        </span>
+                      </CommandEmpty>
+                      {existingCategories.length > 0 && (
+                        <CommandGroup heading="Existing categories">
+                          {existingCategories.map(cat => (
+                            <CommandItem
+                              key={cat}
+                              value={cat}
+                              onSelect={val => {
+                                setForm(f => ({ ...f, category: val }));
+                                setCategoryOpen(false);
+                              }}
+                            >
+                              {cat}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      )}
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
             </section>
 
             {/* ── Author ── */}
