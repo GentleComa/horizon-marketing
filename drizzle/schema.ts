@@ -295,10 +295,20 @@ export const blogPosts = pgTable(
       .notNull(),
     publishedAt: varchar("publishedAt", { length: 50 }).notNull(),
     published: boolean("published").default(true).notNull(),
+    status: varchar("status", { length: 20 }).default("draft").notNull(),
+    subtitle: text("subtitle"),
+    featuredImage: text("featuredImage"),
+    metaTitle: varchar("metaTitle", { length: 255 }),
+    metaDescription: text("metaDescription"),
+    scheduledAt: timestamp("scheduledAt"),
+    publishedDate: timestamp("publishedDate"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     updatedAt: timestamp("updatedAt").defaultNow().notNull(),
   },
-  table => [index("blog_posts_published_idx").on(table.published)]
+  table => [
+    index("blog_posts_published_idx").on(table.published),
+    index("blog_posts_status_idx").on(table.status),
+  ]
 );
 
 export type BlogPost = typeof blogPosts.$inferSelect;
