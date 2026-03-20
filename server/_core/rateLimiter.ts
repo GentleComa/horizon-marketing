@@ -39,18 +39,3 @@ export const strictLimiter = rateLimit({
     });
   },
 });
-
-/**
- * Auth endpoints limiter for OAuth callbacks
- * Limits: 10 requests per 15 minutes per IP
- */
-export const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10, // 10 requests per window
-  message: "Too many authentication attempts, please try again later",
-  standardHeaders: true,
-  legacyHeaders: false,
-  validate: { xForwardedForHeader: false },
-  // Skip successful auth requests to allow legitimate users
-  skipSuccessfulRequests: true,
-});

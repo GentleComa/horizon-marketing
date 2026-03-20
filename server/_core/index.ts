@@ -4,12 +4,11 @@ import { createServer } from "http";
 import net from "net";
 import helmet from "helmet";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerAuthRoutes } from "./oauth";
 import { registerRssRoute } from "../rss";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
-import { apiLimiter, authLimiter, strictLimiter } from "./rateLimiter";
+import { apiLimiter, strictLimiter } from "./rateLimiter";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -45,7 +44,7 @@ async function startServer() {
           defaultSrc: ["'self'"],
           scriptSrc: [
             "'self'",
-            "'unsafe-inline'",
+            ...(process.env.NODE_ENV !== "production" ? ["'unsafe-inline'"] : []),
             "https://formspree.io",
             "https://fonts.googleapis.com",
             "https://js.hcaptcha.com",
@@ -93,10 +92,6 @@ async function startServer() {
   // Body parser
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ limit: "1mb", extended: true }));
-
-  // Auth routes with rate limiting
-  app.use("/api/auth", authLimiter);
-  registerAuthRoutes(app);
 
   // RSS feed
   registerRssRoute(app as any);
