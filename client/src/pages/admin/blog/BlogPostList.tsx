@@ -23,28 +23,13 @@ import {
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-type PostStatus = "draft" | "published" | "scheduled";
+import type { AppRouter } from "../../../../../server/routers";
+import type { inferRouterOutputs } from "@trpc/server";
 
-interface Post {
-  id: number;
-  slug: string;
-  title: string;
-  subtitle: string | null;
-  excerpt: string;
-  category: string;
-  author: string;
-  readTime: string;
-  publishedAt: string;
-  published: boolean;
-  status: PostStatus;
-  featuredImage: string | null;
-  metaTitle: string | null;
-  metaDescription: string | null;
-  scheduledAt: Date | null;
-  publishedDate: Date | null;
-  createdAt: Date;
-  updatedAt: Date;
-}
+type RouterOutputs = inferRouterOutputs<AppRouter>;
+// Inferred from the tRPC router — stays in sync with schema changes automatically
+type Post = RouterOutputs["blog"]["listAll"][number];
+type PostStatus = Post["status"];
 
 // ─── StatusBadge ─────────────────────────────────────────────────────────────
 
