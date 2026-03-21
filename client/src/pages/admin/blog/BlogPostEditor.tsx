@@ -614,6 +614,13 @@ export default function BlogPostEditor() {
                       onValueChange={val =>
                         setForm(f => ({ ...f, category: val }))
                       }
+                      onKeyDown={e => {
+                        if (e.key === "Enter" && form.category.trim()) {
+                          e.preventDefault();
+                          setCategoryOpen(false);
+                        }
+                        if (e.key === "Escape") setCategoryOpen(false);
+                      }}
                     />
                     <CommandList>
                       <CommandEmpty>
