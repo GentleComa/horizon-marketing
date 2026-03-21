@@ -50,18 +50,17 @@ const plugins = [
       ],
     },
     workbox: {
+      // Precache all app assets. Workbox computes a revision hash for each file
+      // so the cache is always updated on deploy — no stale HTML/JS/CSS.
+      globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+      // For SPA navigation (e.g. /features, /blog/:slug), serve the precached
+      // index.html. API routes are excluded so they always hit the network.
+      navigateFallback: "/index.html",
+      navigateFallbackDenylist: [/^\/api\//],
+      // Only use runtime caching for images (they don't change with deploys).
+      // JS/CSS/HTML are covered by precaching above — do NOT add a separate
+      // runtime cache for them, or stale chunks will be served after a deploy.
       runtimeCaching: [
-        {
-          urlPattern: /\.(?:js|css|woff2?|ttf|otf|eot)$/i,
-          handler: "CacheFirst",
-          options: {
-            cacheName: "static-assets",
-            expiration: {
-              maxEntries: 100,
-              maxAgeSeconds: 60 * 60 * 24 * 30,
-            },
-          },
-        },
         {
           urlPattern: /\.(?:png|jpg|jpeg|gif|svg|ico|webp)$/i,
           handler: "CacheFirst",
@@ -73,19 +72,7 @@ const plugins = [
             },
           },
         },
-        {
-          urlPattern: /^\/(?!api\/).*/,
-          handler: "StaleWhileRevalidate",
-          options: {
-            cacheName: "pages",
-            expiration: {
-              maxEntries: 50,
-              maxAgeSeconds: 60 * 60 * 24 * 7,
-            },
-          },
-        },
       ],
-      globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
     },
     devOptions: {
       enabled: false,
