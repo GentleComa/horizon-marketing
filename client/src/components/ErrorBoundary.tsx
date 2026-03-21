@@ -18,6 +18,26 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   static getDerivedStateFromError(error: Error): State {
+    // ChunkLoadError: the client has stale JS chunk hashes after a new deploy.
+    // Reload once automatically to fetch the latest assets.
+    const isChunkError =
+      error.name === "ChunkLoadError" ||
+      /dynamically imported module|Failed to fetch dynamically|Importing a module script failed/i.test(
+        error.message ?? ""
+      );
+
+    if (isChunkError) {
+      const RELOAD_KEY = "chunkErrorReloaded";
+      const lastReload = Number(sessionStorage.getItem(RELOAD_KEY) ?? "0");
+      const tooRecent = Date.now() - lastReload < 15_000; // 15 s guard
+      if (!tooRecent) {
+        sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+        window.location.reload();
+        // Return no-error state so nothing renders during the reload
+        return { hasError: false, error: null };
+      }
+    }
+
     return { hasError: true, error };
   }
 

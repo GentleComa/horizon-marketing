@@ -7,8 +7,13 @@ import type { TrpcContext } from "./context";
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
   errorFormatter({ shape, error }) {
-    // Always log the full error server-side for debugging
-    console.error("[tRPC Error]", error.cause ?? error);
+    // Log unexpected errors for debugging. Skip routine auth rejections (UNAUTHORIZED /
+    // FORBIDDEN) — those are expected and would pollute the logs.
+    const isRoutineAuth =
+      error.code === "UNAUTHORIZED" || error.code === "FORBIDDEN";
+    if (!isRoutineAuth) {
+      console.error("[tRPC Error]", error.cause ?? error);
+    }
 
     // ZodError: return field-level validation messages so the client can display them
     if (error.cause instanceof ZodError) {
