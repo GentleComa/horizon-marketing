@@ -48,6 +48,7 @@ interface PostForm {
   featuredImage: string;
   metaTitle: string;
   metaDescription: string;
+  targetKeyword: string;
   status: "draft" | "published" | "scheduled";
   scheduledAt: Date | null;
 }
@@ -64,6 +65,7 @@ const EMPTY: PostForm = {
   featuredImage: "",
   metaTitle: "",
   metaDescription: "",
+  targetKeyword: "",
   status: "draft",
   scheduledAt: null,
 };
@@ -100,6 +102,9 @@ export default function BlogPostEditor() {
   const postId = parseInt(id ?? "0");
 
   const [form, setForm] = useState<PostForm>(EMPTY);
+  // Incremented when server post data first loads — forces TipTap to reinitialize
+  // with the correct content (TipTap ignores `content` prop changes after init).
+  const [contentKey, setContentKey] = useState(0);
   const [showFeaturedImageInput, setShowFeaturedImageInput] = useState(false);
   const [featuredImageInputValue, setFeaturedImageInputValue] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -160,9 +165,15 @@ export default function BlogPostEditor() {
         featuredImage: post.featuredImage ?? "",
         metaTitle: post.metaTitle ?? "",
         metaDescription: post.metaDescription ?? "",
+        targetKeyword:
+          (post as { targetKeyword?: string | null }).targetKeyword ?? "",
         status: (post.status as PostForm["status"]) ?? "draft",
         scheduledAt: post.scheduledAt ? new Date(post.scheduledAt) : null,
       });
+      // Force TipTap to reinitialize with the loaded content.
+      // TipTap's useEditor only uses `content` on first mount; changing the prop
+      // later has no effect. Bumping this key remounts the editor with fresh content.
+      setContentKey(k => k + 1);
     }
   }, [post]);
 
@@ -234,6 +245,7 @@ export default function BlogPostEditor() {
       featuredImage: form.featuredImage || undefined,
       metaTitle: form.metaTitle || undefined,
       metaDescription: form.metaDescription || undefined,
+      targetKeyword: form.targetKeyword || undefined,
       status,
       scheduledAt: form.scheduledAt ?? undefined,
     };
@@ -463,8 +475,9 @@ export default function BlogPostEditor() {
             )}
           </div>
 
-          {/* Rich text editor */}
+          {/* Rich text editor — key forces remount when post data loads */}
           <RichTextEditor
+            key={contentKey}
             content={form.content}
             onChange={html =>
               setForm(f => ({
@@ -713,6 +726,24 @@ export default function BlogPostEditor() {
               </summary>
 
               <div className="mt-3 space-y-3">
+                {/* Target keyword */}
+                <div>
+                  <label className="block text-xs text-muted-foreground mb-1">
+                    Target keyword
+                  </label>
+                  <input
+                    className="w-full text-sm px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2"
+                    style={
+                      { "--tw-ring-color": BRAND.gold } as React.CSSProperties
+                    }
+                    placeholder="e.g. cash flow for contractors"
+                    value={form.targetKeyword}
+                    onChange={e =>
+                      setForm(f => ({ ...f, targetKeyword: e.target.value }))
+                    }
+                  />
+                </div>
+
                 {/* Meta title */}
                 <div>
                   <label className="block text-xs text-muted-foreground mb-1">

@@ -904,6 +904,7 @@ export async function createBlogPost(data: {
   featuredImage?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  targetKeyword?: string | null;
   scheduledAt?: Date | null;
   publishedDate?: Date | null;
 }) {
@@ -919,6 +920,7 @@ export async function createBlogPost(data: {
         featuredImage: data.featuredImage ?? null,
         metaTitle: data.metaTitle ?? null,
         metaDescription: data.metaDescription ?? null,
+        targetKeyword: data.targetKeyword ?? null,
         scheduledAt: data.scheduledAt ?? null,
         publishedDate: data.publishedDate ?? null,
       })
@@ -950,6 +952,7 @@ export async function updateBlogPost(
     featuredImage: string | null;
     metaTitle: string | null;
     metaDescription: string | null;
+    targetKeyword: string | null;
     scheduledAt: Date | null;
     publishedDate: Date | null;
   }>

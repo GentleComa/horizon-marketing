@@ -310,6 +310,8 @@ export const blogPosts = pgTable(
     scheduledAt: timestamp("scheduledAt"),
     /** Timestamp version of publishedAt. Set when a post is published. Replaces publishedAt varchar. */
     publishedDate: timestamp("publishedDate"),
+    /** Primary keyword this post is optimizing for. Used for internal SEO tracking. */
+    targetKeyword: varchar("targetKeyword", { length: 255 }),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     updatedAt: timestamp("updatedAt").defaultNow().notNull(),
   },

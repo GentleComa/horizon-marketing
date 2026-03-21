@@ -170,7 +170,8 @@ export default function BlogPost() {
             <div
               className="prose prose-neutral dark:prose-invert max-w-none
                 prose-headings:font-bold prose-headings:tracking-tight
-                prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4
+                prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+                prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5"
               dangerouslySetInnerHTML={{
                 __html: DOMPurify.sanitize(post.content, {

@@ -1000,6 +1000,7 @@ export const appRouter = router({
           featuredImage: z.string().url().max(2048).nullable().optional(),
           metaTitle: z.string().max(255).nullable().optional(),
           metaDescription: z.string().max(500).nullable().optional(),
+          targetKeyword: z.string().max(255).nullable().optional(),
           scheduledAt: z.date().nullable().optional(),
           publishedDate: z.date().nullable().optional(),
         })
@@ -1033,6 +1034,7 @@ export const appRouter = router({
             featuredImage: input.featuredImage ?? null,
             metaTitle: input.metaTitle ?? null,
             metaDescription: input.metaDescription ?? null,
+            targetKeyword: input.targetKeyword ?? null,
             scheduledAt: input.scheduledAt ?? null,
             publishedDate,
           });
@@ -1068,6 +1070,7 @@ export const appRouter = router({
           featuredImage: z.string().url().max(2048).nullable().optional(),
           metaTitle: z.string().max(255).nullable().optional(),
           metaDescription: z.string().max(500).nullable().optional(),
+          targetKeyword: z.string().max(255).nullable().optional(),
           scheduledAt: z.date().nullable().optional(),
           publishedDate: z.date().nullable().optional(),
         })
