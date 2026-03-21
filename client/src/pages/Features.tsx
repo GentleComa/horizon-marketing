@@ -174,8 +174,8 @@ export default function Features() {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>
-          Horizon Features — Everything You Need to Model Your Future |
-          Startup Anthology
+          Horizon Features — Everything You Need to Model Your Future | Startup
+          Anthology
         </title>
         <meta
           name="description"
@@ -671,7 +671,8 @@ export default function Features() {
             </p>
             <h2 className="text-3xl font-bold mb-4">Beta Access Program</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
-              We're capping the beta at 100 seats so we can stay close to early users and iterate on feedback.
+              We're capping the beta at 100 seats so we can stay close to early
+              users and iterate on feedback.
             </p>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-3xl mx-auto">
               {[

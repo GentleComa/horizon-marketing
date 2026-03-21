@@ -253,8 +253,8 @@ export default function Home() {
               Beta
             </span>
             <span className="text-foreground">
-              Horizon is now in beta — $25/mo for Premium + Forecaster Pro
-              (full value: $100/mo). 100-seat beta.
+              Horizon is now in beta — $25/mo for Premium + Forecaster Pro (full
+              value: $100/mo). 100-seat beta.
             </span>
             <a
               href={SIGNUP_URL("beta")}
@@ -349,7 +349,8 @@ export default function Home() {
                 Join the Horizon Beta
               </p>
               <p className="text-sm text-muted-foreground">
-                Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo). Free plan available.
+                Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo).
+                Free plan available.
               </p>
             </div>
             <a href={SIGNUP_URL("beta")} className="shrink-0">
