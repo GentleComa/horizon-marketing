@@ -21,7 +21,7 @@ const plugins = [
       name: "Startup Anthology",
       short_name: "SA",
       description:
-        "Financial modeling tools and resources for startup employees and founders.",
+        "Financial modeling tools and resources for small business owners and operators.",
       theme_color: "#bb935b",
       background_color: "#ffffff",
       display: "standalone",

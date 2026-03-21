@@ -105,7 +105,7 @@ export default function Blog() {
         <title>Blog — Startup Finance Insights | Startup Anthology</title>
         <meta
           name="description"
-          content="Financial modeling tips, startup planning guides, and fundraising strategy from the Startup Anthology team. Written for startup employees and founders."
+          content="Financial modeling tips, business planning guides, and growth strategy from the Startup Anthology team. Written for small business owners and operators."
         />
         <meta
           property="og:title"
@@ -113,7 +113,7 @@ export default function Blog() {
         />
         <meta
           property="og:description"
-          content="Financial modeling tips, startup planning guides, and fundraising strategy from the Startup Anthology team."
+          content="Financial modeling tips, business planning guides, and growth strategy from the Startup Anthology team."
         />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
@@ -131,8 +131,8 @@ export default function Blog() {
               The Startup Anthology Blog
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Financial modeling tips, startup planning guides, and fundraising
-              strategy. Written for startup employees and founders.
+              Financial modeling tips, business planning guides, and growth
+              strategy. Written for small business owners and operators.
             </p>
           </div>
         </section>

@@ -118,7 +118,7 @@ const WORKFLOW_FEATURES: Feature[] = [
     Icon: Download,
     title: "Data Export",
     description:
-      "Export to PDF, Excel, or CSV for investor updates, board presentations, and internal reviews.",
+      "Export to PDF, Excel, or CSV for lender packages, partner presentations, and internal reviews.",
   },
   {
     Icon: Share2,
@@ -167,14 +167,14 @@ function FeatureGrid({
 export default function Features() {
   useEffect(() => {
     document.title =
-      "Horizon Features — Financial Modeling Without the Spreadsheet | Startup Anthology";
+      "Horizon Features — Everything You Need to Model Your Future | Startup Anthology";
   }, []);
 
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>
-          Horizon Features — Financial Modeling Without the Spreadsheet |
+          Horizon Features — Everything You Need to Model Your Future |
           Startup Anthology
         </title>
         <meta
@@ -183,7 +183,7 @@ export default function Features() {
         />
         <meta
           property="og:title"
-          content="Horizon Features — Financial Modeling Without the Spreadsheet"
+          content="Horizon Features — Everything You Need to Model Your Future"
         />
         <meta
           property="og:description"
@@ -198,7 +198,7 @@ export default function Features() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Horizon Features — Financial Modeling Without the Spreadsheet"
+          content="Horizon Features — Everything You Need to Model Your Future"
         />
         <meta
           name="twitter:description"
@@ -216,7 +216,7 @@ export default function Features() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Horizon gives you the tools to understand your business, plan for
               what's ahead, and make decisions with confidence — without
-              wrestling with spreadsheets.
+              wrestling with financial complexity.
             </p>
           </div>
         </section>
@@ -335,8 +335,8 @@ export default function Features() {
                 Professional-Grade Financial Statements
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Generate the same financial projections that investors and
-                lenders expect, without needing an accounting degree.
+                Generate the same financial projections that lenders and
+                accountants expect, without needing an accounting degree.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-3">
@@ -391,8 +391,8 @@ export default function Features() {
                 Funding & Financing Built In
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Every business needs capital. Whether you're raising a seed
-                round, securing a construction loan, or financing a rental
+                Every business needs capital. Whether you're applying for an SBA
+                loan, securing a construction loan, or financing a rental
                 property, Horizon tracks it all and integrates it into your
                 financial statements.
               </p>
@@ -454,7 +454,7 @@ export default function Features() {
                 KPIs That Actually Matter
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                We calculate the metrics that investors ask about and that help
+                We calculate the metrics that lenders ask about and that help
                 you run your business better.
               </p>
             </div>
@@ -514,7 +514,7 @@ export default function Features() {
                 },
                 {
                   title: "Base Case",
-                  desc: "Your most likely outcome. The foundation for budgets, hiring plans, and investor conversations.",
+                  desc: "Your most likely outcome. The foundation for budgets, hiring plans, and lender conversations.",
                 },
                 {
                   title: "Pessimistic",
@@ -667,11 +667,11 @@ export default function Features() {
               className="text-sm font-medium uppercase tracking-wider mb-2"
               style={{ color: BRAND.gold }}
             >
-              Limited Availability
+              Beta Program
             </p>
             <h2 className="text-3xl font-bold mb-4">Beta Access Program</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
-              Horizon is currently in beta with 100 seats available.
+              We're capping the beta at 100 seats so we can stay close to early users and iterate on feedback.
             </p>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-3xl mx-auto">
               {[

@@ -37,10 +37,10 @@ Pick the type that most closely matches how your business earns money — not wh
     Icon: TrendingUp,
     content: `Horizon models your finances over a rolling period — typically 12, 24, or 36 months. Your start date anchors everything: revenue projections, hiring plans, funding events, and expense ramp-ups all calculate forward from it.
 
-For early-stage companies, 24 months is the most useful window. It's long enough to show investors a path to profitability but short enough that your assumptions stay grounded. Anything beyond 36 months in a pre-revenue model is speculation, not forecasting.
+For early-stage companies, 24 months is the most useful window. It's long enough to show a lender or the bank a path to profitability but short enough that your assumptions stay grounded. Anything beyond 36 months in a pre-revenue model is speculation, not forecasting.
 
 If you're already operating, set your start date to the beginning of the current fiscal year and enter your actuals for completed months. Horizon will blend your historical data with forward projections automatically.`,
-    tip: "Investors want to see at least 18 months of runway in your model. If your current projections show less, that's useful information — not a reason to adjust your assumptions.",
+    tip: "Lenders want to see at least 18 months of cash coverage in your model. If your current projections show less, that's useful information — not a reason to adjust your assumptions.",
   },
   {
     number: "03",
@@ -48,7 +48,7 @@ If you're already operating, set your start date to the beginning of the current
     Icon: BarChart3,
     content: `Revenue drivers are the inputs that generate your top-line numbers. Every business type has a different set. For SaaS, that's monthly new customers, average contract value, and churn rate. For a contractor, it's active projects, average job value, and project duration. For a marketplace, it's gross merchandise volume and take rate.
 
-Start with conservative estimates. It's easier to explain upside to an investor than to defend an aggressive base case that doesn't materialize. Use the scenario planning feature to model your optimistic case separately — that way your base case stays credible.
+Start with conservative estimates. It's easier to explain upside to a lender than to defend an aggressive base case that doesn't materialize. Use the scenario planning feature to model your optimistic case separately — that way your base case stays credible.
 
 Horizon calculates MRR, ARR, revenue run rate, and all downstream metrics automatically once your drivers are set. You don't need to build formulas.`,
     tip: "The single most common mistake in early-stage models is overestimating customer acquisition speed. If you're pre-launch, assume your first 90 days generate fewer customers than you expect.",
@@ -62,28 +62,28 @@ Horizon calculates MRR, ARR, revenue run rate, and all downstream metrics automa
 For each hire, enter the salary and Horizon calculates the fully loaded cost — including payroll taxes, benefits, and overhead — automatically. The default burden rate is 25–30% above base salary, which is accurate for most US-based companies. You can adjust it if your benefits package is significantly above or below average.
 
 Don't try to model every expense on day one. Start with the three or four largest cost categories (usually people, infrastructure, and marketing) and add detail as your model matures.`,
-    tip: "Fully loaded cost matters more than salary when you're calculating runway. A $120K engineer costs roughly $150–160K all-in. Model it that way from the start.",
+    tip: "Fully loaded cost matters more than salary when you're calculating how long your cash lasts. A $120K employee costs roughly $150–160K all-in. Model it that way from the start.",
   },
   {
     number: "05",
     title: "Add funding and financing events",
     Icon: Brain,
-    content: `If you've raised money or plan to, enter it as a funding event with a date and amount. Horizon adds it to your cash position on that date and factors it into your runway calculation. You can model multiple rounds — pre-seed, seed, Series A — and see how each one extends your runway and changes your burn multiple.
+    content: `If you've secured funding or plan to, enter it as a funding event with a date and amount. Horizon adds it to your cash position on that date and factors it into your cash coverage calculation. You can model multiple rounds — an SBA loan, a line of credit, an owner investment — and see how each one extends your cash coverage and changes your monthly expenses.
 
 For loans and lines of credit, enter the principal, interest rate, and repayment schedule. Horizon generates an amortization table and flows the interest expense into your income statement automatically.
 
-If you're bootstrapped, skip this section. Your runway is determined entirely by your operating cash flow, and Horizon will show you that clearly in the Cash Position chart.`,
-    tip: "Model your funding events at the date you expect to close, not the date you start fundraising. Fundraising typically takes 3–6 months longer than founders expect.",
+If you're self-funded, skip this section. Your cash coverage is determined entirely by your operating cash flow, and Horizon will show you that clearly in the Cash Position chart.`,
+    tip: "Model your funding events at the date you expect to close, not the date you start the application. Loan approvals typically take longer than business owners expect.",
   },
   {
     number: "06",
     title: "Read your financial statements",
     Icon: FileText,
-    content: `Once your inputs are set, Horizon generates three financial statements: the Income Statement (P&L), the Balance Sheet, and the Cash Flow Statement. These are the same documents investors, accountants, and lenders use to evaluate a business.
+    content: `Once your inputs are set, Horizon generates three financial statements: the Income Statement (P&L), the Balance Sheet, and the Cash Flow Statement. These are the same documents lenders, accountants, and the bank use to evaluate a business.
 
 The Income Statement shows revenue minus expenses equals net income (or net loss). The Cash Flow Statement shows when cash actually moves — which is different from when revenue is recognized. The Balance Sheet shows what you own, what you owe, and what's left over.
 
-For most early-stage companies, the Cash Flow Statement is the most important document. It tells you exactly when you run out of money, which is the number that drives every other decision.`,
+For most small businesses, the Cash Flow Statement is the most important document. It tells you exactly when your cash runs out, which is the number that drives every other decision.`,
     tip: "If your Income Statement shows profit but your Cash Flow Statement shows negative cash, you have a timing problem. Revenue is recognized before cash is collected. This is common in service businesses with net-30 or net-60 payment terms.",
   },
   {
@@ -94,16 +94,16 @@ For most early-stage companies, the Cash Flow Statement is the most important do
 
 For each scenario, adjust the assumptions that have the biggest impact on your outcome: customer acquisition rate, churn, average contract value, and time to hire. Don't change everything at once. The goal is to understand which variables your business is most sensitive to, not to model every possible combination.
 
-A well-built pessimistic scenario should show a path that's uncomfortable but survivable. If your worst case shows the business failing in month 6, that's a signal to either raise more capital, cut costs, or revisit your go-to-market assumptions before you run out of time to act.`,
-    tip: "Show investors all three scenarios, not just the base case. It demonstrates that you understand the risks and have thought through contingencies.",
+A well-built pessimistic scenario should show a path that's uncomfortable but survivable. If your worst case shows the business failing in month 6, that's a signal to either secure more funding, cut costs, or revisit your sales assumptions before you run out of time to act.`,
+    tip: "Show your lender or business partner all three scenarios, not just the base case. It demonstrates that you understand the risks and have thought through contingencies.",
   },
 ];
 
 const QUICK_WINS = [
   "Your model is a living document. Update it monthly with actuals.",
-  "Export your financial statements as PDFs for investor meetings.",
+  "Export your financial statements as PDFs for lender meetings or bank applications.",
   "Use the Health Score to identify which KPIs need the most attention.",
-  "Share your model with your co-founder or CFO for a second set of eyes.",
+  "Share your model with your business partner or accountant for a second set of eyes.",
 ];
 
 export default function GettingStartedGuide() {

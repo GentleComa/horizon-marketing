@@ -75,7 +75,7 @@ export function buildRssXml(
   <channel>
     <title>Startup Anthology Blog</title>
     <link>${SITE_URL}/blog</link>
-    <description>Financial modeling tips, startup planning guides, and fundraising strategy for startup employees and founders.</description>
+    <description>Financial modeling tips, business planning guides, and growth strategy for small business owners and operators.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/api/feed.xml" rel="self" type="application/rss+xml" />

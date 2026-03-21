@@ -94,7 +94,7 @@ const RESOURCE_SECTIONS = [
     Icon: Newspaper,
     title: "Blog",
     description:
-      "Insights on financial modeling, startup planning, fundraising strategy, and product updates from the Startup Anthology team.",
+      "Insights on financial modeling, business planning, growth strategy, and product updates from the Startup Anthology team.",
     link: "/blog",
     linkLabel: "Read the Blog",
     external: false,
@@ -143,7 +143,7 @@ export default function Resources() {
         </title>
         <meta
           name="description"
-          content="Guides, glossaries, demos, and tools to help you master financial modeling with Horizon. Built for startup employees and founders."
+          content="Guides, glossaries, demos, and tools to help you master financial modeling with Horizon. Built for small business owners and operators."
         />
         <meta
           property="og:title"

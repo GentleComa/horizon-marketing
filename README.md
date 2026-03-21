@@ -105,7 +105,7 @@ Horizon supports **11 business types** in 4 categories:
 
 ## Beta Program
 
-Horizon is currently in beta with 100 total spots at 75% off regular pricing.
+Horizon is currently in beta with 100 total seats. Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo), 12-month price lock.
 
 The marketing site reflects this across all pages:
 
@@ -138,7 +138,7 @@ render.yaml                    Render hosting config
 - **Secondary:** Black `#1a1a1a`
 - **Logo:** Startup Anthology wordmark + icon (stored in Cloudflare R2)
 - **Tagline:** Educate. Equip. Elevate.
-- **Tone:** Direct, informative, no jargon. Written for startup employees and founders.
+- **Tone:** Direct, informative, no jargon. Written for small business owners and operators.
 
 ---
 

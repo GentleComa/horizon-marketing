@@ -1,7 +1,7 @@
 /*
  * Design: "Warm Precision" — Homepage
- * Positioning: Stop building spreadsheets. Start modeling.
- * Audience: Anyone who needs financial modeling — owners, operators, builders.
+ * Positioning: Describe your business. Horizon builds the model.
+ * Audience: Small business owners who need a financial model but not a finance degree.
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { useState, useEffect } from "react";
@@ -93,7 +93,7 @@ const PAIN_BLOCKS = [
       "Choose your business type, answer a few questions, and get a complete forecast in minutes.",
   },
   {
-    problem: "You can't get a clear answer on runway or burn rate.",
+    problem: "You can't get a clear answer on cash flow or monthly expenses.",
     solution:
       "Horizon calculates the numbers that matter and shows them on a single dashboard — no digging required.",
   },
@@ -181,24 +181,24 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("digital");
 
   useEffect(() => {
-    document.title = "Horizon — Financial Modeling Without the Spreadsheet";
+    document.title = "Horizon — Describe Your Business. We Build the Model.";
   }, []);
 
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Horizon — Financial Modeling Without the Spreadsheet</title>
+        <title>Horizon — Describe Your Business. We Build the Model.</title>
         <meta
           name="description"
-          content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
+          content="Horizon by Startup Anthology is the financial forecasting platform for small business owners. Describe your business in plain language — Horizon builds the financial model."
         />
         <meta
           property="og:title"
-          content="Horizon — Financial Modeling Without the Spreadsheet"
+          content="Horizon — Describe Your Business. We Build the Model."
         />
         <meta
           property="og:description"
-          content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
+          content="Horizon by Startup Anthology is the financial forecasting platform for small business owners. Describe your business in plain language — Horizon builds the financial model."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta property="og:url" content="https://www.startupanthology.com/" />
@@ -206,11 +206,11 @@ export default function Home() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Horizon — Financial Modeling Without the Spreadsheet"
+          content="Horizon — Describe Your Business. We Build the Model."
         />
         <meta
           name="twitter:description"
-          content="Horizon by Startup Anthology is the financial forecasting platform built for founders and operators. Stop building spreadsheets — start modeling your business in minutes."
+          content="Horizon by Startup Anthology is the financial forecasting platform for small business owners. Describe your business in plain language — Horizon builds the financial model."
         />
         <script type="application/ld+json">
           {JSON.stringify([
@@ -253,8 +253,8 @@ export default function Home() {
               Beta
             </span>
             <span className="text-foreground">
-              Horizon is now in beta — 75% off regular pricing. 100 spots
-              available.
+              Horizon is now in beta — $25/mo for Premium + Forecaster Pro
+              (full value: $100/mo). 100-seat beta.
             </span>
             <a
               href={SIGNUP_URL("beta")}
@@ -278,17 +278,17 @@ export default function Home() {
                   Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Financial Modeling,
+                  Describe Your Business.
                   <br />
                   <span style={{ color: BRAND.gold }}>
-                    without the spreadsheets.
+                    Horizon Builds the Model.
                   </span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
                   Horizon is the financial modeling tool for people who'd rather
-                  run their business than wrestle with formulas. Get clear
-                  forecasts, actionable KPIs, and professional financial
-                  statements — without the spreadsheet headache.
+                  run their business than wrestle with formulas. Describe what
+                  you do in plain language and get clear forecasts, actionable
+                  KPIs, and professional financial statements in minutes.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={SIGNUP_URL("beta")}>
@@ -349,7 +349,7 @@ export default function Home() {
                 Join the Horizon Beta
               </p>
               <p className="text-sm text-muted-foreground">
-                75% off regular pricing. Free plan available. Limited spots.
+                Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo). Free plan available.
               </p>
             </div>
             <a href={SIGNUP_URL("beta")} className="shrink-0">
@@ -403,7 +403,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Your job isn't building spreadsheets.
+                Your job isn't wrestling with financial models.
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
                 Horizon handles the financial modeling so you can focus on
@@ -437,7 +437,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Your Financial Dashboard, Not a Spreadsheet
+                Your Financial Dashboard, Built from a Conversation
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
                 See the numbers that matter at a glance — revenue, margins, cash
@@ -491,11 +491,11 @@ export default function Home() {
               {[
                 {
                   title: "Business Owners",
-                  desc: "Get a clear picture of revenue, expenses, and runway without hiring a CFO or learning Excel.",
+                  desc: "Get a clear picture of revenue, expenses, and cash flow without hiring a CFO or learning Excel.",
                 },
                 {
-                  title: "Founders & Operators",
-                  desc: "Model growth, plan fundraising, and answer investor questions with confidence.",
+                  title: "Owners & Operators",
+                  desc: "Model growth, plan your next hire, and answer lender questions with confidence.",
                 },
                 {
                   title: "Contractors & Builders",
@@ -510,8 +510,8 @@ export default function Home() {
                   desc: "Forecast lot sales, absorption rates, and development phases with purpose-built inputs.",
                 },
                 {
-                  title: "Pre-Revenue Teams",
-                  desc: "Model runway and burn rate before you've earned your first dollar. Know how long you have.",
+                  title: "New Businesses",
+                  desc: "Model your cash flow before you've earned your first dollar. Know how long your savings last.",
                 },
               ].map(item => (
                 <div
@@ -773,7 +773,7 @@ export default function Home() {
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
               Get a complete financial forecast in minutes — no formulas, no
-              version control, no spreadsheet skills required.
+              version control, no finance degree required.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={SIGNUP_URL("beta")}>

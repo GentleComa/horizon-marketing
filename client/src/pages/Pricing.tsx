@@ -168,7 +168,7 @@ export default function Pricing() {
 
   useEffect(() => {
     document.title =
-      "Horizon Pricing — Financial Modeling Without the Spreadsheet | Startup Anthology";
+      "Horizon Pricing — Simple, Transparent Plans | Startup Anthology";
   }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -181,7 +181,7 @@ export default function Pricing() {
         </title>
         <meta
           name="description"
-          content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
+          content="Horizon offers a free plan and paid tiers — Pro ($25/mo) and Premium ($50/mo) with Forecaster Pro AI. Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo). No credit card required to start."
         />
         <meta
           property="og:title"
@@ -189,7 +189,7 @@ export default function Pricing() {
         />
         <meta
           property="og:description"
-          content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
+          content="Horizon offers a free plan and paid tiers — Pro ($25/mo) and Premium ($50/mo) with Forecaster Pro AI. Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo). No credit card required to start."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta
@@ -204,7 +204,7 @@ export default function Pricing() {
         />
         <meta
           name="twitter:description"
-          content="Horizon offers a free plan and paid tiers — Pro and Premium with Forecaster Pro AI. Currently 75% off during beta. No credit card required to get started."
+          content="Horizon offers a free plan and paid tiers — Pro ($25/mo) and Premium ($50/mo) with Forecaster Pro AI. Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo). No credit card required to start."
         />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -482,7 +482,7 @@ export default function Pricing() {
               />
             </div>
             <h2 className="text-3xl font-bold mb-4">
-              Stop building spreadsheets. Start modeling.
+              Describe your business. Start modeling.
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
               Get a complete financial forecast in minutes. Free to start, no

@@ -31,7 +31,7 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function About() {
   useEffect(() => {
     document.title =
-      "About Startup Anthology — Your Finances Deserve Better Than a Spreadsheet";
+      "About Startup Anthology — Financial Clarity for Every Business";
   }, []);
 
   return (
@@ -43,7 +43,7 @@ export default function About() {
         </title>
         <meta
           name="description"
-          content="Startup Anthology builds Horizon — financial modeling software for founders who are done wrestling with spreadsheets. Learn why we built it and what drives us."
+          content="Startup Anthology builds Horizon — financial modeling software for business owners who need financial clarity without the complexity. Learn why we built it and what drives us."
         />
         <meta
           property="og:title"
@@ -51,7 +51,7 @@ export default function About() {
         />
         <meta
           property="og:description"
-          content="Startup Anthology builds Horizon — financial modeling software for founders who are done wrestling with spreadsheets. Learn why we built it and what drives us."
+          content="Startup Anthology builds Horizon — financial modeling software for business owners who need financial clarity without the complexity. Learn why we built it and what drives us."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta
@@ -66,7 +66,7 @@ export default function About() {
         />
         <meta
           name="twitter:description"
-          content="Startup Anthology builds Horizon — financial modeling software for founders who are done wrestling with spreadsheets. Learn why we built it and what drives us."
+          content="Startup Anthology builds Horizon — financial modeling software for business owners who need financial clarity without the complexity. Learn why we built it and what drives us."
         />
       </Helmet>
       <Nav />
@@ -85,9 +85,9 @@ export default function About() {
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 leading-tight">
-              Your Finances Deserve Better
+              Your Finances Deserve
               <br />
-              <span style={{ color: BRAND.gold }}>Than a Spreadsheet.</span>
+              <span style={{ color: BRAND.gold }}>Clarity, Not Complexity.</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
               You shouldn't need a finance degree or a CFO to answer the
@@ -105,13 +105,13 @@ export default function About() {
             >
               The Problem
             </p>
-            <h2 className="text-3xl font-bold mb-6">The Spreadsheet Trap</h2>
+            <h2 className="text-3xl font-bold mb-6">The Complexity Trap</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Every business begins the same way: with an idea and a
-              spreadsheet. But as you grow, that spreadsheet becomes a
-              liability. Formulas break. Version control is a nightmare. And
-              suddenly, you're spending more time fixing cells than running your
-              business.
+              Every business begins the same way: with an idea and a rough
+              plan. But as you grow, that plan needs real numbers. The problem
+              is, building a financial model has always meant hiring an expert
+              or teaching yourself. And suddenly, you're spending more time
+              figuring out finance than running your business.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               We lived this pain, and we decided to fix it.

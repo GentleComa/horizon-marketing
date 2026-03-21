@@ -440,7 +440,7 @@ export default function Contact() {
               />
             </div>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              We're here to support startup employees and founders on their
+              We're here to support small business owners and operators on their
               journey to financial clarity and success.
             </p>
           </div>
