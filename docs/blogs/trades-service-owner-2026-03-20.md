@@ -15,7 +15,7 @@ targetKeywords:
     "how to manage cash flow plumbing business",
   ]
 metaTitle: "Cash Flow Feels Like Guessing? Here's How to Fix It"
-metaDescription: "Most trades businesses run on gut feel. Here's why cash flow breaks, what a simple forecast reveals, and how to build one in under an hour — no spreadsheet."
+metaDescription: "Trades businesses often rely on gut feel. Learn why cash flow fails, what forecasts show, and how to create one in under an hour without a spreadsheet."
 ---
 
 It's Tuesday. You have $14,000 in receivables and $9,000 due Friday.

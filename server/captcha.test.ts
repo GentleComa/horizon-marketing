@@ -1,37 +1,90 @@
-import "dotenv/config";
-import { describe, it, expect } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("axios", () => ({
+  default: {
+    post: vi.fn(),
+  },
+}));
+
 import axios from "axios";
+import { appRouter } from "./routers";
+import type { TrpcContext } from "./_core/context";
 
-describe("hCaptcha Integration", () => {
-  it.skipIf(!process.env.HCAPTCHA_SECRET_KEY)(
-    "should be able to reach hCaptcha API endpoint",
-    async () => {
-      // Test that we can reach the hCaptcha verification endpoint
-      // We expect it to fail with invalid token, but the endpoint should be reachable
-      try {
-        const response = await axios.post(
-          "https://hcaptcha.com/siteverify",
-          new URLSearchParams({
-            secret: process.env.HCAPTCHA_SECRET_KEY!,
-            response: "invalid-test-token",
-          }),
-          {
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded",
-            },
-            timeout: 5000,
-          }
-        );
+function createPublicContext(): TrpcContext {
+  return {
+    user: null,
+    req: {
+      protocol: "https",
+      headers: {},
+      cookies: {},
+    } as TrpcContext["req"],
+    res: {} as TrpcContext["res"],
+  };
+}
 
-        // Should return a response (even if verification fails)
-        expect(response.status).toBe(200);
-        expect(response.data).toHaveProperty("success");
-        // With invalid token, success should be false
-        expect(response.data.success).toBe(false);
-      } catch (error) {
-        // If we get a network error, the test should fail
-        throw new Error(`Failed to reach hCaptcha API: ${error}`);
+describe("hCaptcha verification", () => {
+  beforeEach(() => {
+    vi.mocked(axios.post).mockReset();
+  });
+
+  it("returns BAD_REQUEST for rejected PDF download captcha tokens", async () => {
+    vi.mocked(axios.post).mockResolvedValue({
+      status: 200,
+      data: {
+        success: false,
+        "error-codes": ["invalid-input-response"],
+      },
+    });
+
+    const caller = appRouter.createCaller(createPublicContext());
+
+    await expect(
+      caller.pdf.requestDownload({
+        email: "founder@example.com",
+        name: "Test Founder",
+        company: "Acme",
+        captchaToken: "invalid-test-token",
+      })
+    ).rejects.toMatchObject({
+      code: "BAD_REQUEST",
+      message: "CAPTCHA verification failed. Please try again.",
+    });
+
+    expect(vi.mocked(axios.post)).toHaveBeenCalledWith(
+      "https://api.hcaptcha.com/siteverify",
+      expect.any(URLSearchParams),
+      {
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
       }
-    }
-  );
+    );
+
+    const requestBody = vi.mocked(axios.post).mock.calls[0]?.[1];
+    expect(requestBody).toBeInstanceOf(URLSearchParams);
+    expect((requestBody as URLSearchParams).get("response")).toBe(
+      "invalid-test-token"
+    );
+  });
+
+  it("returns INTERNAL_SERVER_ERROR when captcha verification is unreachable", async () => {
+    vi.mocked(axios.post).mockRejectedValue(
+      new Error("getaddrinfo ENOTFOUND api.hcaptcha.com")
+    );
+
+    const caller = appRouter.createCaller(createPublicContext());
+
+    await expect(
+      caller.analytics.submitContactForm({
+        name: "Test Founder",
+        email: "founder@example.com",
+        message: "Please schedule a demo.",
+        topic: "demo_request",
+        captchaToken: "invalid-test-token",
+      })
+    ).rejects.toMatchObject({
+      code: "INTERNAL_SERVER_ERROR",
+      message: "Failed to verify CAPTCHA.",
+    });
+  });
 });
