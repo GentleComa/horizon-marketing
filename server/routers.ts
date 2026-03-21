@@ -980,18 +980,20 @@ export const appRouter = router({
     create: adminProcedure
       .input(
         z.object({
+          // slug is auto-generated server-side from title if omitted/empty
           slug: z
             .string()
-            .min(1)
             .max(255)
             .regex(
-              /^[a-z0-9-]+$/,
+              /^[a-z0-9-]*$/,
               "Slug must be lowercase letters, numbers, and hyphens only"
-            ),
+            )
+            .optional(),
           title: z.string().min(1).max(500),
           subtitle: z.string().max(500).nullable().optional(),
-          excerpt: z.string().min(1).max(1000),
-          category: z.string().min(1).max(100),
+          // excerpt and category are not required for drafts
+          excerpt: z.string().max(1000).optional(),
+          category: z.string().max(100).optional(),
           author: z.string().max(255).default("Startup Anthology"),
           content: z.string(),
           publishedAt: z.string().min(1).max(50).optional(),
@@ -1007,7 +1009,7 @@ export const appRouter = router({
       )
       .mutation(async ({ input }) => {
         try {
-          const readTime = calcReadTime(input.content);
+          const readTime = calcReadTime(input.content ?? "");
           const publishedAt =
             input.publishedAt ??
             new Date().toLocaleDateString("en-US", {
@@ -1019,12 +1021,23 @@ export const appRouter = router({
             input.status === "published"
               ? (input.publishedDate ?? new Date())
               : (input.publishedDate ?? null);
+          // Auto-generate slug from title if not provided
+          const slug =
+            input.slug?.trim() ||
+            input.title
+              .toLowerCase()
+              .replace(/[^a-z0-9\s-]/g, "")
+              .trim()
+              .replace(/\s+/g, "-")
+              .replace(/-+/g, "-")
+              .slice(0, 200) ||
+            `draft-${Date.now()}`;
           const result = await createBlogPost({
-            slug: input.slug,
+            slug,
             title: input.title,
             subtitle: input.subtitle ?? null,
-            excerpt: input.excerpt,
-            category: input.category,
+            excerpt: input.excerpt ?? "",
+            category: input.category ?? "",
             author: input.author,
             content: input.content,
             readTime,
@@ -1054,14 +1067,16 @@ export const appRouter = router({
           id: z.number().int(),
           slug: z
             .string()
-            .min(1)
             .max(255)
-            .regex(/^[a-z0-9-]+$/)
+            .regex(
+              /^[a-z0-9-]*$/,
+              "Slug must be lowercase letters, numbers, and hyphens only"
+            )
             .optional(),
           title: z.string().min(1).max(500).optional(),
           subtitle: z.string().max(500).nullable().optional(),
-          excerpt: z.string().min(1).max(1000).optional(),
-          category: z.string().min(1).max(100).optional(),
+          excerpt: z.string().max(1000).optional(),
+          category: z.string().max(100).optional(),
           author: z.string().max(255).optional(),
           content: z.string().optional(),
           publishedAt: z.string().min(1).max(50).optional(),

@@ -189,7 +189,16 @@ export default function BlogPostEditor() {
       toast.success("Post created.");
       navigate("/admin/blog");
     },
-    onError: err => toast.error(err.message),
+    onError: err => {
+      const d = err.data;
+      if (d && "zodError" in d && d.zodError) {
+        const fieldErrors = d.zodError.fieldErrors as Record<string, string[] | undefined>;
+        const fields = Object.keys(fieldErrors).join(", ");
+        toast.error(fields ? `Fix these fields: ${fields}` : "Validation error. Please check the form.");
+      } else {
+        toast.error(err.message);
+      }
+    },
   });
 
   const updateMutation = trpc.blog.update.useMutation({
@@ -200,7 +209,16 @@ export default function BlogPostEditor() {
       toast.success("Post saved.");
       navigate("/admin/blog");
     },
-    onError: err => toast.error(err.message),
+    onError: err => {
+      const d = err.data;
+      if (d && "zodError" in d && d.zodError) {
+        const fieldErrors = d.zodError.fieldErrors as Record<string, string[] | undefined>;
+        const fields = Object.keys(fieldErrors).join(", ");
+        toast.error(fields ? `Fix these fields: ${fields}` : "Validation error. Please check the form.");
+      } else {
+        toast.error(err.message);
+      }
+    },
   });
 
   const isSaving = createMutation.isPending || updateMutation.isPending;
