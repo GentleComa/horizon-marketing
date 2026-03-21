@@ -1,0 +1,199 @@
+import { publicProcedure, adminProcedure, router } from "../_core/trpc";
+import { TRPCError } from "@trpc/server";
+import { z } from "zod";
+import axios from "axios";
+import {
+  getAllPdfDownloads,
+  getAllContactSubmissions,
+  getAllPageViews,
+  listExperiments,
+  createExperiment,
+  toggleExperimentStatus,
+  deleteExperiment,
+  recordPageView,
+  updatePageViewTime,
+  recordContactFormSubmission,
+} from "../db";
+import { ENV } from "../_core/env";
+
+export const analyticsRouter = router({
+  /** Get all PDF downloads for admin analytics */
+  pdfDownloads: adminProcedure.query(async () => {
+    return await getAllPdfDownloads();
+  }),
+
+  /** Get all contact form submissions for admin analytics */
+  contactSubmissions: adminProcedure.query(async () => {
+    return await getAllContactSubmissions();
+  }),
+
+  /** Get all page views for admin analytics */
+  pageViews: adminProcedure.query(async () => {
+    return await getAllPageViews();
+  }),
+
+  /** List all experiments with variants and stats */
+  listExperiments: adminProcedure.query(async () => {
+    return await listExperiments();
+  }),
+
+  /** Create a new A/B experiment */
+  createExperiment: adminProcedure
+    .input(
+      z.object({
+        name: z.string().min(1).max(255),
+        page: z.string().min(1).max(500),
+        variantAName: z.string().min(1).max(255),
+        variantBName: z.string().min(1).max(255),
+      })
+    )
+    .mutation(async ({ input }) => {
+      return await createExperiment(input);
+    }),
+
+  /** Toggle experiment status */
+  toggleExperiment: adminProcedure
+    .input(
+      z.object({
+        id: z.number(),
+        status: z.enum(["draft", "running", "paused", "completed"]),
+      })
+    )
+    .mutation(async ({ input }) => {
+      return await toggleExperimentStatus(input.id, input.status);
+    }),
+
+  /** Delete an experiment */
+  deleteExperiment: adminProcedure
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ input }) => {
+      return await deleteExperiment(input.id);
+    }),
+
+  trackPageView: publicProcedure
+    .input(
+      z.object({
+        sessionId: z.string().max(128),
+        path: z.string().max(2048),
+        referrer: z.string().max(2048).optional(),
+        userAgent: z.string().max(512).optional(),
+        experimentId: z.number().int().positive().optional(),
+        variantId: z.number().int().positive().optional(),
+      })
+    )
+    .mutation(async ({ input, ctx }) => {
+      const result = await recordPageView({
+        sessionId: input.sessionId,
+        userId: ctx.user?.email ?? undefined,
+        path: input.path,
+        referrer: input.referrer,
+        userAgent: input.userAgent,
+        experimentId: input.experimentId,
+        variantId: input.variantId,
+      });
+
+      return {
+        success: true,
+        pageViewId: result?.id || 0,
+      };
+    }),
+
+  updateTimeOnPage: publicProcedure
+    .input(
+      z.object({
+        pageViewId: z.number().int().positive(),
+        timeOnPage: z.number().min(0).max(86400),
+      })
+    )
+    .mutation(async ({ input }) => {
+      await updatePageViewTime(input.pageViewId, input.timeOnPage);
+      return { success: true };
+    }),
+
+  submitContactForm: publicProcedure
+    .input(
+      z.object({
+        sessionId: z.string().optional(),
+        name: z.string().min(1, "Name is required").max(255),
+        email: z.string().email("Please enter a valid email").max(320),
+        message: z.string().min(1, "Message is required").max(5000),
+        topic: z
+          .enum([
+            "demo_request",
+            "pricing_question",
+            "contractor_construction",
+            "partnership",
+            "support",
+            "feedback",
+            "other",
+          ])
+          .default("other"),
+        company: z.string().max(255).optional(),
+        phone: z.string().max(50).optional(),
+        captchaToken: z.string().min(1, "CAPTCHA verification is required"),
+        experimentId: z.number().optional(),
+        variantId: z.number().optional(),
+      })
+    )
+    .mutation(async ({ input }) => {
+      // Verify hCaptcha token
+      try {
+        const verifyResponse = await axios.post(
+          "https://api.hcaptcha.com/siteverify",
+          new URLSearchParams({
+            secret: ENV.hcaptchaSecret,
+            response: input.captchaToken,
+          }),
+          {
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          }
+        );
+        if (!verifyResponse.data.success) {
+          console.error(
+            "[hCaptcha] Verification failed:",
+            verifyResponse.data["error-codes"]
+          );
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "CAPTCHA verification failed. Please try again.",
+          });
+        }
+      } catch (error) {
+        if (error instanceof TRPCError) throw error;
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to verify CAPTCHA.",
+        });
+      }
+
+      const result = await recordContactFormSubmission({
+        sessionId: input.sessionId,
+        name: input.name,
+        email: input.email,
+        message: input.message,
+        topic: input.topic,
+        company: input.company,
+        phone: input.phone,
+        experimentId: input.experimentId,
+        variantId: input.variantId,
+      });
+
+      const submissionId = result?.id;
+      if (submissionId) {
+        const { runContactAutomations } = await import("../contactAutomation");
+        runContactAutomations({
+          id: submissionId,
+          name: input.name,
+          email: input.email,
+          message: input.message,
+          topic: input.topic,
+          company: input.company,
+          phone: input.phone,
+        }).catch(err =>
+          console.error("[Automation] Background automation error:", err)
+        );
+      }
+
+      return { success: true };
+    }),
+});
