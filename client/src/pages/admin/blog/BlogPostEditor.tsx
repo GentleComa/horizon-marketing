@@ -192,9 +192,16 @@ export default function BlogPostEditor() {
     onError: err => {
       const d = err.data;
       if (d && "zodError" in d && d.zodError) {
-        const fieldErrors = d.zodError.fieldErrors as Record<string, string[] | undefined>;
+        const fieldErrors = d.zodError.fieldErrors as Record<
+          string,
+          string[] | undefined
+        >;
         const fields = Object.keys(fieldErrors).join(", ");
-        toast.error(fields ? `Fix these fields: ${fields}` : "Validation error. Please check the form.");
+        toast.error(
+          fields
+            ? `Fix these fields: ${fields}`
+            : "Validation error. Please check the form."
+        );
       } else {
         toast.error(err.message);
       }
@@ -212,9 +219,16 @@ export default function BlogPostEditor() {
     onError: err => {
       const d = err.data;
       if (d && "zodError" in d && d.zodError) {
-        const fieldErrors = d.zodError.fieldErrors as Record<string, string[] | undefined>;
+        const fieldErrors = d.zodError.fieldErrors as Record<
+          string,
+          string[] | undefined
+        >;
         const fields = Object.keys(fieldErrors).join(", ");
-        toast.error(fields ? `Fix these fields: ${fields}` : "Validation error. Please check the form.");
+        toast.error(
+          fields
+            ? `Fix these fields: ${fields}`
+            : "Validation error. Please check the form."
+        );
       } else {
         toast.error(err.message);
       }

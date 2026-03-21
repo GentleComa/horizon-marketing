@@ -613,9 +613,8 @@ export async function createExperiment(data: {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   try {
-    const { experiments, experimentVariants } = await import(
-      "../drizzle/schema"
-    );
+    const { experiments, experimentVariants } =
+      await import("../drizzle/schema");
 
     const [inserted] = await db
       .insert(experiments)
