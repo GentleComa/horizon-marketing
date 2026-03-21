@@ -57,11 +57,21 @@ vi.mock("./db", () => ({
   listAllBlogPosts: vi.fn().mockResolvedValue([
     { id: 1, slug: "first-post", title: "First Post", status: "published" },
     { id: 2, slug: "draft-post", title: "Draft Post", status: "draft" },
-    { id: 3, slug: "scheduled-post", title: "Scheduled Post", status: "scheduled" },
+    {
+      id: 3,
+      slug: "scheduled-post",
+      title: "Scheduled Post",
+      status: "scheduled",
+    },
   ]),
   getBlogPostById: vi.fn().mockImplementation((id: number) => {
     if (id === 1) {
-      return Promise.resolve({ id: 1, slug: "first-post", title: "First Post", status: "published" });
+      return Promise.resolve({
+        id: 1,
+        slug: "first-post",
+        title: "First Post",
+        status: "published",
+      });
     }
     return Promise.resolve(null);
   }),
