@@ -9,6 +9,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import DownloadForm from "@/components/DownloadForm";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { SITE_NAME } from "@shared/const";
 import {
   ArrowRight,
   CheckCircle2,
@@ -22,7 +23,6 @@ import {
   Brain,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useEffect } from "react";
 
 const SCORE_SCALE = [
   {
@@ -105,14 +105,13 @@ const BUSINESS_TYPES = [
 ];
 
 export default function Methodology() {
-  useEffect(() => {
-    document.title =
-      "Methodology — How Horizon Scores Your Financial Health | Startup Anthology";
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
+        <title>
+          Methodology — How Horizon Scores Your Financial Health | Startup
+          Anthology
+        </title>
         <meta
           name="description"
           content="How Horizon's Health Score works: a two-path scoring system with AI-driven analysis and deterministic fallback, calibrated for 11 business types with industry-specific benchmarks."
@@ -135,8 +134,9 @@ export default function Methodology() {
           property="og:url"
           content="https://startupanthology.com/methodology"
         />
-        <meta property="og:site_name" content="Startup Anthology" />
+        <meta property="og:site_name" content={SITE_NAME} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <meta
           name="twitter:title"
           content="Methodology — How Horizon Scores Your Financial Health"

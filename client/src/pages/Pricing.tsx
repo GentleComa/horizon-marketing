@@ -3,7 +3,7 @@
  * This IS StartupAnthology.com. Horizon is the flagship product.
  * All pricing verified from codebase: seed-stripe-products.ts
  */
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@shared/const";
 import { CheckCircle2, ArrowRight, HelpCircle, X as XIcon } from "lucide-react";
 
 type Billing = "monthly" | "annual";
@@ -166,10 +167,6 @@ function CellValue({ val }: { val: boolean | string }) {
 export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("monthly");
 
-  useEffect(() => {
-    document.title =
-      "Horizon Pricing — Simple, Transparent Plans | Startup Anthology";
-  }, []);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
@@ -194,10 +191,13 @@ export default function Pricing() {
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta
           property="og:url"
-          content="https://www.startupanthology.com/pricing"
+          content={`${SITE_URL}/pricing`}
         />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <link rel="canonical" href={`${SITE_URL}/pricing`} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <meta
           name="twitter:title"
           content="Horizon Pricing — Simple, Transparent Plans for Every Stage"

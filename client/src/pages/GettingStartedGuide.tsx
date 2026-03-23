@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { SITE_URL } from "@shared/const";
 import {
   ArrowRight,
   ArrowLeft,
@@ -133,10 +134,37 @@ export default function GettingStartedGuide() {
         <meta property="og:site_name" content="Startup Anthology" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <link
           rel="canonical"
           href="https://startupanthology.com/guides/getting-started"
         />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: SITE_URL,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Guides",
+                item: `${SITE_URL}/guides`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: "Getting Started with Financial Modeling",
+                item: `${SITE_URL}/guides/getting-started`,
+              },
+            ],
+          })}
+        </script>
       </Helmet>
       <Nav />
       <main className="pt-16">

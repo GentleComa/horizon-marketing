@@ -1,0 +1,55 @@
+# Startup Anthology
+
+> Startup Anthology builds Horizon — a financial modeling and forecasting platform for small business owners. Describe your business in plain language and Horizon builds the financial model.
+
+## About
+
+Startup Anthology is a software company founded to give every business owner access to professional-grade financial modeling. Their flagship product is Horizon, a web-based platform that generates complete financial statements (Income Statement, Cash Flow Statement, Balance Sheet) from conversational inputs — no spreadsheet expertise required.
+
+Horizon supports 11 business types across 4 categories:
+- **Digital & Tech**: SaaS, E-Commerce, Marketplace
+- **Services**: Professional Services, Hybrid & Custom
+- **Property & Development**: Land Development, Real Estate, Homestead Development
+- **Specialty**: Contractor, Equipment Leasing, Insurance Broker
+
+## Key Pages
+
+- [Home](https://startupanthology.com/): Main landing page and product overview
+- [Features](https://startupanthology.com/features): Complete feature breakdown for all plans
+- [Pricing](https://startupanthology.com/pricing): Plan comparison — Free, Pro, and Premium
+- [Demo](https://startupanthology.com/demo): Live interactive demo with sample data
+- [Blog](https://startupanthology.com/blog): Financial modeling insights, guides, and strategy
+- [Guides](https://startupanthology.com/guides): Step-by-step educational content
+- [Methodology](https://startupanthology.com/methodology): How Horizon's Health Score works
+- [What's New](https://startupanthology.com/whats-new): Product changelog and release notes
+- [Resources](https://startupanthology.com/resources): Learning hub and reference materials
+- [Contact](https://startupanthology.com/contact): Get in touch with the team
+- [About](https://startupanthology.com/about): Company background and mission
+
+## Product Plans
+
+### Free — $0/mo
+1 financial model, all 11 business types, full financial statements (P&L, Cash Flow, Balance Sheet), all KPIs and metrics, scenario planning (Base, Optimistic, Pessimistic), charts and visualizations, shared dashboards, PDF/Excel/CSV export, basic AI assistant.
+
+### Pro — $25/mo
+Everything in Free, plus: unlimited financial models, enhanced scenario planning and What-If simulations, scenario snapshots and side-by-side comparisons, priority support, ad-free experience.
+
+### Premium — $50/mo
+Everything in Pro, plus: Forecaster Pro (23-tool AI agent for deep financial analysis), P&L import analysis, AI health scores and benchmarks, AI-generated action items, extended AI context for detailed walkthroughs.
+
+### Beta Program — $25/mo
+100 seats. Full Premium access including Forecaster Pro at $25/mo (75% off the regular $50/mo rate). 12-month price lock. NDA required.
+
+## Notable Features
+
+- **Horizon Health Score**: AI-driven two-path scoring system with deterministic fallback, calibrated for each of the 11 business types with industry-specific benchmarks. Documented at [/methodology](https://startupanthology.com/methodology).
+- **Scenario Planning**: Base, Optimistic, and Pessimistic scenarios with What-If simulations (Pro and above).
+- **Forecaster Pro**: 23-tool AI agent included in Premium. Provides deep financial analysis, P&L import, risk flags, and action items.
+- **Financial Statements**: Full Income Statement, Cash Flow Statement, and Balance Sheet generated from your inputs.
+
+## Contact
+
+- Website: https://startupanthology.com
+- Email: support@startupanthology.com
+- Demo: https://startupanthology.com/demo
+- RSS Feed: https://startupanthology.com/api/feed.xml

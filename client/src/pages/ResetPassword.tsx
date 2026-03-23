@@ -1,19 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { Helmet } from "react-helmet-async";
 
 export default function ResetPassword() {
   const search = useSearch();
   const params = new URLSearchParams(search);
   const token = params.get("token") ?? "";
   const email = params.get("email") ?? "";
-
-  useEffect(() => {
-    document.title = "Reset Password | Startup Anthology";
-  }, []);
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -57,6 +54,10 @@ export default function ResetPassword() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <title>Reset Password | Startup Anthology</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <Nav />
       <main className="flex-1 flex items-center justify-center px-4 py-16">
         <div className="max-w-md w-full space-y-6">

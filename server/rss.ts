@@ -4,8 +4,7 @@ import { desc, eq } from "drizzle-orm";
 import { getDb } from "./db";
 import { blogPosts } from "../drizzle/schema";
 import { logger } from "./_core/logger";
-
-const SITE_URL = "https://startupanthology.com";
+import { SITE_URL } from "../shared/const";
 
 function escapeXml(str: string): string {
   return str

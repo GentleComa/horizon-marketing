@@ -5,8 +5,9 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND } from "@/lib/constants";
+import { SITE_URL } from "@shared/const";
 import { useRoute } from "wouter";
-import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 const PRIVACY_POLICY = {
   title: "Privacy Policy",
@@ -106,14 +107,18 @@ export default function Legal() {
   const [isPrivacy] = useRoute("/legal/privacy-policy");
   const doc = isPrivacy ? PRIVACY_POLICY : TERMS_OF_SERVICE;
 
-  useEffect(() => {
-    document.title = isPrivacy
-      ? "Privacy Policy | Startup Anthology"
-      : "Terms of Service | Startup Anthology";
-  }, [isPrivacy]);
+  const path = isPrivacy ? "/legal/privacy-policy" : "/legal/terms-of-service";
+  const title = isPrivacy
+    ? "Privacy Policy | Startup Anthology"
+    : "Terms of Service | Startup Anthology";
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>{title}</title>
+        <link rel="canonical" href={`${SITE_URL}${path}`} />
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <Nav />
       <main className="pt-16">
         <section className="py-20 lg:py-28">

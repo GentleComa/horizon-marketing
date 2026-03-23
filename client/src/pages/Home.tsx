@@ -4,7 +4,7 @@
  * Audience: Small business owners who need a financial model but not a finance degree.
  * Brand: Startup Anthology. Gold #bb935b
  */
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@shared/const";
 import {
   Layers,
   ShoppingCart,
@@ -182,10 +183,6 @@ const MODEL_CONTENT: Record<
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("digital");
 
-  useEffect(() => {
-    document.title = "Horizon — Describe Your Business. We Build the Model.";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -203,9 +200,12 @@ export default function Home() {
           content="Horizon by Startup Anthology is the financial forecasting platform for small business owners. Describe your business in plain language — Horizon builds the financial model."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
-        <meta property="og:url" content="https://www.startupanthology.com/" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <meta
           name="twitter:title"
           content="Horizon — Describe Your Business. We Build the Model."
@@ -218,11 +218,23 @@ export default function Home() {
           {JSON.stringify([
             {
               "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: SITE_NAME,
+              url: SITE_URL,
+            },
+            {
+              "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Startup Anthology",
-              url: "https://www.startupanthology.com",
+              name: SITE_NAME,
+              url: SITE_URL,
               logo: BRAND.logoSquare,
-              sameAs: [],
+              sameAs: [
+                "https://instagram.com/startupanthology",
+                "https://facebook.com/StartupAntholo",
+                "https://linkedin.com/company/startup-anthology-llc",
+                "https://www.youtube.com/@StartupAnthology",
+                "https://x.com/StartupAntholo",
+              ],
             },
             {
               "@context": "https://schema.org",

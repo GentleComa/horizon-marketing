@@ -4,10 +4,15 @@ import { Home } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND } from "@/lib/constants";
+import { Helmet } from "react-helmet-async";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <Helmet>
+        <title>Page Not Found | Startup Anthology</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <Nav />
       <main className="flex-1 flex items-center justify-center px-4 py-20">
         <div className="text-center space-y-6 max-w-md">

@@ -3,13 +3,13 @@
  * Positioning: The Spreadsheet Trap, Clarity over Complexity, Built for Every Stage.
  * Brand: Startup Anthology. Gold #bb935b
  */
-import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@shared/const";
 import {
   ArrowRight,
   Clock,
@@ -29,11 +29,6 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function About() {
-  useEffect(() => {
-    document.title =
-      "About Startup Anthology — Financial Clarity for Every Business";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -56,10 +51,13 @@ export default function About() {
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta
           property="og:url"
-          content="https://www.startupanthology.com/about"
+          content={`${SITE_URL}/about`}
         />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <link rel="canonical" href={`${SITE_URL}/about`} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <meta
           name="twitter:title"
           content="About Startup Anthology — The Team Behind Horizon"

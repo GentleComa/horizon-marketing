@@ -113,6 +113,7 @@ export default function Contact() {
         />
         <meta property="og:site_name" content="Startup Anthology" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <link rel="canonical" href="https://startupanthology.com/contact" />
       </Helmet>
       <Nav />

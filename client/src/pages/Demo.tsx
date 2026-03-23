@@ -5,7 +5,8 @@
  */
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { DEMO_URL, SIGNUP_URL, BRAND } from "@/lib/constants";
+import { DEMO_URL, SIGNUP_URL, BRAND, IMAGES } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@shared/const";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -19,7 +20,23 @@ export default function Demo() {
           name="description"
           content="Explore a fully functional demo of Horizon with sample data. See how financial modeling works before creating your own account."
         />
-        <link rel="canonical" href="https://startupanthology.com/demo" />
+        <meta property="og:title" content="Live Demo — Try Horizon" />
+        <meta
+          property="og:description"
+          content="Explore a fully functional demo of Horizon with sample data. See how financial modeling works before creating your own account."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta property="og:url" content={`${SITE_URL}/demo`} />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Live Demo — Try Horizon" />
+        <meta
+          name="twitter:description"
+          content="Explore a fully functional demo of Horizon with sample data. See how financial modeling works before creating your own account."
+        />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
+        <link rel="canonical" href={`${SITE_URL}/demo`} />
       </Helmet>
       <Nav />
       <main className="flex-1 pt-16">

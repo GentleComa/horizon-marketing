@@ -3,7 +3,6 @@
  * Positioning: What Horizon does, not who uses it.
  * Brand: Startup Anthology. Gold #bb935b
  */
-import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@shared/const";
 import {
   BarChart3,
   TrendingUp,
@@ -165,11 +165,6 @@ function FeatureGrid({
 }
 
 export default function Features() {
-  useEffect(() => {
-    document.title =
-      "Horizon Features — Everything You Need to Model Your Future | Startup Anthology";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -192,10 +187,13 @@ export default function Features() {
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta
           property="og:url"
-          content="https://www.startupanthology.com/features"
+          content={`${SITE_URL}/features`}
         />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <link rel="canonical" href={`${SITE_URL}/features`} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <meta
           name="twitter:title"
           content="Horizon Features — Everything You Need to Model Your Future"

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@shared/const";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
@@ -95,10 +96,40 @@ export default function BlogPost() {
           content={post.featuredImage ?? IMAGES.dashboardShowcase}
         />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:image"
+          content={post.featuredImage ?? IMAGES.dashboardShowcase}
+        />
         <link
           rel="canonical"
-          href={`https://startupanthology.com/blog/${post.slug}`}
+          href={`${SITE_URL}/blog/${post.slug}`}
         />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.metaTitle ?? post.title,
+            description: post.metaDescription ?? post.excerpt,
+            image: post.featuredImage ?? IMAGES.dashboardShowcase,
+            url: `${SITE_URL}/blog/${post.slug}`,
+            datePublished: (
+              post.publishedDate ?? post.createdAt
+            ).toISOString(),
+            dateModified: post.updatedAt.toISOString(),
+            author: {
+              "@type": "Organization",
+              name: SITE_NAME,
+            },
+            publisher: {
+              "@type": "Organization",
+              name: SITE_NAME,
+              logo: {
+                "@type": "ImageObject",
+                url: BRAND.logoSquare,
+              },
+            },
+          })}
+        </script>
       </Helmet>
       <Nav />
       {/* Featured image hero — only shown when set */}

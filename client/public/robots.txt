@@ -2,4 +2,23 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /admin
-Sitemap: https://www.startupanthology.com/sitemap.xml
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://startupanthology.com/api/sitemap.xml

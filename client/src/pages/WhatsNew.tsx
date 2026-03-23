@@ -5,7 +5,8 @@
  */
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { BRAND, SIGNUP_URL } from "@/lib/constants";
+import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { SITE_NAME } from "@shared/const";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -88,6 +89,11 @@ export default function WhatsNew() {
           property="og:url"
           content="https://startupanthology.com/whats-new"
         />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={IMAGES.dashboardShowcase} />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
       </Helmet>
 
       <Nav />

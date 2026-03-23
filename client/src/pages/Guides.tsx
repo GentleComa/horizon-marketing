@@ -70,6 +70,7 @@ export default function Guides() {
         <meta property="og:site_name" content="Startup Anthology" />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <link rel="canonical" href="https://startupanthology.com/guides" />
       </Helmet>
       <Nav />
