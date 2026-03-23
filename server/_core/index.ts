@@ -6,6 +6,7 @@ import helmet from "helmet";
 import pinoHttp from "pino-http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerRssRoute } from "../rss";
+import { registerSitemapRoute } from "../sitemap";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -74,7 +75,7 @@ async function startServer() {
             process.env.NODE_ENV === "development" ? "ws://localhost:*" : "",
             process.env.NODE_ENV === "development" ? "ws://*:*" : "",
           ].filter(Boolean),
-          frameSrc: ["https://hcaptcha.com", "https://*.hcaptcha.com"],
+          frameSrc: ["https://hcaptcha.com", "https://*.hcaptcha.com", "https://horizon.startupanthology.com"],
           objectSrc: ["'none'"],
           upgradeInsecureRequests:
             process.env.NODE_ENV === "production" ? [] : null,
@@ -102,6 +103,9 @@ async function startServer() {
 
   // RSS feed
   registerRssRoute(app as any);
+
+  // XML sitemap (dynamic — includes blog posts)
+  registerSitemapRoute(app as any);
 
   // tRPC API with rate limiting
   // apiLimiter: 100 req/15min (all tRPC traffic)
