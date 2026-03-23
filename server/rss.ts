@@ -3,6 +3,7 @@ import { createHash } from "crypto";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "./db";
 import { blogPosts } from "../drizzle/schema";
+import { logger } from "./_core/logger";
 
 const SITE_URL = "https://startupanthology.com";
 
@@ -146,7 +147,7 @@ export function registerRssRoute(app: ReturnType<typeof Router>): void {
       res.set("Last-Modified", lastModified);
       res.send(xml);
     } catch (err) {
-      console.error("[RSS] Failed to fetch posts from DB:", err);
+      logger.error({ err }, "[RSS] Failed to fetch posts from DB");
       res
         .status(503)
         .set("Content-Type", "text/plain")

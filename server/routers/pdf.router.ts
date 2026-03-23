@@ -5,6 +5,7 @@ import axios from "axios";
 import { recordPdfDownload } from "../db";
 import { ENV } from "../_core/env";
 import { METHODOLOGY_PDF_URL } from "../../shared/const";
+import { logger } from "../_core/logger";
 
 export const pdfRouter = router({
   requestDownload: publicProcedure
@@ -32,7 +33,6 @@ export const pdfRouter = router({
         name: z
           .string()
           .max(255, "Name is too long")
-          .regex(/^[a-zA-Z\s'-]+$/, "Name contains invalid characters")
           .optional()
           .transform(val => val?.trim()),
         company: z
@@ -59,9 +59,9 @@ export const pdfRouter = router({
         );
 
         if (!verifyResponse.data.success) {
-          console.error(
-            "[hCaptcha] Verification failed:",
-            verifyResponse.data["error-codes"]
+          logger.error(
+            { errorCodes: verifyResponse.data["error-codes"] },
+            "[hCaptcha] Verification failed"
           );
           throw new TRPCError({
             code: "BAD_REQUEST",

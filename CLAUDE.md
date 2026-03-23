@@ -89,3 +89,4 @@ Vitest with Node environment. Tests are server-side only (`server/**/*.test.ts`)
 | `HCAPTCHA_SECRET_KEY`    | hCaptcha server-side secret                                    |
 | `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time)                     |
 | `ADMIN_EMAIL`            | Email address that gets auto-promoted to admin on registration |
+| `LOG_LEVEL`              | Pino log level: `trace`, `debug`, `info`, `warn`, `error`, `fatal` (default: `info`) |

@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "./connection";
+import { logger } from "../_core/logger";
 
 /**
  * Get or create experiment assignment for a session
@@ -12,9 +13,7 @@ export async function getOrCreateExperimentAssignment(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    console.warn(
-      "[Database] Cannot get/create experiment assignment: database not available"
-    );
+    logger.warn("[Database] Cannot get/create experiment assignment: database not available");
     return null;
   }
 
@@ -49,10 +48,7 @@ export async function getOrCreateExperimentAssignment(data: {
 
     return result[0];
   } catch (error) {
-    console.error(
-      "[Database] Failed to get/create experiment assignment:",
-      error
-    );
+    logger.error({ err: error }, "[Database] Failed to get/create experiment assignment");
     throw error;
   }
 }
@@ -66,7 +62,7 @@ export async function markExperimentConversion(
 ) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot mark conversion: database not available");
+    logger.warn("[Database] Cannot mark conversion: database not available");
     return null;
   }
 
@@ -87,7 +83,7 @@ export async function markExperimentConversion(
       );
     return result;
   } catch (error) {
-    console.error("[Database] Failed to mark conversion:", error);
+    logger.error({ err: error }, "[Database] Failed to mark conversion");
     throw error;
   }
 }
@@ -135,7 +131,7 @@ export async function listExperiments() {
 
     return result;
   } catch (error) {
-    console.error("[Database] Failed to list experiments:", error);
+    logger.error({ err: error }, "[Database] Failed to list experiments");
     return [];
   }
 }
@@ -186,7 +182,7 @@ export async function createExperiment(data: {
 
     return { id: experimentId };
   } catch (error) {
-    console.error("[Database] Failed to create experiment:", error);
+    logger.error({ err: error }, "[Database] Failed to create experiment");
     throw error;
   }
 }
@@ -208,7 +204,7 @@ export async function toggleExperimentStatus(
       .where(eq(experiments.id, id));
     return { success: true };
   } catch (error) {
-    console.error("[Database] Failed to toggle experiment:", error);
+    logger.error({ err: error }, "[Database] Failed to toggle experiment");
     throw error;
   }
 }
@@ -231,7 +227,7 @@ export async function deleteExperiment(id: number) {
     await db.delete(experiments).where(eq(experiments.id, id));
     return { success: true };
   } catch (error) {
-    console.error("[Database] Failed to delete experiment:", error);
+    logger.error({ err: error }, "[Database] Failed to delete experiment");
     throw error;
   }
 }

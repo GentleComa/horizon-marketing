@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "./connection";
+import { logger } from "../_core/logger";
 
 /**
  * Insert a new refresh token hash for a user.
@@ -15,7 +16,7 @@ export async function insertRefreshToken(
     const { refreshTokens } = await import("../../drizzle/schema");
     await db.insert(refreshTokens).values({ userId, tokenHash, expiresAt });
   } catch (error) {
-    console.error("[Database] Failed to insert refresh token:", error);
+    logger.error({ err: error }, "[Database] Failed to insert refresh token");
     throw new Error("Failed to store session. Please try again.");
   }
 }
@@ -32,7 +33,7 @@ export async function deleteRefreshToken(tokenHash: string): Promise<void> {
       .delete(refreshTokens)
       .where(eq(refreshTokens.tokenHash, tokenHash));
   } catch (error) {
-    console.error("[Database] Failed to delete refresh token:", error);
+    logger.error({ err: error }, "[Database] Failed to delete refresh token");
     throw new Error("Failed to revoke session. Please try again.");
   }
 }
@@ -49,10 +50,7 @@ export async function deleteAllRefreshTokensForUser(
     const { refreshTokens } = await import("../../drizzle/schema");
     await db.delete(refreshTokens).where(eq(refreshTokens.userId, userId));
   } catch (error) {
-    console.error(
-      "[Database] Failed to delete refresh tokens for user:",
-      error
-    );
+    logger.error({ err: error }, "[Database] Failed to delete refresh tokens for user");
     throw new Error("Failed to invalidate sessions. Please try again.");
   }
 }
@@ -89,7 +87,7 @@ export async function getRefreshToken(tokenHash: string): Promise<{
       user: row.users,
     };
   } catch (error) {
-    console.error("[Database] Failed to get refresh token:", error);
+    logger.error({ err: error }, "[Database] Failed to get refresh token");
     return null;
   }
 }

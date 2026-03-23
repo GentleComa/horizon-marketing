@@ -3,6 +3,7 @@ import { initTRPC, TRPCError } from "@trpc/server";
 import { ZodError } from "zod";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
+import { logger } from "./logger";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
@@ -12,7 +13,7 @@ const t = initTRPC.context<TrpcContext>().create({
     const isRoutineAuth =
       error.code === "UNAUTHORIZED" || error.code === "FORBIDDEN";
     if (!isRoutineAuth) {
-      console.error("[tRPC Error]", error.cause ?? error);
+      logger.error({ err: error.cause ?? error }, "[tRPC Error]");
     }
 
     // ZodError: return field-level validation messages so the client can display them

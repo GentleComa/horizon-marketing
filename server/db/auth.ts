@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { users } from "../../drizzle/schema";
 import { encryptSecret, decryptSecret } from "../lib/crypto";
 import { getDb } from "./connection";
+import { logger } from "../_core/logger";
 
 export async function upsertUser(user: {
   email: string;
@@ -43,7 +44,7 @@ export async function upsertUser(user: {
 export async function getUserByEmail(email: string) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot get user: database not available");
+    logger.warn("[Database] Cannot get user: database not available");
     return undefined;
   }
 
@@ -55,7 +56,7 @@ export async function getUserByEmail(email: string) {
       .limit(1);
     return result.length > 0 ? result[0] : undefined;
   } catch (error) {
-    console.error("[Database] getUserByEmail failed:", error);
+    logger.error({ err: error }, "[Database] getUserByEmail failed");
     throw new Error("Database error. Please try again later.");
   }
 }
@@ -66,7 +67,7 @@ export async function getUserByEmail(email: string) {
 export async function getUserById(userId: number) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot get user: database not available");
+    logger.warn("[Database] Cannot get user: database not available");
     return undefined;
   }
 
@@ -84,7 +85,7 @@ export async function getUserById(userId: number) {
 export async function saveMfaSecret(userId: number, secret: string) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot save MFA secret: database not available");
+    logger.warn("[Database] Cannot save MFA secret: database not available");
     return null;
   }
 
@@ -96,7 +97,7 @@ export async function saveMfaSecret(userId: number, secret: string) {
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
-    console.error("[Database] Failed to save MFA secret:", error);
+    logger.error({ err: error }, "[Database] Failed to save MFA secret");
     throw new Error("Failed to save MFA secret. Please try again.");
   }
 }
@@ -107,7 +108,7 @@ export async function saveMfaSecret(userId: number, secret: string) {
 export async function enableMfa(userId: number) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot enable MFA: database not available");
+    logger.warn("[Database] Cannot enable MFA: database not available");
     return null;
   }
 
@@ -122,7 +123,7 @@ export async function enableMfa(userId: number) {
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
-    console.error("[Database] Failed to enable MFA:", error);
+    logger.error({ err: error }, "[Database] Failed to enable MFA");
     throw error;
   }
 }
@@ -133,7 +134,7 @@ export async function enableMfa(userId: number) {
 export async function disableMfa(userId: number) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot disable MFA: database not available");
+    logger.warn("[Database] Cannot disable MFA: database not available");
     return null;
   }
 
@@ -149,7 +150,7 @@ export async function disableMfa(userId: number) {
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
-    console.error("[Database] Failed to disable MFA:", error);
+    logger.error({ err: error }, "[Database] Failed to disable MFA");
     throw error;
   }
 }
@@ -160,9 +161,7 @@ export async function disableMfa(userId: number) {
 export async function updateMfaVerifiedAt(userId: number) {
   const db = await getDb();
   if (!db) {
-    console.warn(
-      "[Database] Cannot update MFA verified time: database not available"
-    );
+    logger.warn("[Database] Cannot update MFA verified time: database not available");
     return null;
   }
 
@@ -173,7 +172,7 @@ export async function updateMfaVerifiedAt(userId: number) {
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
-    console.error("[Database] Failed to update MFA verified time:", error);
+    logger.error({ err: error }, "[Database] Failed to update MFA verified time");
     throw error;
   }
 }
@@ -238,7 +237,7 @@ export async function getDecryptedMfaSecret(
   try {
     return decryptSecret(user.mfaSecret);
   } catch (error) {
-    console.error("[Database] Failed to decrypt MFA secret:", error);
+    logger.error({ err: error }, "[Database] Failed to decrypt MFA secret");
     throw new Error("Failed to read MFA secret. Please contact support.");
   }
 }

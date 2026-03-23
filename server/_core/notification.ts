@@ -1,3 +1,5 @@
+import { logger } from "./logger";
+
 export type NotificationPayload = {
   title: string;
   content: string;
@@ -14,6 +16,6 @@ export async function notifyOwner(
     return false;
   }
 
-  console.log(`[Notification] ${payload.title}\n${payload.content}`);
+  logger.info({ title: payload.title, content: payload.content }, "[Notification]");
   return true;
 }

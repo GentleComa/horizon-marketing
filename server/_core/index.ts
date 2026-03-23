@@ -3,12 +3,14 @@ import express from "express";
 import { createServer } from "http";
 import net from "net";
 import helmet from "helmet";
+import pinoHttp from "pino-http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerRssRoute } from "../rss";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { apiLimiter, strictLimiter } from "./rateLimiter";
+import { logger } from "./logger";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -35,6 +37,9 @@ async function startServer() {
 
   // Trust proxy - required for rate limiting behind reverse proxy
   app.set("trust proxy", 1);
+
+  // HTTP request logging
+  app.use(pinoHttp({ logger }));
 
   // Security headers with Helmet
   app.use(
@@ -130,11 +135,11 @@ async function startServer() {
   const port = await findAvailablePort(preferredPort);
 
   if (port !== preferredPort) {
-    console.log(`Port ${preferredPort} is busy, using port ${port} instead`);
+    logger.info(`Port ${preferredPort} is busy, using port ${port} instead`);
   }
 
   server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
+    logger.info(`Server running on http://localhost:${port}/`);
   });
 
   // Auto-publish scheduled posts every 60 seconds
@@ -143,9 +148,9 @@ async function startServer() {
       const { publishScheduledPosts } = await import("../db");
       await publishScheduledPosts();
     } catch (err) {
-      console.error("[Scheduler] Failed to publish scheduled posts:", err);
+      logger.error({ err }, "[Scheduler] Failed to publish scheduled posts");
     }
   }, 60_000);
 }
 
-startServer().catch(console.error);
+startServer().catch(err => logger.error({ err }, "Failed to start server"));

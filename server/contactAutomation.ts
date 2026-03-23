@@ -13,6 +13,7 @@ import { getDb } from "./db";
 import { contactFormSubmissions } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 import { scoreContact, getAutoReplyContent } from "./leadScoring";
+import { logger } from "./_core/logger";
 
 type ContactSubmission = {
   id: number;
@@ -71,11 +72,12 @@ export async function runContactAutomations(
         })
         .where(eq(contactFormSubmissions.id, submission.id));
     }
-    console.log(
-      `[Automation] Lead scored: ${scoring.score}/100 (${scoring.priority}) - Signals: ${scoring.signals.join(", ")}`
+    logger.info(
+      { score: scoring.score, priority: scoring.priority, signals: scoring.signals },
+      "[Automation] Lead scored"
     );
   } catch (error) {
-    console.error("[Automation] Lead scoring failed:", error);
+    logger.error({ err: error }, "[Automation] Lead scoring failed");
   }
 
   // 2. Owner Notification
@@ -120,11 +122,9 @@ export async function runContactAutomations(
           .where(eq(contactFormSubmissions.id, submission.id));
       }
     }
-    console.log(
-      `[Automation] Owner notification: ${notified ? "sent" : "failed"}`
-    );
+    logger.info({ notified }, "[Automation] Owner notification");
   } catch (error) {
-    console.error("[Automation] Owner notification failed:", error);
+    logger.error({ err: error }, "[Automation] Owner notification failed");
   }
 
   // 3. Auto-reply preparation (store the reply content for reference)
@@ -139,11 +139,9 @@ export async function runContactAutomations(
         .where(eq(contactFormSubmissions.id, submission.id));
     }
     results.autoReplyPrepared = true;
-    console.log(
-      `[Automation] Auto-reply prepared: "${autoReply.subject}" for ${submission.email}`
-    );
+    logger.info({ subject: autoReply.subject, email: submission.email }, "[Automation] Auto-reply prepared");
   } catch (error) {
-    console.error("[Automation] Auto-reply preparation failed:", error);
+    logger.error({ err: error }, "[Automation] Auto-reply preparation failed");
   }
 
   // 4. Slack notification (via webhook if configured)
@@ -234,16 +232,12 @@ export async function runContactAutomations(
             .where(eq(contactFormSubmissions.id, submission.id));
         }
       }
-      console.log(
-        `[Automation] Slack notification: ${response.ok ? "sent" : "failed"}`
-      );
+      logger.info({ ok: response.ok }, "[Automation] Slack notification");
     } else {
-      console.log(
-        "[Automation] Slack notification: skipped (no webhook URL configured)"
-      );
+      logger.info("[Automation] Slack notification: skipped (no webhook URL configured)");
     }
   } catch (error) {
-    console.error("[Automation] Slack notification failed:", error);
+    logger.error({ err: error }, "[Automation] Slack notification failed");
   }
 
   // 5. Google Calendar follow-up event (for demo requests and high-priority leads)
@@ -265,16 +259,12 @@ export async function runContactAutomations(
           .where(eq(contactFormSubmissions.id, submission.id));
       }
       results.calendarCreated = calendarEventCreated;
-      console.log(
-        `[Automation] Calendar follow-up flagged for: ${followUpDate.toISOString()}`
-      );
+      logger.info({ followUpDate: followUpDate.toISOString() }, "[Automation] Calendar follow-up flagged");
     } else {
-      console.log(
-        "[Automation] Calendar event: skipped (not high priority or demo request)"
-      );
+      logger.info("[Automation] Calendar event: skipped (not high priority or demo request)");
     }
   } catch (error) {
-    console.error("[Automation] Calendar event creation failed:", error);
+    logger.error({ err: error }, "[Automation] Calendar event creation failed");
   }
 
   return results;

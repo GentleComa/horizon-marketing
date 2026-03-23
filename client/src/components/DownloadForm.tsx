@@ -34,7 +34,12 @@ export default function DownloadForm() {
       setCaptchaToken(null);
     },
     onError: error => {
-      toast.error(error.message || "Failed to process download request");
+      const isValidationError = (error.data as Record<string, unknown>)?.zodError != null;
+      toast.error(
+        isValidationError
+          ? "Please check your information and try again."
+          : (error.message || "Failed to process download request")
+      );
       // Reset CAPTCHA on error
       captchaRef.current?.resetCaptcha();
       setCaptchaToken(null);

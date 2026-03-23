@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { logger } from "./logger";
 
 let _resend: Resend | null = null;
 
@@ -6,7 +7,7 @@ function getResend() {
   if (!_resend) {
     const key = process.env.RESEND_API_KEY;
     if (!key) {
-      console.warn("[Email] RESEND_API_KEY not set — emails will not be sent");
+      logger.warn("[Email] RESEND_API_KEY not set — emails will not be sent");
       return null;
     }
     _resend = new Resend(key);
@@ -19,7 +20,7 @@ const FROM_ADDRESS = "Horizon <noreply@startupanthology.com>";
 export async function sendPasswordResetEmail(to: string, resetUrl: string) {
   const resend = getResend();
   if (!resend) {
-    console.log("[Email] Would send password reset to", to, resetUrl);
+    logger.info({ to, resetUrl }, "[Email] Would send password reset");
     return;
   }
 

@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "./connection";
+import { logger } from "../_core/logger";
 
 /**
  * Record a PDF download with email and optional metadata
@@ -11,9 +12,7 @@ export async function recordPdfDownload(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    console.warn(
-      "[Database] Cannot record PDF download: database not available"
-    );
+    logger.warn("[Database] Cannot record PDF download: database not available");
     return null;
   }
 
@@ -29,7 +28,7 @@ export async function recordPdfDownload(data: {
       .returning({ id: pdfDownloads.id });
     return result[0];
   } catch (error) {
-    console.error("[Database] Failed to record PDF download:", error);
+    logger.error({ err: error }, "[Database] Failed to record PDF download");
     throw error;
   }
 }
@@ -48,7 +47,7 @@ export async function recordPageView(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    console.warn("[Database] Cannot record page view: database not available");
+    logger.warn("[Database] Cannot record page view: database not available");
     return null;
   }
 
@@ -68,7 +67,7 @@ export async function recordPageView(data: {
       .returning({ id: pageViews.id });
     return result[0];
   } catch (error) {
-    console.error("[Database] Failed to record page view:", error);
+    logger.error({ err: error }, "[Database] Failed to record page view");
     throw error;
   }
 }
@@ -82,9 +81,7 @@ export async function updatePageViewTime(
 ) {
   const db = await getDb();
   if (!db) {
-    console.warn(
-      "[Database] Cannot update page view time: database not available"
-    );
+    logger.warn("[Database] Cannot update page view time: database not available");
     return null;
   }
 
@@ -96,7 +93,7 @@ export async function updatePageViewTime(
       .where(eq(pageViews.id, pageViewId));
     return result;
   } catch (error) {
-    console.error("[Database] Failed to update page view time:", error);
+    logger.error({ err: error }, "[Database] Failed to update page view time");
     throw error;
   }
 }
@@ -117,9 +114,7 @@ export async function recordContactFormSubmission(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    console.warn(
-      "[Database] Cannot record contact form submission: database not available"
-    );
+    logger.warn("[Database] Cannot record contact form submission: database not available");
     return null;
   }
 
@@ -141,10 +136,7 @@ export async function recordContactFormSubmission(data: {
       .returning({ id: contactFormSubmissions.id });
     return result[0];
   } catch (error) {
-    console.error(
-      "[Database] Failed to record contact form submission:",
-      error
-    );
+    logger.error({ err: error }, "[Database] Failed to record contact form submission");
     throw error;
   }
 }
@@ -163,7 +155,7 @@ export async function getAllPdfDownloads() {
       .from(pdfDownloads)
       .orderBy(desc(pdfDownloads.downloadedAt));
   } catch (error) {
-    console.error("[Database] Failed to get PDF downloads:", error);
+    logger.error({ err: error }, "[Database] Failed to get PDF downloads");
     return [];
   }
 }
@@ -182,7 +174,7 @@ export async function getAllContactSubmissions() {
       .from(contactFormSubmissions)
       .orderBy(desc(contactFormSubmissions.submittedAt));
   } catch (error) {
-    console.error("[Database] Failed to get contact submissions:", error);
+    logger.error({ err: error }, "[Database] Failed to get contact submissions");
     return [];
   }
 }
@@ -198,7 +190,7 @@ export async function getAllPageViews() {
     const { desc } = await import("drizzle-orm");
     return await db.select().from(pageViews).orderBy(desc(pageViews.viewedAt));
   } catch (error) {
-    console.error("[Database] Failed to get page views:", error);
+    logger.error({ err: error }, "[Database] Failed to get page views");
     return [];
   }
 }

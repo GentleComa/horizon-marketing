@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { ENV } from "./env";
+import { logger } from "./logger";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -48,13 +49,13 @@ export async function verifySessionToken(
     const { userId, email } = payload as Record<string, unknown>;
 
     if (typeof userId !== "number" || typeof email !== "string" || !email) {
-      console.warn("[Auth] Session payload missing required fields");
+      logger.warn("[Auth] Session payload missing required fields");
       return null;
     }
 
     return { userId, email };
   } catch (error) {
-    console.warn("[Auth] Session verification failed", String(error));
+    logger.warn({ err: error }, "[Auth] Session verification failed");
     return null;
   }
 }

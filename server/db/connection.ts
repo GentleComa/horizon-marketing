@@ -1,5 +1,6 @@
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
+import { logger } from "../_core/logger";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
@@ -10,7 +11,7 @@ export async function getDb() {
       const sql = neon(process.env.DATABASE_URL);
       _db = drizzle(sql);
     } catch (error) {
-      console.warn("[Database] Failed to connect:", error);
+      logger.warn({ err: error }, "[Database] Failed to connect");
       _db = null;
     }
   }

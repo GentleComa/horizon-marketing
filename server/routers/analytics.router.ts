@@ -2,6 +2,7 @@ import { publicProcedure, adminProcedure, router } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import axios from "axios";
+import { logger } from "../_core/logger";
 import {
   getAllPdfDownloads,
   getAllContactSubmissions,
@@ -149,9 +150,9 @@ export const analyticsRouter = router({
           }
         );
         if (!verifyResponse.data.success) {
-          console.error(
-            "[hCaptcha] Verification failed:",
-            verifyResponse.data["error-codes"]
+          logger.error(
+            { errorCodes: verifyResponse.data["error-codes"] },
+            "[hCaptcha] Verification failed"
           );
           throw new TRPCError({
             code: "BAD_REQUEST",
@@ -190,7 +191,7 @@ export const analyticsRouter = router({
           company: input.company,
           phone: input.phone,
         }).catch(err =>
-          console.error("[Automation] Background automation error:", err)
+          logger.error({ err }, "[Automation] Background automation error")
         );
       }
 

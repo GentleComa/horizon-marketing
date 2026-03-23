@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "./connection";
+import { logger } from "../_core/logger";
 
 /**
  * List published blog posts (public). Ordered by newest first.
@@ -29,7 +30,7 @@ export async function listPublishedBlogPosts() {
       .where(eq(blogPosts.status, "published"))
       .orderBy(desc(blogPosts.createdAt));
   } catch (error) {
-    console.error("[Database] Failed to list blog posts:", error);
+    logger.error({ err: error }, "[Database] Failed to list blog posts");
     throw new Error("Failed to load blog posts. Please try again.");
   }
 }
@@ -51,7 +52,7 @@ export async function getBlogPostBySlug(slug: string) {
     if (!post || post.status !== "published") return null;
     return post;
   } catch (error) {
-    console.error("[Database] Failed to get blog post by slug:", error);
+    logger.error({ err: error }, "[Database] Failed to get blog post by slug");
     throw new Error("Failed to load blog post. Please try again.");
   }
 }
@@ -91,7 +92,7 @@ export async function getRelatedBlogPosts(
       .limit(limit);
     return rows;
   } catch (error) {
-    console.error("[Database] Failed to get related blog posts:", error);
+    logger.error({ err: error }, "[Database] Failed to get related blog posts");
     throw new Error("Failed to load related posts. Please try again.");
   }
 }
@@ -107,7 +108,7 @@ export async function listAllBlogPosts() {
     const { desc } = await import("drizzle-orm");
     return await db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
   } catch (error) {
-    console.error("[Database] Failed to list all blog posts:", error);
+    logger.error({ err: error }, "[Database] Failed to list all blog posts");
     throw new Error("Database error. Please try again later.");
   }
 }
@@ -127,7 +128,7 @@ export async function getBlogPostById(id: number) {
       .limit(1);
     return rows[0] ?? null;
   } catch (error) {
-    console.error("[Database] Failed to get blog post by id:", error);
+    logger.error({ err: error }, "[Database] Failed to get blog post by id");
     throw new Error("Database error. Please try again later.");
   }
 }
@@ -173,7 +174,7 @@ export async function createBlogPost(data: {
       .returning({ id: blogPosts.id });
     return result[0];
   } catch (error) {
-    console.error("[Database] Failed to create blog post:", error);
+    logger.error({ err: error }, "[Database] Failed to create blog post");
     throw new Error("Failed to create post. Please try again.");
   }
 }
@@ -213,7 +214,7 @@ export async function updateBlogPost(
       .where(eq(blogPosts.id, id));
     return { success: true };
   } catch (error) {
-    console.error("[Database] Failed to update blog post:", error);
+    logger.error({ err: error }, "[Database] Failed to update blog post");
     throw new Error("Failed to update post. Please try again.");
   }
 }
@@ -242,11 +243,11 @@ export async function publishScheduledPosts(): Promise<number> {
       )
       .returning({ id: blogPosts.id });
     if (result.length > 0) {
-      console.log(`[Scheduler] Published ${result.length} scheduled post(s).`);
+      logger.info({ count: result.length }, "[Scheduler] Published scheduled posts");
     }
     return result.length;
   } catch (error) {
-    console.error("[Database] Failed to publish scheduled posts:", error);
+    logger.error({ err: error }, "[Database] Failed to publish scheduled posts");
     throw new Error("Failed to publish scheduled posts.");
   }
 }
@@ -262,7 +263,7 @@ export async function deleteBlogPost(id: number) {
     await db.delete(blogPosts).where(eq(blogPosts.id, id));
     return { success: true };
   } catch (error) {
-    console.error("[Database] Failed to delete blog post:", error);
+    logger.error({ err: error }, "[Database] Failed to delete blog post");
     throw new Error("Failed to delete post. Please try again.");
   }
 }
