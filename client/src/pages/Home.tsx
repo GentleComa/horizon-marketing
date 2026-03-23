@@ -33,6 +33,8 @@ import {
   Truck,
   ShieldCheck,
   Rocket,
+  FileText,
+  Download,
 } from "lucide-react";
 
 const BUSINESS_TYPES = [
@@ -609,8 +611,104 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── PRICING SUMMARY ─── */}
+        {/* ─── SBA LOAN PROJECTIONS ─── */}
         <section className="py-24 bg-secondary/30">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-12">
+              <p
+                className="text-sm font-medium uppercase tracking-wider mb-2"
+                style={{ color: BRAND.gold }}
+              >
+                Lender-Ready Financials
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Built for SBA Loan Applications
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+                Horizon produces the P&amp;L and cash-flow projections your
+                lender requires — formatted, documented, and ready to submit.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3 max-w-4xl mx-auto mb-10">
+              <Card className="p-6 space-y-3 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${BRAND.gold}12` }}
+                >
+                  <BarChart3
+                    className="w-5 h-5"
+                    style={{ color: BRAND.gold }}
+                  />
+                </div>
+                <h3 className="font-semibold text-base">
+                  3-Year Financial Projections
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  The bank wants to see where your business is headed. Horizon
+                  builds month-by-month P&amp;L, cash flow, and balance sheet
+                  projections — the same documents your lender&apos;s
+                  underwriter reviews.
+                </p>
+              </Card>
+
+              <Card className="p-6 space-y-3 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${BRAND.gold}12` }}
+                >
+                  <FileText
+                    className="w-5 h-5"
+                    style={{ color: BRAND.gold }}
+                  />
+                </div>
+                <h3 className="font-semibold text-base">
+                  Every Number Backed Up
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  No black boxes. Every projection ties back to assumptions you
+                  control — seasonal revenue swings, slow-season expenses, cash
+                  on hand. Your lender sees exactly how you got there.
+                </p>
+              </Card>
+
+              <Card className="p-6 space-y-3 bg-card border-border/60 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${BRAND.gold}12` }}
+                >
+                  <Download
+                    className="w-5 h-5"
+                    style={{ color: BRAND.gold }}
+                  />
+                </div>
+                <h3 className="font-semibold text-base">Export and Submit</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Download your full projection package as a formatted PDF. Hand
+                  it to your lender, your accountant, or attach it to your SBA
+                  application — no reformatting needed.
+                </p>
+              </Card>
+            </div>
+
+            <div className="text-center">
+              <a href={SIGNUP_URL("free")}>
+                <Button
+                  size="lg"
+                  className="text-white"
+                  style={{ backgroundColor: BRAND.gold }}
+                >
+                  Start your SBA projections free
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── PRICING SUMMARY ─── */}
+        <section className="py-24">
+
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">
