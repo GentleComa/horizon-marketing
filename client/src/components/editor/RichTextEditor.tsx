@@ -39,6 +39,7 @@ const MarkdownPaste = Extension.create({
                 if (h3) return `<h3>${h3[1]}</h3>`;
                 const h2 = line.match(/^## (.+)/);
                 if (h2) return `<h2>${h2[1]}</h2>`;
+                if (line.trim() === "---") return `<hr>`;
                 if (line.trim()) return `<p>${line}</p>`;
                 return "";
               })
@@ -80,7 +81,7 @@ export default function RichTextEditor({
     editorProps: {
       attributes: {
         class:
-          "prose prose-neutral dark:prose-invert max-w-none min-h-[400px] focus:outline-none px-2 py-4 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5",
+          "prose prose-neutral dark:prose-invert max-w-none min-h-[400px] focus:outline-none px-2 py-4 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5",
       },
     },
   });
