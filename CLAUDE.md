@@ -81,12 +81,12 @@ Vitest with Node environment. Tests are server-side only (`server/**/*.test.ts`)
 
 ### Environment Variables
 
-| Variable                 | Purpose                                                        |
-| ------------------------ | -------------------------------------------------------------- |
-| `DATABASE_URL`           | Neon PostgreSQL connection string                              |
-| `JWT_SECRET`             | Secret for signing JWT session tokens                          |
-| `NODE_ENV`               | `production` or `development`                                  |
-| `HCAPTCHA_SECRET_KEY`    | hCaptcha server-side secret                                    |
-| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time)                     |
-| `ADMIN_EMAIL`            | Email address that gets auto-promoted to admin on registration |
+| Variable                 | Purpose                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `DATABASE_URL`           | Neon PostgreSQL connection string                                                    |
+| `JWT_SECRET`             | Secret for signing JWT session tokens                                                |
+| `NODE_ENV`               | `production` or `development`                                                        |
+| `HCAPTCHA_SECRET_KEY`    | hCaptcha server-side secret                                                          |
+| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time)                                           |
+| `ADMIN_EMAIL`            | Email address that gets auto-promoted to admin on registration                       |
 | `LOG_LEVEL`              | Pino log level: `trace`, `debug`, `info`, `warn`, `error`, `fatal` (default: `info`) |

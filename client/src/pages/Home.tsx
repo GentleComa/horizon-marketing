@@ -657,10 +657,7 @@ export default function Home() {
                   className="w-10 h-10 rounded-lg flex items-center justify-center"
                   style={{ backgroundColor: `${BRAND.gold}12` }}
                 >
-                  <FileText
-                    className="w-5 h-5"
-                    style={{ color: BRAND.gold }}
-                  />
+                  <FileText className="w-5 h-5" style={{ color: BRAND.gold }} />
                 </div>
                 <h3 className="font-semibold text-base">
                   Every Number Backed Up
@@ -677,10 +674,7 @@ export default function Home() {
                   className="w-10 h-10 rounded-lg flex items-center justify-center"
                   style={{ backgroundColor: `${BRAND.gold}12` }}
                 >
-                  <Download
-                    className="w-5 h-5"
-                    style={{ color: BRAND.gold }}
-                  />
+                  <Download className="w-5 h-5" style={{ color: BRAND.gold }} />
                 </div>
                 <h3 className="font-semibold text-base">Export and Submit</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -708,7 +702,6 @@ export default function Home() {
 
         {/* ─── PRICING SUMMARY ─── */}
         <section className="py-24">
-
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">

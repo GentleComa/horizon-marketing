@@ -12,7 +12,9 @@ export async function recordPdfDownload(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    logger.warn("[Database] Cannot record PDF download: database not available");
+    logger.warn(
+      "[Database] Cannot record PDF download: database not available"
+    );
     return null;
   }
 
@@ -81,7 +83,9 @@ export async function updatePageViewTime(
 ) {
   const db = await getDb();
   if (!db) {
-    logger.warn("[Database] Cannot update page view time: database not available");
+    logger.warn(
+      "[Database] Cannot update page view time: database not available"
+    );
     return null;
   }
 
@@ -114,7 +118,9 @@ export async function recordContactFormSubmission(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    logger.warn("[Database] Cannot record contact form submission: database not available");
+    logger.warn(
+      "[Database] Cannot record contact form submission: database not available"
+    );
     return null;
   }
 
@@ -136,7 +142,10 @@ export async function recordContactFormSubmission(data: {
       .returning({ id: contactFormSubmissions.id });
     return result[0];
   } catch (error) {
-    logger.error({ err: error }, "[Database] Failed to record contact form submission");
+    logger.error(
+      { err: error },
+      "[Database] Failed to record contact form submission"
+    );
     throw error;
   }
 }
@@ -174,7 +183,10 @@ export async function getAllContactSubmissions() {
       .from(contactFormSubmissions)
       .orderBy(desc(contactFormSubmissions.submittedAt));
   } catch (error) {
-    logger.error({ err: error }, "[Database] Failed to get contact submissions");
+    logger.error(
+      { err: error },
+      "[Database] Failed to get contact submissions"
+    );
     return [];
   }
 }

@@ -50,7 +50,10 @@ export async function deleteAllRefreshTokensForUser(
     const { refreshTokens } = await import("../../drizzle/schema");
     await db.delete(refreshTokens).where(eq(refreshTokens.userId, userId));
   } catch (error) {
-    logger.error({ err: error }, "[Database] Failed to delete refresh tokens for user");
+    logger.error(
+      { err: error },
+      "[Database] Failed to delete refresh tokens for user"
+    );
     throw new Error("Failed to invalidate sessions. Please try again.");
   }
 }

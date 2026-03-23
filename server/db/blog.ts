@@ -243,11 +243,17 @@ export async function publishScheduledPosts(): Promise<number> {
       )
       .returning({ id: blogPosts.id });
     if (result.length > 0) {
-      logger.info({ count: result.length }, "[Scheduler] Published scheduled posts");
+      logger.info(
+        { count: result.length },
+        "[Scheduler] Published scheduled posts"
+      );
     }
     return result.length;
   } catch (error) {
-    logger.error({ err: error }, "[Database] Failed to publish scheduled posts");
+    logger.error(
+      { err: error },
+      "[Database] Failed to publish scheduled posts"
+    );
     throw new Error("Failed to publish scheduled posts.");
   }
 }

@@ -161,7 +161,9 @@ export async function disableMfa(userId: number) {
 export async function updateMfaVerifiedAt(userId: number) {
   const db = await getDb();
   if (!db) {
-    logger.warn("[Database] Cannot update MFA verified time: database not available");
+    logger.warn(
+      "[Database] Cannot update MFA verified time: database not available"
+    );
     return null;
   }
 
@@ -172,7 +174,10 @@ export async function updateMfaVerifiedAt(userId: number) {
       .where(eq(users.id, userId));
     return result;
   } catch (error) {
-    logger.error({ err: error }, "[Database] Failed to update MFA verified time");
+    logger.error(
+      { err: error },
+      "[Database] Failed to update MFA verified time"
+    );
     throw error;
   }
 }

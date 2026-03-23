@@ -16,6 +16,9 @@ export async function notifyOwner(
     return false;
   }
 
-  logger.info({ title: payload.title, content: payload.content }, "[Notification]");
+  logger.info(
+    { title: payload.title, content: payload.content },
+    "[Notification]"
+  );
   return true;
 }

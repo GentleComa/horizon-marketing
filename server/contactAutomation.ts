@@ -73,7 +73,11 @@ export async function runContactAutomations(
         .where(eq(contactFormSubmissions.id, submission.id));
     }
     logger.info(
-      { score: scoring.score, priority: scoring.priority, signals: scoring.signals },
+      {
+        score: scoring.score,
+        priority: scoring.priority,
+        signals: scoring.signals,
+      },
       "[Automation] Lead scored"
     );
   } catch (error) {
@@ -139,7 +143,10 @@ export async function runContactAutomations(
         .where(eq(contactFormSubmissions.id, submission.id));
     }
     results.autoReplyPrepared = true;
-    logger.info({ subject: autoReply.subject, email: submission.email }, "[Automation] Auto-reply prepared");
+    logger.info(
+      { subject: autoReply.subject, email: submission.email },
+      "[Automation] Auto-reply prepared"
+    );
   } catch (error) {
     logger.error({ err: error }, "[Automation] Auto-reply preparation failed");
   }
@@ -234,7 +241,9 @@ export async function runContactAutomations(
       }
       logger.info({ ok: response.ok }, "[Automation] Slack notification");
     } else {
-      logger.info("[Automation] Slack notification: skipped (no webhook URL configured)");
+      logger.info(
+        "[Automation] Slack notification: skipped (no webhook URL configured)"
+      );
     }
   } catch (error) {
     logger.error({ err: error }, "[Automation] Slack notification failed");
@@ -259,9 +268,14 @@ export async function runContactAutomations(
           .where(eq(contactFormSubmissions.id, submission.id));
       }
       results.calendarCreated = calendarEventCreated;
-      logger.info({ followUpDate: followUpDate.toISOString() }, "[Automation] Calendar follow-up flagged");
+      logger.info(
+        { followUpDate: followUpDate.toISOString() },
+        "[Automation] Calendar follow-up flagged"
+      );
     } else {
-      logger.info("[Automation] Calendar event: skipped (not high priority or demo request)");
+      logger.info(
+        "[Automation] Calendar event: skipped (not high priority or demo request)"
+      );
     }
   } catch (error) {
     logger.error({ err: error }, "[Automation] Calendar event creation failed");

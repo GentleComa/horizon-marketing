@@ -13,7 +13,9 @@ export async function getOrCreateExperimentAssignment(data: {
 }) {
   const db = await getDb();
   if (!db) {
-    logger.warn("[Database] Cannot get/create experiment assignment: database not available");
+    logger.warn(
+      "[Database] Cannot get/create experiment assignment: database not available"
+    );
     return null;
   }
 
@@ -48,7 +50,10 @@ export async function getOrCreateExperimentAssignment(data: {
 
     return result[0];
   } catch (error) {
-    logger.error({ err: error }, "[Database] Failed to get/create experiment assignment");
+    logger.error(
+      { err: error },
+      "[Database] Failed to get/create experiment assignment"
+    );
     throw error;
   }
 }
