@@ -108,7 +108,14 @@ async function startServer() {
   // strictLimiter: 5 req/hour (auth.* and pdf.requestDownload only — not applied globally)
   const strictProcedureFilter: express.RequestHandler = (req, res, next) => {
     const path = req.path.slice(1); // "/auth.login" → "auth.login"
-    if (path.includes("auth.") || path.includes("pdf.requestDownload")) {
+    const sensitiveRoutes = [
+      "auth.login",
+      "auth.register",
+      "auth.forgotPassword",
+      "auth.resetPassword",
+      "pdf.requestDownload",
+    ];
+    if (sensitiveRoutes.some(r => path === r || path.startsWith(r + "?"))) {
       return strictLimiter(req, res, next);
     }
     next();

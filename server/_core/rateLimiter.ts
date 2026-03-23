@@ -7,14 +7,19 @@ import rateLimit from "express-rate-limit";
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // 100 requests per window
-  message: "Too many requests from this IP, please try again later",
   standardHeaders: true, // Return rate limit info in `RateLimit-*` headers
   legacyHeaders: false, // Disable `X-RateLimit-*` headers
   validate: { xForwardedForHeader: false }, // Trust proxy is set in index.ts
-  // Skip successful requests from counting against the limit
   skipSuccessfulRequests: false,
-  // Skip failed requests from counting against the limit
   skipFailedRequests: false,
+  handler: (req, res) => {
+    res.status(429).json({
+      error: {
+        message: "Too many requests from this IP, please try again later.",
+        code: "RATE_LIMIT_EXCEEDED",
+      },
+    });
+  },
 });
 
 /**
