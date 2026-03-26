@@ -299,7 +299,9 @@ export default function Home() {
                   </span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Describe Your Business. Horizon Builds the Model.
+                  Describe Your Business. Horizon Builds the Model.{" "}
+                  Horizon is the financial modeling tool for people who'd rather
+                  run their business than wrestle with formulas.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={SIGNUP_URL("beta")}>
