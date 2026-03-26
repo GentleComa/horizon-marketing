@@ -186,14 +186,14 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Horizon — Describe Your Business. We Build the Model.</title>
+        <title>Horizon — Financial Modeling, without the spreadsheets.</title>
         <meta
           name="description"
           content="Horizon by Startup Anthology is the financial forecasting platform for small business owners. Describe your business in plain language — Horizon builds the financial model."
         />
         <meta
           property="og:title"
-          content="Horizon — Describe Your Business. We Build the Model."
+          content="Horizon — Financial Modeling, without the spreadsheets."
         />
         <meta
           property="og:description"
@@ -208,7 +208,7 @@ export default function Home() {
         <meta name="twitter:image" content={IMAGES.dashboardShowcase} />
         <meta
           name="twitter:title"
-          content="Horizon — Describe Your Business. We Build the Model."
+          content="Horizon — Financial Modeling, without the spreadsheets."
         />
         <meta
           name="twitter:description"
@@ -292,17 +292,14 @@ export default function Home() {
                   Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Describe Your Business.
+                  Financial Modeling,
                   <br />
                   <span style={{ color: BRAND.gold }}>
-                    Horizon Builds the Model.
+                    without the spreadsheets.
                   </span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Horizon is the financial modeling tool for people who'd rather
-                  run their business than wrestle with formulas. Describe what
-                  you do in plain language and get clear forecasts, actionable
-                  KPIs, and professional financial statements in minutes.
+                  Describe Your Business. Horizon Builds the Model.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={SIGNUP_URL("beta")}>
