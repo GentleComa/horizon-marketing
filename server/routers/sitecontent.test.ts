@@ -35,10 +35,26 @@ describe("siteContentRouter.getByPage", () => {
       "home.hero.headline": "Custom headline",
       "home.hero.subheadline": "Custom sub",
     });
+    expect(mockDb.where).toHaveBeenCalledTimes(1);
   });
 
   it("returns empty object when DB is unavailable", async () => {
     vi.mocked(getDb).mockResolvedValue(null as never);
+
+    const { siteContentRouter } = await import("./sitecontent.router");
+    const caller = siteContentRouter.createCaller({} as never);
+    const result = await caller.getByPage({ page: "home" });
+
+    expect(result).toEqual({});
+  });
+
+  it("returns empty object when DB query throws", async () => {
+    const mockDb = {
+      select: vi.fn().mockReturnThis(),
+      from: vi.fn().mockReturnThis(),
+      where: vi.fn().mockRejectedValue(new Error("db error")),
+    };
+    vi.mocked(getDb).mockResolvedValue(mockDb as never);
 
     const { siteContentRouter } = await import("./sitecontent.router");
     const caller = siteContentRouter.createCaller({} as never);
