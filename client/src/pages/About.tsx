@@ -87,7 +87,7 @@ export default function About() {
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 leading-tight">
               {(() => {
-                const h = content["about.hero.headline"];
+                const h = content["about.hero.headline"] ?? "";
                 const commaIdx = h.lastIndexOf(",");
                 if (commaIdx === -1) return <>{h}</>;
                 return (

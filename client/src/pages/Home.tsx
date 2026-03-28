@@ -295,7 +295,7 @@ export default function Home() {
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
                   {(() => {
-                    const h = content["home.hero.headline"];
+                    const h = content["home.hero.headline"] ?? "";
                     const commaIdx = h.lastIndexOf(",");
                     if (commaIdx === -1) return <span style={{ color: BRAND.gold }}>{h}</span>;
                     return (
