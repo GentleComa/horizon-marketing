@@ -11,6 +11,7 @@ import { changelogRouter } from "./routers/changelog.router";
 import { blogRouter } from "./routers/blog.router";
 import { newsletterRouter } from "./routers/newsletter.router";
 import { adminRouter } from "./routers/admin.router";
+import { siteContentRouter } from "./routers/sitecontent.router";
 
 export const appRouter = router({
   system: systemRouter,
@@ -22,6 +23,7 @@ export const appRouter = router({
   blog: blogRouter,
   newsletter: newsletterRouter,
   admin: adminRouter,
+  siteContent: siteContentRouter,
 });
 
 export type AppRouter = typeof appRouter;
