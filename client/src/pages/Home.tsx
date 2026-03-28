@@ -13,6 +13,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { IMAGES, BRAND, SIGNUP_URL } from "@/lib/constants";
 import { SITE_URL, SITE_NAME } from "@shared/const";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import {
   Layers,
   ShoppingCart,
@@ -182,6 +183,7 @@ const MODEL_CONTENT: Record<
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>("digital");
+  const content = useSiteContent("home");
 
   return (
     <div className="min-h-screen bg-background">
@@ -292,16 +294,21 @@ export default function Home() {
                   Horizon by Startup Anthology
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                  Financial Modeling,
-                  <br />
-                  <span style={{ color: BRAND.gold }}>
-                    without the spreadsheets.
-                  </span>
+                  {(() => {
+                    const h = content["home.hero.headline"];
+                    const commaIdx = h.lastIndexOf(",");
+                    if (commaIdx === -1) return <span style={{ color: BRAND.gold }}>{h}</span>;
+                    return (
+                      <>
+                        {h.slice(0, commaIdx + 1)}
+                        <br />
+                        <span style={{ color: BRAND.gold }}>{h.slice(commaIdx + 1).trim()}</span>
+                      </>
+                    );
+                  })()}
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Describe Your Business. Horizon Builds the Model.{" "}
-                  Horizon is the financial modeling tool for people who'd rather
-                  run their business than wrestle with formulas.
+                  {content["home.hero.subheadline"]}{" "}{content["home.hero.body"]}
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={SIGNUP_URL("beta")}>
@@ -310,7 +317,7 @@ export default function Home() {
                       className="text-white shadow-lg"
                       style={{ backgroundColor: BRAND.gold }}
                     >
-                      Join Beta
+                      {content["home.hero.cta_primary"]}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
@@ -320,14 +327,14 @@ export default function Home() {
                       variant="outline"
                       className="border-border bg-background/50 backdrop-blur-sm"
                     >
-                      See Live Demo
+                      {content["home.hero.cta_secondary"]}
                     </Button>
                   </Link>
                 </div>
                 <div className="flex items-center gap-6 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-green-600" />
-                    <span>Beta open now · Free plan available</span>
+                    <span>{content["home.hero.trust_signal"]}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4 text-blue-600" />

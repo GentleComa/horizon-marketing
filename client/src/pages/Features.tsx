@@ -4,6 +4,7 @@
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { Helmet } from "react-helmet-async";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -165,6 +166,8 @@ function FeatureGrid({
 }
 
 export default function Features() {
+  const content = useSiteContent("features");
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -209,12 +212,10 @@ export default function Features() {
         <section className="py-24 lg:py-32">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-              Everything You Need to Model Your Future
+              {content["features.hero.headline"]}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Horizon gives you the tools to understand your business, plan for
-              what's ahead, and make decisions with confidence — without
-              wrestling with financial complexity.
+              {content["features.hero.subheadline"]}
             </p>
           </div>
         </section>

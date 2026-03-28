@@ -4,6 +4,7 @@
  * All pricing verified from codebase: seed-stripe-products.ts
  */
 import React, { useState } from "react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { Helmet } from "react-helmet-async";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -166,6 +167,7 @@ function CellValue({ val }: { val: boolean | string }) {
 
 export default function Pricing() {
   const [billing, setBilling] = useState<Billing>("monthly");
+  const content = useSiteContent("pricing");
 
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -261,18 +263,16 @@ export default function Pricing() {
         <section className="py-24 lg:py-32">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-              Simple, Transparent Pricing
+              {content["pricing.hero.headline"]}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
-              Start free. Upgrade when you need more. No surprises, no hidden
-              fees, no credit card required to begin.
+              {content["pricing.hero.subheadline"]}
             </p>
             <p
               className="text-sm font-medium px-4 py-2 rounded-full inline-block mb-10"
               style={{ backgroundColor: `${BRAND.gold}15`, color: BRAND.gold }}
             >
-              Horizon is currently in beta. All plans are live — start building
-              today.
+              {content["pricing.beta.banner"]}
             </p>
 
             {/* Billing toggle */}

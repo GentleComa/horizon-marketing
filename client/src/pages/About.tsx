@@ -4,6 +4,7 @@
  * Brand: Startup Anthology. Gold #bb935b
  */
 import { Helmet } from "react-helmet-async";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import Nav from "@/components/Nav";
@@ -29,6 +30,8 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function About() {
+  const content = useSiteContent("about");
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -83,15 +86,21 @@ export default function About() {
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 leading-tight">
-              Your Finances Deserve
-              <br />
-              <span style={{ color: BRAND.gold }}>
-                Clarity, Not Complexity.
-              </span>
+              {(() => {
+                const h = content["about.hero.headline"];
+                const commaIdx = h.lastIndexOf(",");
+                if (commaIdx === -1) return <>{h}</>;
+                return (
+                  <>
+                    {h.slice(0, commaIdx + 1)}
+                    <br />
+                    <span style={{ color: BRAND.gold }}>{h.slice(commaIdx + 1).trim()}</span>
+                  </>
+                );
+              })()}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              You shouldn't need a finance degree or a CFO to answer the
-              question: "Can my business afford this?"
+              {content["about.hero.subheadline"]}
             </p>
           </div>
         </section>
