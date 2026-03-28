@@ -48,7 +48,7 @@ interface SwatchProps {
   textColor?: string;
 }
 
-function Swatch({ name, hex, oklch, role, textColor = "#1a1a1a" }: SwatchProps) {
+function Swatch({ name, hex, oklch, role, textColor = BRAND.black }: SwatchProps) {
   return (
     <div className="rounded-xl border border-border/60 overflow-hidden">
       <div
@@ -162,7 +162,7 @@ function DoDont({ doText, dontText }: { doText: string; dontText: string }) {
       </div>
       <div
         className="p-4 rounded-xl border border-border/60 bg-card"
-        style={{ borderLeftWidth: "4px", borderLeftColor: "#e5e5e5" }}
+        style={{ borderLeftWidth: "4px", borderLeftColor: "var(--border)" }}
       >
         <p className="text-xs font-semibold uppercase tracking-widest mb-2 text-muted-foreground">
           Don't
@@ -288,7 +288,7 @@ export default function BrandGuide() {
               </p>
             </div>
             <div>
-              <p className="font-semibold mb-1" style={{ color: "#c0392b" }}>
+              <p className="font-semibold mb-1" style={{ color: "var(--destructive)" }}>
                 Never
               </p>
               <ul className="text-muted-foreground space-y-1 list-disc list-inside">
@@ -328,7 +328,7 @@ export default function BrandGuide() {
             <div className="rounded-xl border border-border/60 overflow-hidden">
               <div
                 className="h-28 flex items-center justify-center p-4"
-                style={{ backgroundColor: "#1a1a1a" }}
+                style={{ backgroundColor: BRAND.black }}
               >
                 <img
                   src={BRAND.logoHorizontalDark}
@@ -410,7 +410,7 @@ export default function BrandGuide() {
               </ul>
             </div>
             <div>
-              <p className="font-semibold mb-1" style={{ color: "#c0392b" }}>
+              <p className="font-semibold mb-1" style={{ color: "var(--destructive)" }}>
                 Never
               </p>
               <ul className="text-muted-foreground space-y-1 list-disc list-inside">
