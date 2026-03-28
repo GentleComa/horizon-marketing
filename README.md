@@ -75,18 +75,20 @@ With `?plan=X`, the user lands directly on registration with that plan pre-selec
 | `/guides/saas-financial-model` | SaaS Guide       | SaaS-specific modeling walkthrough                                            |
 | `/guides/financial-statements` | Statements Guide | Income Statement, Balance Sheet, Cash Flow                                    |
 | `/whats-new`                   | Changelog        | Product updates (from DB)                                                     |
+| `/brand`                       | Brand Guide      | Visual identity, voice, and design principles (footer-only link, noindex)     |
 | `/legal/privacy-policy`        | Privacy Policy   | —                                                                             |
 | `/legal/terms-of-service`      | Terms of Service | —                                                                             |
 
 ### Admin Pages (MFA-gated)
 
-| Route              | Description              |
-| ------------------ | ------------------------ |
-| `/admin`           | Dashboard overview       |
-| `/admin/mfa`       | MFA setup                |
-| `/admin/blog`      | Blog CMS                 |
-| `/admin/changelog` | Changelog manager        |
-| `/admin/contacts`  | Contact form submissions |
+| Route              | Description                                                      |
+| ------------------ | ---------------------------------------------------------------- |
+| `/admin`           | Dashboard overview                                               |
+| `/admin/mfa`       | MFA setup                                                        |
+| `/admin/blog`      | Blog CMS                                                         |
+| `/admin/changelog` | Changelog manager                                                |
+| `/admin/contacts`  | Contact form submissions                                         |
+| `/admin/content`   | Page content editor — edit hero text on public pages without code |
 
 ---
 
@@ -120,14 +122,19 @@ The marketing site reflects this across all pages:
 ## Key Files
 
 ```
-client/src/pages/              All public page components
-client/src/components/         Nav, Footer, shared UI
-client/src/lib/constants.ts    BUSINESS_TYPES, BRAND colors, URLs, SIGNUP_URL
-client/src/App.tsx             Route definitions (Wouter)
-server/routers.ts              tRPC procedures (contact, blog, changelog, analytics)
-server/db.ts                   All database operations
-drizzle/schema.ts              Database schema
-render.yaml                    Render hosting config
+client/src/pages/                    All public page components
+client/src/pages/admin/              Admin-only page components
+client/src/components/               Nav, Footer, shared UI
+client/src/lib/constants.ts          BUSINESS_TYPES, BRAND colors, URLs, SIGNUP_URL
+client/src/lib/site-content-defaults.ts  Default text for editable page copy
+client/src/hooks/useSiteContent.ts   Hook for consuming editable content on public pages
+client/src/App.tsx                   Route definitions (Wouter)
+server/routers.ts                    tRPC procedures (contact, blog, changelog, analytics)
+server/routers/sitecontent.router.ts Public getByPage procedure for page content
+server/db.ts                         All database operations
+drizzle/schema.ts                    Database schema (includes siteContent table)
+render.yaml                          Render hosting config
+docs/brand-guide.md                  Comprehensive brand system (editable on GitHub)
 ```
 
 ---
@@ -139,6 +146,8 @@ render.yaml                    Render hosting config
 - **Logo:** Startup Anthology wordmark + icon (stored in Cloudflare R2)
 - **Tagline:** Educate. Equip. Elevate.
 - **Tone:** Direct, informative, no jargon. Written for small business owners and operators.
+- **Brand guide (web):** `/brand` — live reference for logos, colors, typography, voice, and messaging
+- **Brand guide (doc):** `docs/brand-guide.md` — comprehensive system editable directly on GitHub
 
 ---
 
