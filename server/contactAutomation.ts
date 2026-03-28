@@ -281,6 +281,33 @@ export async function runContactAutomations(
     logger.error({ err: error }, "[Automation] Calendar event creation failed");
   }
 
+  // 6. Fiesta CRM webhook (fire-and-forget — syncs submission to CRM in real-time)
+  try {
+    const fiestaWebhookUrl = process.env.FIESTA_WEBHOOK_URL;
+    const fiestaWebhookSecret = process.env.FIESTA_WEBHOOK_SECRET;
+    if (fiestaWebhookUrl && fiestaWebhookSecret) {
+      fetch(fiestaWebhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": fiestaWebhookSecret,
+        },
+        body: JSON.stringify({
+          name: submission.name,
+          email: submission.email,
+          message: submission.message,
+          topic: submission.topic,
+          company: submission.company,
+          phone: submission.phone,
+          leadScore: results.leadScore,
+          priority: results.priority,
+        }),
+      }).catch(err => logger.error({ err }, "[Automation] Fiesta CRM webhook failed"));
+    }
+  } catch (error) {
+    logger.error({ err: error }, "[Automation] Fiesta CRM webhook setup failed");
+  }
+
   return results;
 }
 

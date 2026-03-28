@@ -7,6 +7,7 @@ import pinoHttp from "pino-http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerRssRoute } from "../rss";
 import { registerSitemapRoute } from "../sitemap";
+import { registerCrmRoutes } from "../crmRoutes";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -106,6 +107,9 @@ async function startServer() {
 
   // XML sitemap (dynamic — includes blog posts)
   registerSitemapRoute(app as any);
+
+  // CRM data export (server-to-server, API key auth)
+  registerCrmRoutes(app as any);
 
   // tRPC API with rate limiting
   // apiLimiter: 100 req/15min (all tRPC traffic)
