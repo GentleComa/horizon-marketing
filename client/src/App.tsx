@@ -28,6 +28,7 @@ const Guides = lazy(() => import("./pages/Guides"));
 const WhatsNew = lazy(() => import("./pages/WhatsNew"));
 const Demo = lazy(() => import("./pages/Demo"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const BrandGuide = lazy(() => import("./pages/BrandGuide"));
 
 // Lazy load admin pages
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
@@ -40,6 +41,7 @@ const ContactSubmissions = lazy(
   () => import("./pages/admin/ContactSubmissions")
 );
 const Experiments = lazy(() => import("./pages/admin/Experiments"));
+const ContentEditor = lazy(() => import("./pages/admin/ContentEditor"));
 const AdminDashboardLayout = lazy(
   () => import("./components/AdminDashboardLayout")
 );
@@ -120,6 +122,7 @@ function Router() {
           <Route path="/whats-new" component={WhatsNew} />
           <Route path="/demo" component={Demo} />
           <Route path="/reset-password" component={ResetPassword} />
+          <Route path="/brand" component={BrandGuide} />
           <Route path="/legal/privacy-policy" component={Legal} />
           <Route path="/legal/terms-of-service" component={Legal} />
 
@@ -178,6 +181,13 @@ function Router() {
             <AdminPage>
               <Suspense fallback={<AdminLoading />}>
                 <Experiments />
+              </Suspense>
+            </AdminPage>
+          </Route>
+          <Route path="/admin/content">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <ContentEditor />
               </Suspense>
             </AdminPage>
           </Route>

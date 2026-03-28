@@ -219,6 +219,14 @@ export default function Footer() {
                   Admin
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/brand"
+                  className="text-sm text-white/40 hover:text-white transition-colors no-underline"
+                >
+                  Brand Guide
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
