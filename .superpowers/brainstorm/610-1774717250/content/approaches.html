@@ -1,0 +1,62 @@
+<h2>Brand Guide: Implementation Approach</h2>
+<p class="subtitle">How should the /brand page be built and structured?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Static Page Component (Recommended)</h3>
+      <p>A single <code>BrandGuide.tsx</code> page component with hardcoded brand values pulled from existing constants (<code>BRAND</code>, CSS variables). Live-rendered color swatches, typography samples, and voice examples. Same pattern as About or Features pages.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Follows existing page patterns exactly</li>
+          <li>Colors/logos always in sync (uses BRAND constants)</li>
+          <li>Simple to build and maintain</li>
+          <li>Fast to load -- no API calls</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Voice/messaging content is hardcoded in JSX</li>
+          <li>Can't be edited without code changes</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>CMS-Driven Page</h3>
+      <p>Store brand guide content in the <code>siteContent</code> table and render dynamically. Admin can edit sections through the dashboard. Visual elements still pull from constants.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Non-dev team members can update copy</li>
+          <li>Content versioning via database</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Overengineered -- brand guide changes infrequently</li>
+          <li>Requires new CMS UI for brand sections</li>
+          <li>Mixed source of truth (DB for text, code for visuals)</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Markdown-Rendered Page</h3>
+      <p>Write the brand guide as a markdown file and render it on the page with <code>react-markdown</code>. Similar to how blog posts or guides render, but with custom components for color swatches and typography.</p>
+      <div class="pros-cons">
+        <div class="pros"><h4>Pros</h4><ul>
+          <li>Easy to edit content without touching JSX</li>
+          <li>Markdown doc and page share same source</li>
+        </ul></div>
+        <div class="cons"><h4>Cons</h4><ul>
+          <li>Needs custom renderers for visual elements</li>
+          <li>Markdown can't easily render live brand constants</li>
+          <li>Blog uses TipTap HTML, not markdown -- inconsistent</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>

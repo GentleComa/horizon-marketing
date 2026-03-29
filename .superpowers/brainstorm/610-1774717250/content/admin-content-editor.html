@@ -1,0 +1,90 @@
+<h2>Design: Admin Page Content Editor</h2>
+<p class="subtitle">/admin/content — edit key text blocks on main pages without code</p>
+
+<div class="mockup">
+  <div class="mockup-header">/admin/content</div>
+  <div class="mockup-body" style="font-family: sans-serif; font-size: 13px; line-height: 1.6; display: flex; gap: 0;">
+
+    <!-- Sidebar -->
+    <div style="width: 160px; min-width: 160px; background: #1a1a1a; padding: 16px; border-right: 1px solid #333;">
+      <div style="color: #bb935b; font-size: 10px; font-weight: 700; letter-spacing: 2px; margin-bottom: 12px;">ADMIN</div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="color: #aaa; font-size: 11px; padding: 6px 8px; border-radius: 4px;">Dashboard</div>
+        <div style="color: #aaa; font-size: 11px; padding: 6px 8px; border-radius: 4px;">Blog</div>
+        <div style="color: #aaa; font-size: 11px; padding: 6px 8px; border-radius: 4px;">Changelog</div>
+        <div style="color: #aaa; font-size: 11px; padding: 6px 8px; border-radius: 4px;">Contacts</div>
+        <div style="color: #fff; font-size: 11px; padding: 6px 8px; border-radius: 4px; background: #bb935b20; border-left: 2px solid #bb935b;">Page Content ◀</div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div style="flex: 1; padding: 20px; background: #fff;">
+      <div style="font-size: 17px; font-weight: 700; margin-bottom: 4px;">Page Content</div>
+      <div style="font-size: 11px; color: #888; margin-bottom: 20px;">Edit key text blocks on public pages. Changes go live immediately.</div>
+
+      <!-- Page tabs -->
+      <div style="display: flex; gap: 2px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 0;">
+        <div style="padding: 6px 14px; background: #bb935b; color: #fff; border-radius: 6px 6px 0 0; font-size: 11px; font-weight: 600;">Home</div>
+        <div style="padding: 6px 14px; background: #f5f5f5; color: #666; border-radius: 6px 6px 0 0; font-size: 11px;">About</div>
+        <div style="padding: 6px 14px; background: #f5f5f5; color: #666; border-radius: 6px 6px 0 0; font-size: 11px;">Features</div>
+        <div style="padding: 6px 14px; background: #f5f5f5; color: #666; border-radius: 6px 6px 0 0; font-size: 11px;">Pricing</div>
+      </div>
+
+      <!-- Content blocks for Home page -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+
+        <!-- Hero headline -->
+        <div style="border: 1px solid #eee; border-radius: 8px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700;">Hero Headline</div>
+              <div style="font-size: 10px; color: #999;">home.hero.headline</div>
+            </div>
+            <div style="font-size: 9px; color: #aaa;">H1 · Lato 900</div>
+          </div>
+          <div style="background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px; font-size: 12px; color: #1a1a1a; font-family: monospace;">Financial Modeling, without the spreadsheets.</div>
+          <div style="display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end;">
+            <div style="padding: 4px 10px; background: #f5f5f5; color: #666; border-radius: 4px; font-size: 10px;">Reset</div>
+            <div style="padding: 4px 10px; background: #bb935b; color: #fff; border-radius: 4px; font-size: 10px;">Save</div>
+          </div>
+        </div>
+
+        <!-- Hero subheadline -->
+        <div style="border: 1px solid #eee; border-radius: 8px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700;">Hero Subheadline</div>
+              <div style="font-size: 10px; color: #999;">home.hero.subheadline</div>
+            </div>
+            <div style="font-size: 9px; color: #aaa;">Subhead · Montserrat</div>
+          </div>
+          <div style="background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px; font-size: 12px; color: #1a1a1a; font-family: monospace;">Describe Your Business. Horizon Builds the Model.</div>
+          <div style="display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end;">
+            <div style="padding: 4px 10px; background: #f5f5f5; color: #666; border-radius: 4px; font-size: 10px;">Reset</div>
+            <div style="padding: 4px 10px; background: #bb935b; color: #fff; border-radius: 4px; font-size: 10px;">Save</div>
+          </div>
+        </div>
+
+        <!-- Hero CTA label -->
+        <div style="border: 1px solid #eee; border-radius: 8px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700;">Primary CTA Label</div>
+              <div style="font-size: 10px; color: #999;">home.hero.cta_primary</div>
+            </div>
+            <div style="font-size: 9px; color: #aaa;">Button · gold</div>
+          </div>
+          <div style="background: #f9f9f9; border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px; font-size: 12px; color: #1a1a1a; font-family: monospace;">Join Beta</div>
+          <div style="display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end;">
+            <div style="padding: 4px 10px; background: #f5f5f5; color: #666; border-radius: 4px; font-size: 10px;">Reset</div>
+            <div style="padding: 4px 10px; background: #bb935b; color: #fff; border-radius: 4px; font-size: 10px;">Save</div>
+          </div>
+        </div>
+
+        <div style="color: #bbb; font-size: 10px; text-align: center; padding: 4px;">+ more blocks: hero body text, section taglines, trust signal text...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top: 16px;">4 page tabs (Home, About, Features, Pricing) · Each block shows its key, current value, and font context · Save per-block, with a Reset to default. Does this UI feel right?</p>
