@@ -159,11 +159,23 @@ Live at `/feed.xml` — all blog posts in RSS 2.0 format. Autodiscovery link tag
 
 ## Environment Variables
 
-| Variable                 | Purpose                                                |
-| ------------------------ | ------------------------------------------------------ |
-| `DATABASE_URL`           | Neon PostgreSQL connection string                      |
-| `JWT_SECRET`             | Secret for signing JWT session tokens                  |
-| `NODE_ENV`               | `production` or `development`                          |
-| `HCAPTCHA_SECRET_KEY`    | hCaptcha server-side secret                            |
-| `VITE_HCAPTCHA_SITE_KEY` | hCaptcha client-side site key (build time)             |
-| `ADMIN_EMAIL`            | Email that gets auto-promoted to admin on registration |
+| Variable                      | Purpose                                                            |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `DATABASE_URL`                | Neon PostgreSQL connection string                                  |
+| `JWT_SECRET`                  | Secret for signing JWT session tokens                              |
+| `MFA_SECRET_ENCRYPTION_KEY`   | 32-byte hex key for AES-256-GCM encryption of TOTP seeds at rest   |
+| `NODE_ENV`                    | `production` or `development`                                      |
+| `HCAPTCHA_SECRET_KEY`         | hCaptcha server-side secret                                        |
+| `VITE_HCAPTCHA_SITE_KEY`      | hCaptcha client-side site key (build time)                         |
+| `ADMIN_EMAIL`                 | Email that gets auto-promoted to admin on registration             |
+| `VITE_ANALYTICS_ENDPOINT`     | Umami analytics script host URL (build time)                       |
+| `VITE_ANALYTICS_WEBSITE_ID`   | Umami website ID (build time)                                      |
+| `LOG_LEVEL`                   | Pino log level: `trace` `debug` `info` `warn` `error` `fatal` (default: `info`) |
+
+---
+
+## Notes
+
+### Service Worker Cleanup (temporary)
+
+`client/index.html` contains an inline script that unregisters any existing service worker and clears all browser caches on page load. This was added when the PWA was removed (2026-04-02) to clean up caches for users who had previously installed the site. **Remove this script around 2026-05-01** once existing PWA users have cycled through.
