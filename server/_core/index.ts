@@ -6,6 +6,7 @@ import helmet from "helmet";
 import pinoHttp from "pino-http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerRssRoute } from "../rss";
+import { registerLinksRoute } from "../links";
 import { registerSitemapRoute } from "../sitemap";
 import { registerCrmRoutes } from "../crmRoutes";
 import { appRouter } from "../routers";
@@ -126,6 +127,9 @@ async function startServer() {
     }
     res.sendStatus(204);
   });
+
+  // Short link redirects — must come before static file serving
+  registerLinksRoute(app);
 
   // RSS feed
   registerRssRoute(app as any);
