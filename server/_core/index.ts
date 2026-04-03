@@ -106,6 +106,27 @@ async function startServer() {
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ limit: "1mb", extended: true }));
 
+  // Beacon endpoint for time-on-page (called by sendBeacon on page unload — no tRPC)
+  app.post("/api/analytics/time-on-page", async (req, res) => {
+    try {
+      const { pageViewId, timeOnPage } = req.body as {
+        pageViewId: number;
+        timeOnPage: number;
+      };
+      if (
+        typeof pageViewId === "number" &&
+        typeof timeOnPage === "number" &&
+        timeOnPage >= 0
+      ) {
+        const { updatePageViewTime } = await import("../db");
+        await updatePageViewTime(pageViewId, timeOnPage);
+      }
+    } catch {
+      // Fire-and-forget — never let this crash the server
+    }
+    res.sendStatus(204);
+  });
+
   // RSS feed
   registerRssRoute(app as any);
 
