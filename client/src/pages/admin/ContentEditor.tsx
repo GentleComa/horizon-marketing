@@ -106,11 +106,18 @@ function ContentBlockCard({
           <code className="text-xs text-muted-foreground">{contentKey}</code>
         </div>
         {isOverridden ? (
-          <Badge variant="secondary" className="text-xs shrink-0" style={{ color: BRAND.gold }}>
+          <Badge
+            variant="secondary"
+            className="text-xs shrink-0"
+            style={{ color: BRAND.gold }}
+          >
             Override active
           </Badge>
         ) : (
-          <Badge variant="outline" className="text-xs shrink-0 text-muted-foreground">
+          <Badge
+            variant="outline"
+            className="text-xs shrink-0 text-muted-foreground"
+          >
             Using default
           </Badge>
         )}
@@ -166,13 +173,12 @@ export default function ContentEditor() {
   const { data: allRows, isLoading } = trpc.admin.listContent.useQuery();
 
   // Map DB rows by key for quick lookup
-  const rowsByKey = (allRows ?? []).reduce<Record<string, { id: number; value: string }>>(
-    (acc, row) => {
-      acc[row.key] = { id: row.id, value: row.value };
-      return acc;
-    },
-    {}
-  );
+  const rowsByKey = (allRows ?? []).reduce<
+    Record<string, { id: number; value: string }>
+  >((acc, row) => {
+    acc[row.key] = { id: row.id, value: row.value };
+    return acc;
+  }, {});
 
   const blocks = blocksForPage(activePage);
 
@@ -181,7 +187,8 @@ export default function ContentEditor() {
       <div>
         <h1 className="text-3xl font-bold mb-2">Page Content</h1>
         <p className="text-muted-foreground text-sm">
-          Edit key text blocks on public pages. Changes go live immediately — no deploy needed.
+          Edit key text blocks on public pages. Changes go live immediately — no
+          deploy needed.
         </p>
       </div>
 
@@ -196,7 +203,9 @@ export default function ContentEditor() {
                 ? "text-white shadow-sm"
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
-            style={activePage === page ? { backgroundColor: BRAND.gold } : undefined}
+            style={
+              activePage === page ? { backgroundColor: BRAND.gold } : undefined
+            }
           >
             {PAGE_LABELS[page]}
           </button>

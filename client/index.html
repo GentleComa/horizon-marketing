@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <!-- TODO: remove after ~2026-05-01 once existing PWA users have cycled through -->
     <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function(registrations) {
-          registrations.forEach(function(registration) {
-            registration.unregister();
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .getRegistrations()
+          .then(function (registrations) {
+            registrations.forEach(function (registration) {
+              registration.unregister();
+            });
           });
-        });
-        caches.keys().then(function(names) {
-          names.forEach(function(name) {
+        caches.keys().then(function (names) {
+          names.forEach(function (name) {
             caches.delete(name);
           });
         });

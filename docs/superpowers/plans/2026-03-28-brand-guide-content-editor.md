@@ -13,6 +13,7 @@
 ## File Map
 
 **Create:**
+
 - `server/routers/sitecontent.router.ts` — public `getByPage` tRPC procedure
 - `client/src/lib/site-content-defaults.ts` — typed default content map (shared by editor + pages)
 - `client/src/hooks/useSiteContent.ts` — React hook wrapping the public tRPC call
@@ -22,6 +23,7 @@
 - `docs/brand-guide.md` — comprehensive markdown brand system doc
 
 **Modify:**
+
 - `server/routers.ts` — register `siteContentRouter`
 - `client/src/App.tsx` — add `/brand` + `/admin/content` routes
 - `client/src/components/Footer.tsx` — add Brand Guide link below Admin in Legal column
@@ -36,6 +38,7 @@
 ### Task 1: Default Content Map + Public tRPC Router
 
 **Files:**
+
 - Create: `client/src/lib/site-content-defaults.ts`
 - Create: `server/routers/sitecontent.router.ts`
 - Create: `server/routers/sitecontent.test.ts`
@@ -163,7 +166,7 @@ export const SITE_CONTENT_DEFAULTS: Record<string, ContentBlock> = {
     label: "Page Subheadline",
     section: "hero",
     defaultValue:
-      "You shouldn't need a finance degree or a CFO to answer the question: \"Can my business afford this?\"",
+      'You shouldn\'t need a finance degree or a CFO to answer the question: "Can my business afford this?"',
   },
 
   // ── Features ──────────────────────────────────────────────────────────────
@@ -253,7 +256,7 @@ export const appRouter = router({
   blog: blogRouter,
   newsletter: newsletterRouter,
   admin: adminRouter,
-  siteContent: siteContentRouter,   // ← add this line
+  siteContent: siteContentRouter, // ← add this line
 });
 ```
 
@@ -286,6 +289,7 @@ git commit -m "feat: add siteContent public tRPC router and content defaults map
 ### Task 2: `useSiteContent` Hook
 
 **Files:**
+
 - Create: `client/src/hooks/useSiteContent.ts`
 
 - [ ] **Step 1: Create the hook**
@@ -344,6 +348,7 @@ git commit -m "feat: add useSiteContent hook for editable page copy"
 ### Task 3: Brand Guide Page
 
 **Files:**
+
 - Create: `client/src/pages/BrandGuide.tsx`
 
 - [ ] **Step 1: Create the page**
@@ -745,6 +750,7 @@ git commit -m "feat: add BrandGuide page component"
 ### Task 4: Routes, Footer Link, and Admin Nav
 
 **Files:**
+
 - Modify: `client/src/App.tsx`
 - Modify: `client/src/components/Footer.tsx`
 - Modify: `client/src/components/AdminDashboardLayout.tsx`
@@ -830,7 +836,7 @@ import {
   Newspaper,
   Mail,
   FlaskConical,
-  LayoutTemplate,   // ← add this
+  LayoutTemplate, // ← add this
 } from "lucide-react";
 ```
 
@@ -868,6 +874,7 @@ git commit -m "feat: add /brand route, footer link, and admin sidebar nav item"
 ### Task 5: Admin Content Editor Page
 
 **Files:**
+
 - Create: `client/src/pages/admin/ContentEditor.tsx`
 
 - [ ] **Step 1: Create the editor**
@@ -1134,6 +1141,7 @@ git commit -m "feat: add admin page content editor"
 ### Task 6: Wire Public Pages to useSiteContent
 
 **Files:**
+
 - Modify: `client/src/pages/Home.tsx`
 - Modify: `client/src/pages/About.tsx`
 - Modify: `client/src/pages/Features.tsx`
@@ -1156,9 +1164,13 @@ const content = useSiteContent("home");
 Then replace the hero section text (around lines 289–336) — update these specific nodes:
 
 ```tsx
-{/* Eyebrow — stays hardcoded (brand name, not editable copy) */}
+{
+  /* Eyebrow — stays hardcoded (brand name, not editable copy) */
+}
 
-{/* H1 — render full editable headline; gold accent on last word(s) via split at last comma */}
+{
+  /* H1 — render full editable headline; gold accent on last word(s) via split at last comma */
+}
 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
   {(() => {
     const h = content["home.hero.headline"];
@@ -1168,19 +1180,24 @@ Then replace the hero section text (around lines 289–336) — update these spe
       <>
         {h.slice(0, commaIdx + 1)}
         <br />
-        <span style={{ color: BRAND.gold }}>{h.slice(commaIdx + 1).trim()}</span>
+        <span style={{ color: BRAND.gold }}>
+          {h.slice(commaIdx + 1).trim()}
+        </span>
       </>
     );
   })()}
-</h1>
+</h1>;
 
-{/* Subheadline + body */}
+{
+  /* Subheadline + body */
+}
 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-  {content["home.hero.subheadline"]}{" "}
-  {content["home.hero.body"]}
-</p>
+  {content["home.hero.subheadline"]} {content["home.hero.body"]}
+</p>;
 
-{/* Primary CTA */}
+{
+  /* Primary CTA */
+}
 <a href={SIGNUP_URL("beta")}>
   <Button
     size="lg"
@@ -1190,9 +1207,11 @@ Then replace the hero section text (around lines 289–336) — update these spe
     {content["home.hero.cta_primary"]}
     <ArrowRight className="ml-2 h-4 w-4" />
   </Button>
-</a>
+</a>;
 
-{/* Secondary CTA */}
+{
+  /* Secondary CTA */
+}
 <Link href="/demo">
   <Button
     size="lg"
@@ -1201,13 +1220,15 @@ Then replace the hero section text (around lines 289–336) — update these spe
   >
     {content["home.hero.cta_secondary"]}
   </Button>
-</Link>
+</Link>;
 
-{/* Trust signal */}
+{
+  /* Trust signal */
+}
 <div className="flex items-center gap-2">
   <Shield className="h-4 w-4 text-green-600" />
   <span>{content["home.hero.trust_signal"]}</span>
-</div>
+</div>;
 ```
 
 - [ ] **Step 2: Wire About.tsx hero section**
@@ -1236,7 +1257,9 @@ Replace the hero H1 (around line 85–90):
       <>
         {h.slice(0, commaIdx + 1)}
         <br />
-        <span style={{ color: BRAND.gold }}>{h.slice(commaIdx + 1).trim()}</span>
+        <span style={{ color: BRAND.gold }}>
+          {h.slice(commaIdx + 1).trim()}
+        </span>
       </>
     );
   })()}
@@ -1322,6 +1345,7 @@ pnpm dev
 ```
 
 Visit each page and confirm text renders exactly as before (defaults should match hardcoded values):
+
 - `http://localhost:3000/` — H1 "Financial Modeling, without the spreadsheets."
 - `http://localhost:3000/about` — H1 "Your Finances Deserve Clarity, Not Complexity."
 - `http://localhost:3000/features` — H1 "Everything You Need to Model Your Future"
@@ -1348,13 +1372,14 @@ git commit -m "feat: wire public pages to useSiteContent for editable copy"
 ### Task 7: Comprehensive Markdown Brand Guide
 
 **Files:**
+
 - Create: `docs/brand-guide.md`
 
 - [ ] **Step 1: Create the markdown doc**
 
 Create `docs/brand-guide.md`:
 
-```markdown
+````markdown
 # Startup Anthology Brand Guide
 
 > The complete brand system for Startup Anthology and Horizon.
@@ -1384,14 +1409,15 @@ Create `docs/brand-guide.md`:
 
 **Horizon** is the flagship product — a financial modeling platform for small business owners.
 
-| | Startup Anthology | Horizon |
-|---|---|---|
-| Type | Company | Product |
-| Domain | startupanthology.com | horizon.startupanthology.com |
+|         | Startup Anthology          | Horizon                                         |
+| ------- | -------------------------- | ----------------------------------------------- |
+| Type    | Company                    | Product                                         |
+| Domain  | startupanthology.com       | horizon.startupanthology.com                    |
 | Tagline | "Educate. Equip. Elevate." | "Financial Modeling, without the spreadsheets." |
-| Entity | Startup Anthology, LLC | — |
+| Entity  | Startup Anthology, LLC     | —                                               |
 
 **Relationship formulations:**
+
 - Hero eyebrow: "Horizon by Startup Anthology"
 - Prose: "Startup Anthology builds Horizon"
 - Page titles: "Horizon — [tagline] | Startup Anthology"
@@ -1407,6 +1433,7 @@ Create `docs/brand-guide.md`:
 The reference point is "Notion meets Stripe, but with more warmth and less sterility."
 
 Key principles:
+
 - **Warm minimalism** — generous whitespace, not coldness
 - **Soft depth** — layered cards with subtle shadows (`shadow-sm hover:shadow-md`)
 - **Gold as warmth** — `#bb935b` for CTAs, highlights, and icon tints
@@ -1421,22 +1448,22 @@ The design system is built on Tailwind CSS 4 with shadcn/ui (`new-york` style, `
 
 ### Variants
 
-| Variant | Constant | Use |
-|---|---|---|
-| Horizontal Light | `BRAND.logoHorizontalLight` | Primary — on white/light backgrounds (Nav) |
-| Horizontal Dark | `BRAND.logoHorizontalDark` | On dark/black backgrounds (Footer) |
-| Horizontal Black | `BRAND.logoHorizontalBlack` | Print, grayscale, 1-color reproduction |
-| Horizontal White | `BRAND.logoHorizontalWhite` | Reversed — on gold or saturated backgrounds |
-| Square / Icon | `BRAND.logoSquare` | Avatars, favicons, small-space lockups, social media |
+| Variant          | Constant                    | Use                                                  |
+| ---------------- | --------------------------- | ---------------------------------------------------- |
+| Horizontal Light | `BRAND.logoHorizontalLight` | Primary — on white/light backgrounds (Nav)           |
+| Horizontal Dark  | `BRAND.logoHorizontalDark`  | On dark/black backgrounds (Footer)                   |
+| Horizontal Black | `BRAND.logoHorizontalBlack` | Print, grayscale, 1-color reproduction               |
+| Horizontal White | `BRAND.logoHorizontalWhite` | Reversed — on gold or saturated backgrounds          |
+| Square / Icon    | `BRAND.logoSquare`          | Avatars, favicons, small-space lockups, social media |
 
 All CDN URLs are defined in `client/src/lib/constants.ts` as `BRAND.*`. Always use these constants — never hardcode CDN paths.
 
 ### Sizing
 
-| Context | Height |
-|---|---|
-| Navigation | `h-12` (48px) |
-| Footer | `h-8` (32px) |
+| Context           | Height                |
+| ----------------- | --------------------- |
+| Navigation        | `h-12` (48px)         |
+| Footer            | `h-8` (32px)          |
 | Standalone lockup | `h-16` minimum (64px) |
 
 ### Clear space
@@ -1444,6 +1471,7 @@ All CDN URLs are defined in `client/src/lib/constants.ts` as `BRAND.*`. Always u
 Maintain padding equal to the height of the "S" letterform on all sides.
 
 ### Never
+
 - Stretch or distort
 - Recolor any part
 - Add drop shadows or effects
@@ -1455,26 +1483,26 @@ Maintain padding equal to the height of the "S" letterform on all sides.
 
 ### Brand Colors
 
-| Name | Hex | oklch | CSS Variable |
-|---|---|---|---|
-| SA Gold | `#bb935b` | `oklch(0.65 0.1 85)` | `--accent`, `--ring`, `--sidebar-primary` |
-| SA Black | `#1a1a1a` | `oklch(0.15 0.01 0)` | `--primary` (light), `--foreground` (light) |
-| White | `#ffffff` | `oklch(1 0 0)` | `--background` (light), `--foreground` (dark) |
+| Name     | Hex       | oklch                | CSS Variable                                  |
+| -------- | --------- | -------------------- | --------------------------------------------- |
+| SA Gold  | `#bb935b` | `oklch(0.65 0.1 85)` | `--accent`, `--ring`, `--sidebar-primary`     |
+| SA Black | `#1a1a1a` | `oklch(0.15 0.01 0)` | `--primary` (light), `--foreground` (light)   |
+| White    | `#ffffff` | `oklch(1 0 0)`       | `--background` (light), `--foreground` (dark) |
 
 ### Semantic Tokens (Light Mode)
 
-| Token | Approx Hex | Purpose |
-|---|---|---|
-| `--primary` | `#1a1a1a` | SA Black — primary buttons, main text |
-| `--primary-foreground` | `#ffffff` | Text on primary |
-| `--background` | `#ffffff` | Page background |
-| `--foreground` | `#1a1a1a` | Primary text color |
-| `--accent` | `#bb935b` | SA Gold |
-| `--accent-foreground` | `#ffffff` | Text on gold |
-| `--secondary` | `~#f5f5f5` | Alternate section backgrounds |
-| `--muted` | `~#f0f0f0` | Input backgrounds |
-| `--muted-foreground` | `~#6b6b6b` | Secondary text, captions |
-| `--border` | `~#e5e5e5` | Card borders, dividers |
+| Token                  | Approx Hex | Purpose                               |
+| ---------------------- | ---------- | ------------------------------------- |
+| `--primary`            | `#1a1a1a`  | SA Black — primary buttons, main text |
+| `--primary-foreground` | `#ffffff`  | Text on primary                       |
+| `--background`         | `#ffffff`  | Page background                       |
+| `--foreground`         | `#1a1a1a`  | Primary text color                    |
+| `--accent`             | `#bb935b`  | SA Gold                               |
+| `--accent-foreground`  | `#ffffff`  | Text on gold                          |
+| `--secondary`          | `~#f5f5f5` | Alternate section backgrounds         |
+| `--muted`              | `~#f0f0f0` | Input backgrounds                     |
+| `--muted-foreground`   | `~#6b6b6b` | Secondary text, captions              |
+| `--border`             | `~#e5e5e5` | Card borders, dividers                |
 
 ### Dark Mode Asymmetry
 
@@ -1484,16 +1512,16 @@ In dark mode, primary and gold **swap**: primary becomes gold and background bec
 
 For tinted backgrounds, append a 2-digit hex opacity to `BRAND.gold`:
 
-| Suffix | Opacity | Use |
-|---|---|---|
-| `08` | ~3% | Section background tints |
-| `10` | ~6% | Subtle section tints |
-| `12` | ~7% | Icon container backgrounds |
-| `15` | ~8% | Badge/pill backgrounds |
-| `18` | ~9% | — |
-| `20` | ~13% | Hover states |
+| Suffix | Opacity | Use                        |
+| ------ | ------- | -------------------------- |
+| `08`   | ~3%     | Section background tints   |
+| `10`   | ~6%     | Subtle section tints       |
+| `12`   | ~7%     | Icon container backgrounds |
+| `15`   | ~8%     | Badge/pill backgrounds     |
+| `18`   | ~9%     | —                          |
+| `20`   | ~13%    | Hover states               |
 
-Example: `` style={{ backgroundColor: `${BRAND.gold}12` }} ``
+Example: ``style={{ backgroundColor: `${BRAND.gold}12` }}``
 
 ### Chart Colors (oklch)
 
@@ -1513,31 +1541,41 @@ Always use `BRAND.gold` from `client/src/lib/constants.ts` — never hardcode `#
 
 Three Google Fonts are loaded: **Lato**, **Montserrat**, **League Spartan**.
 
-| Role | Font | Weight | CSS Variable | HTML Element |
-|---|---|---|---|---|
-| Title / Hero H1 | Lato | 900 (Black) | `--font-title` | `h1` |
-| Section Headings | League Spartan | 700 (Bold) | `--font-heading` | `h2`, `h3` |
-| Body / UI | Montserrat | 400 (Regular) | `--font-body` | `h4–h6`, body, captions |
-| Labels / Eyebrows | Montserrat | 600 (SemiBold) | `--font-caption` | Small caps labels |
+| Role              | Font           | Weight         | CSS Variable     | HTML Element            |
+| ----------------- | -------------- | -------------- | ---------------- | ----------------------- |
+| Title / Hero H1   | Lato           | 900 (Black)    | `--font-title`   | `h1`                    |
+| Section Headings  | League Spartan | 700 (Bold)     | `--font-heading` | `h2`, `h3`              |
+| Body / UI         | Montserrat     | 400 (Regular)  | `--font-body`    | `h4–h6`, body, captions |
+| Labels / Eyebrows | Montserrat     | 600 (SemiBold) | `--font-caption` | Small caps labels       |
 
 ### Heading Weights (CSS base layer)
 
 ```css
-h1 { font-weight: 900; }
-h2, h3 { font-weight: 700; }
-h4, h5, h6 { font-weight: 600; }
+h1 {
+  font-weight: 900;
+}
+h2,
+h3 {
+  font-weight: 700;
+}
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
 ```
+````
 
 ### Typical Tailwind Classes
 
-| Use | Classes |
-|---|---|
-| Page H1 | `text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]` |
-| Section H2 | `text-3xl sm:text-4xl font-bold mb-4` |
-| Sub-section H3 | `text-2xl sm:text-3xl font-bold` |
-| Body text | `text-lg text-muted-foreground leading-relaxed` |
-| Label / eyebrow | `text-xs font-semibold uppercase tracking-widest` |
-| Nav links | `text-sm font-medium` |
+| Use             | Classes                                                                   |
+| --------------- | ------------------------------------------------------------------------- |
+| Page H1         | `text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]` |
+| Section H2      | `text-3xl sm:text-4xl font-bold mb-4`                                     |
+| Sub-section H3  | `text-2xl sm:text-3xl font-bold`                                          |
+| Body text       | `text-lg text-muted-foreground leading-relaxed`                           |
+| Label / eyebrow | `text-xs font-semibold uppercase tracking-widest`                         |
+| Nav links       | `text-sm font-medium`                                                     |
 
 ### Note: HK Grotesk
 
@@ -1551,23 +1589,23 @@ The Canva brand kit specifies HK Grotesk for subheadings. **It is not loaded or 
 
 ### Principles
 
-| Principle | Rule |
-|---|---|
-| Direct & plain-spoken | Short sentences. Active verbs. No unnecessary words. |
-| Second person always | "You need a model" — not "Users need a model" |
-| Problem-empathetic | Acknowledge the frustration before offering the solution |
-| Anti-jargon | "No formulas" — not "automated formula management" |
-| Confident, not aggressive | "Stop guessing." — not exhortations or finger-wagging |
-| Practical, not aspirational | Specific outcomes over vague empowerment language |
+| Principle                   | Rule                                                     |
+| --------------------------- | -------------------------------------------------------- |
+| Direct & plain-spoken       | Short sentences. Active verbs. No unnecessary words.     |
+| Second person always        | "You need a model" — not "Users need a model"            |
+| Problem-empathetic          | Acknowledge the frustration before offering the solution |
+| Anti-jargon                 | "No formulas" — not "automated formula management"       |
+| Confident, not aggressive   | "Stop guessing." — not exhortations or finger-wagging    |
+| Practical, not aspirational | Specific outcomes over vague empowerment language        |
 
 ### Do / Don't Examples
 
-| Write this | Not this |
-|---|---|
-| "You need a financial model. Not a finance degree." | "Our platform leverages AI to optimize financial modeling workflows." |
-| "Change one number. Everything updates." | "Real-time recalculation ensures data consistency across all connected modules." |
-| "Stop guessing. Start modeling." | "Empower your decision-making through data-driven financial insights." |
-| "No formulas to write or maintain." | "Automated formula management reduces manual intervention." |
+| Write this                                          | Not this                                                                         |
+| --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| "You need a financial model. Not a finance degree." | "Our platform leverages AI to optimize financial modeling workflows."            |
+| "Change one number. Everything updates."            | "Real-time recalculation ensures data consistency across all connected modules." |
+| "Stop guessing. Start modeling."                    | "Empower your decision-making through data-driven financial insights."           |
+| "No formulas to write or maintain."                 | "Automated formula management reduces manual intervention."                      |
 
 ---
 
@@ -1584,31 +1622,34 @@ The Canva brand kit specifies HK Grotesk for subheadings. **It is not loaded or 
 ### CTA Conventions
 
 **Primary CTA** (gold `#bb935b` background, white text, `ArrowRight` icon):
+
 - "Join Beta" — main site-wide CTA
 - "Get Started — Free" / "Get Started — Pro" / "Get Started — Premium" — pricing
 - "Create Your Forecast" — About page final CTA
 
 **Secondary CTA** (outline variant, no fill):
+
 - "See Live Demo"
 - "Explore All Features"
 - "View Pricing"
 
 **Trust signals** below hero CTAs:
+
 - "Beta open now · Free plan available"
 - "No credit card required"
 
 ### Terminology Glossary
 
-| Term | Definition / Usage Rule |
-|---|---|
-| **Forecaster Pro** | Always capitalized. Always with "23-tool AI agent" descriptor on first mention. Premium plan inclusion (not add-on). |
-| **Health Score** | AI-generated 1–100 score. Premium only. |
-| **Smart defaults** | Pre-populated industry values loaded on business type selection. |
-| **Scenario snapshots** | Saved, named scenario states. |
-| **What-If simulations** | Interactive sliders for real-time assumption testing. Distinct from preset Optimistic/Base/Pessimistic scenarios. |
-| **Revenue drivers** | How a business earns money. Not "revenue inputs" or "revenue templates". |
-| **Business types** | The 11 pre-built model categories. Not "verticals" or "templates". |
-| **KPIs** | Preferred term over "metrics" in feature names. Interchangeable in prose. |
+| Term                    | Definition / Usage Rule                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Forecaster Pro**      | Always capitalized. Always with "23-tool AI agent" descriptor on first mention. Premium plan inclusion (not add-on). |
+| **Health Score**        | AI-generated 1–100 score. Premium only.                                                                              |
+| **Smart defaults**      | Pre-populated industry values loaded on business type selection.                                                     |
+| **Scenario snapshots**  | Saved, named scenario states.                                                                                        |
+| **What-If simulations** | Interactive sliders for real-time assumption testing. Distinct from preset Optimistic/Base/Pessimistic scenarios.    |
+| **Revenue drivers**     | How a business earns money. Not "revenue inputs" or "revenue templates".                                             |
+| **Business types**      | The 11 pre-built model categories. Not "verticals" or "templates".                                                   |
+| **KPIs**                | Preferred term over "metrics" in feature names. Interchangeable in prose.                                            |
 
 ---
 
@@ -1632,7 +1673,10 @@ Used throughout features and benefits sections:
 Gold buttons are applied via inline style, **not** a button variant:
 
 ```tsx
-<Button className="text-white shadow-lg" style={{ backgroundColor: BRAND.gold }}>
+<Button
+  className="text-white shadow-lg"
+  style={{ backgroundColor: BRAND.gold }}
+>
   Join Beta
   <ArrowRight className="ml-2 h-4 w-4" />
 </Button>
@@ -1670,31 +1714,31 @@ max-w-2xl   /* 42rem / 672px — body text blocks, descriptions */
 
 ### Section Spacing
 
-| Context | Classes |
-|---|---|
-| Hero sections | `py-24 lg:py-36` |
-| Standard sections | `py-24` or `py-20` |
-| Compact sections | `py-8` or `py-6` |
+| Context                | Classes            |
+| ---------------------- | ------------------ |
+| Hero sections          | `py-24 lg:py-36`   |
+| Standard sections      | `py-24` or `py-20` |
+| Compact sections       | `py-8` or `py-6`   |
 | Section heading margin | `mb-16` or `mb-12` |
-| Grid gap | `gap-6` |
+| Grid gap               | `gap-6`            |
 
 ### Responsive Breakpoints
 
-| Breakpoint | Width | Key Usage |
-|---|---|---|
-| Mobile | <640px | Default |
-| `sm` | 640px | 2-col grids begin |
-| `md` | 768px | Mobile nav threshold |
-| `lg` | 1024px | Desktop nav, 3–4 col grids |
+| Breakpoint | Width  | Key Usage                  |
+| ---------- | ------ | -------------------------- |
+| Mobile     | <640px | Default                    |
+| `sm`       | 640px  | 2-col grids begin          |
+| `md`       | 768px  | Mobile nav threshold       |
+| `lg`       | 1024px | Desktop nav, 3–4 col grids |
 
 ### Border Radius
 
-| Variable | Value | Tailwind class |
-|---|---|---|
-| `--radius-sm` | 8px | `rounded-lg` |
-| `--radius-md` | 10px | — |
-| `--radius-lg` | 12px | `rounded-xl` (cards) |
-| `--radius-xl` | 16px | `rounded-2xl` (hero images) |
+| Variable      | Value | Tailwind class              |
+| ------------- | ----- | --------------------------- |
+| `--radius-sm` | 8px   | `rounded-lg`                |
+| `--radius-md` | 10px  | —                           |
+| `--radius-lg` | 12px  | `rounded-xl` (cards)        |
+| `--radius-xl` | 16px  | `rounded-2xl` (hero images) |
 
 ---
 
@@ -1706,13 +1750,13 @@ All assets served from `https://assets.startupanthology.com` (Cloudflare R2). Th
 
 ### Available Marketing Images
 
-| Constant | File | Use |
-|---|---|---|
-| `IMAGES.heroAbstract` | `hero-abstract.webp` | Homepage hero right column |
-| `IMAGES.dashboardShowcase` | `hero-abstract.webp` | OG images, social sharing |
-| `IMAGES.featuresGrid` | `features-grid.png` | Features page |
-| `IMAGES.scenarioPlanning` | `scenario-planning.webp` | Scenario planning section |
-| `IMAGES.ctaBackground` | `cta-background.png` | CTA background overlay |
+| Constant                   | File                     | Use                        |
+| -------------------------- | ------------------------ | -------------------------- |
+| `IMAGES.heroAbstract`      | `hero-abstract.webp`     | Homepage hero right column |
+| `IMAGES.dashboardShowcase` | `hero-abstract.webp`     | OG images, social sharing  |
+| `IMAGES.featuresGrid`      | `features-grid.png`      | Features page              |
+| `IMAGES.scenarioPlanning`  | `scenario-planning.webp` | Scenario planning section  |
+| `IMAGES.ctaBackground`     | `cta-background.png`     | CTA background overlay     |
 
 ### OG Image
 
@@ -1730,42 +1774,43 @@ All assets served from `https://assets.startupanthology.com` (Cloudflare R2). Th
 
 ### Brand Names
 
-| ✅ Do | ❌ Don't |
-|---|---|
-| "Horizon" (product) | "the Horizon app", "Horizon tool", "Horizon platform" |
-| "Startup Anthology" (company) | "SA", "Startup Anthology Inc" (it's LLC) |
-| "Horizon by Startup Anthology" | "Startup Anthology Horizon" |
-| "Startup Anthology, LLC" (legal) | "Startup Anthology Inc." or "SA LLC" |
+| ✅ Do                            | ❌ Don't                                              |
+| -------------------------------- | ----------------------------------------------------- |
+| "Horizon" (product)              | "the Horizon app", "Horizon tool", "Horizon platform" |
+| "Startup Anthology" (company)    | "SA", "Startup Anthology Inc" (it's LLC)              |
+| "Horizon by Startup Anthology"   | "Startup Anthology Horizon"                           |
+| "Startup Anthology, LLC" (legal) | "Startup Anthology Inc." or "SA LLC"                  |
 
 ### Colors
 
-| ✅ Do | ❌ Don't |
-|---|---|
-| Use `BRAND.gold` constant | Hardcode `#bb935b` directly |
-| Apply gold via `style={{ color: BRAND.gold }}` | Use `text-accent` Tailwind class (inconsistent with inline style pattern) |
-| Use hex opacity suffix for tints (`${BRAND.gold}12`) | Create separate tint variables |
+| ✅ Do                                                | ❌ Don't                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| Use `BRAND.gold` constant                            | Hardcode `#bb935b` directly                                               |
+| Apply gold via `style={{ color: BRAND.gold }}`       | Use `text-accent` Tailwind class (inconsistent with inline style pattern) |
+| Use hex opacity suffix for tints (`${BRAND.gold}12`) | Create separate tint variables                                            |
 
 ### Typography
 
-| ✅ Do | ❌ Don't |
-|---|---|
-| Let `h1–h6` CSS base layer handle font assignment | Override font-family on headings without a reason |
-| Use `tracking-widest` + `uppercase` for eyebrow labels | Mix all-caps labels with normal letter-spacing |
+| ✅ Do                                                  | ❌ Don't                                          |
+| ------------------------------------------------------ | ------------------------------------------------- |
+| Let `h1–h6` CSS base layer handle font assignment      | Override font-family on headings without a reason |
+| Use `tracking-widest` + `uppercase` for eyebrow labels | Mix all-caps labels with normal letter-spacing    |
 
 ### Layout
 
-| ✅ Do | ❌ Don't |
-|---|---|
+| ✅ Do                                     | ❌ Don't                                           |
+| ----------------------------------------- | -------------------------------------------------- |
 | Use `max-w-6xl` for primary page sections | Use `max-w-screen-xl` or other non-standard widths |
-| Follow `py-20` / `py-24` section rhythm | Use arbitrary padding values |
-```
+| Follow `py-20` / `py-24` section rhythm   | Use arbitrary padding values                       |
+
+````
 
 - [ ] **Step 2: Commit**
 
 ```bash
 git add docs/brand-guide.md
 git commit -m "docs: add comprehensive brand guide markdown document"
-```
+````
 
 ---
 
@@ -1794,6 +1839,7 @@ pnpm dev
 ```
 
 Check each item:
+
 - `http://localhost:3000/brand` — all 6 sections render with live color swatches, logo images load, type specimens display correctly. Brand Guide link in footer Legal column (below Admin).
 - `http://localhost:3000/` — H1 reads "Financial Modeling, without the spreadsheets." (default)
 - `http://localhost:3000/about` — H1 reads "Your Finances Deserve Clarity, Not Complexity." (default)

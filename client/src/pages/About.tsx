@@ -52,10 +52,7 @@ export default function About() {
           content="Startup Anthology builds Horizon — financial modeling software for business owners who need financial clarity without the complexity. Learn why we built it and what drives us."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
-        <meta
-          property="og:url"
-          content={`${SITE_URL}/about`}
-        />
+        <meta property="og:url" content={`${SITE_URL}/about`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <link rel="canonical" href={`${SITE_URL}/about`} />
@@ -94,7 +91,9 @@ export default function About() {
                   <>
                     {h.slice(0, commaIdx + 1)}
                     <br />
-                    <span style={{ color: BRAND.gold }}>{h.slice(commaIdx + 1).trim()}</span>
+                    <span style={{ color: BRAND.gold }}>
+                      {h.slice(commaIdx + 1).trim()}
+                    </span>
                   </>
                 );
               })()}

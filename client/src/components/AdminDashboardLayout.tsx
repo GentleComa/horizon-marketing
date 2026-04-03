@@ -190,7 +190,12 @@ export default function AdminDashboardLayout({
       section: "Content",
     },
     { href: "/admin/blog", icon: Rss, label: "Blog CMS", section: "Content" },
-    { href: "/admin/content", icon: LayoutTemplate, label: "Page Content", section: "Content" },
+    {
+      href: "/admin/content",
+      icon: LayoutTemplate,
+      label: "Page Content",
+      section: "Content",
+    },
   ];
 
   // Group nav items by section

@@ -100,10 +100,7 @@ export default function BlogPost() {
           name="twitter:image"
           content={post.featuredImage ?? IMAGES.dashboardShowcase}
         />
-        <link
-          rel="canonical"
-          href={`${SITE_URL}/blog/${post.slug}`}
-        />
+        <link rel="canonical" href={`${SITE_URL}/blog/${post.slug}`} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -112,9 +109,7 @@ export default function BlogPost() {
             description: post.metaDescription ?? post.excerpt,
             image: post.featuredImage ?? IMAGES.dashboardShowcase,
             url: `${SITE_URL}/blog/${post.slug}`,
-            datePublished: (
-              post.publishedDate ?? post.createdAt
-            ).toISOString(),
+            datePublished: (post.publishedDate ?? post.createdAt).toISOString(),
             dateModified: post.updatedAt.toISOString(),
             author: {
               "@type": "Organization",

@@ -39,3 +39,6 @@ drizzle/meta/
 
 # Local Claude Code settings
 .claude/
+
+# Superpowers brainstorm artifacts
+.superpowers/

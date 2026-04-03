@@ -297,18 +297,21 @@ export default function Home() {
                   {(() => {
                     const h = content["home.hero.headline"] ?? "";
                     const commaIdx = h.lastIndexOf(",");
-                    if (commaIdx === -1) return <span style={{ color: BRAND.gold }}>{h}</span>;
+                    if (commaIdx === -1)
+                      return <span style={{ color: BRAND.gold }}>{h}</span>;
                     return (
                       <>
                         {h.slice(0, commaIdx + 1)}
                         <br />
-                        <span style={{ color: BRAND.gold }}>{h.slice(commaIdx + 1).trim()}</span>
+                        <span style={{ color: BRAND.gold }}>
+                          {h.slice(commaIdx + 1).trim()}
+                        </span>
                       </>
                     );
                   })()}
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  {content["home.hero.subheadline"]}{" "}{content["home.hero.body"]}
+                  {content["home.hero.subheadline"]} {content["home.hero.body"]}
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <a href={SIGNUP_URL("beta")}>

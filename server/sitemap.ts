@@ -39,9 +39,7 @@ function toW3CDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-function computeSitemapEtag(
-  posts: Array<{ updatedAt: Date }>
-): string {
+function computeSitemapEtag(posts: Array<{ updatedAt: Date }>): string {
   const latest = posts.reduce<Date | null>((max, p) => {
     return max === null || p.updatedAt > max ? p.updatedAt : max;
   }, null);

@@ -191,10 +191,7 @@ export default function Pricing() {
           content="Horizon offers a free plan and paid tiers — Pro ($25/mo) and Premium ($50/mo) with Forecaster Pro AI. Beta: $25/mo for Premium + Forecaster Pro (full value: $100/mo). No credit card required to start."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
-        <meta
-          property="og:url"
-          content={`${SITE_URL}/pricing`}
-        />
+        <meta property="og:url" content={`${SITE_URL}/pricing`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <link rel="canonical" href={`${SITE_URL}/pricing`} />

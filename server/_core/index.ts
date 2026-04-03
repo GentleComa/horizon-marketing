@@ -76,7 +76,11 @@ async function startServer() {
             process.env.NODE_ENV === "development" ? "ws://localhost:*" : "",
             process.env.NODE_ENV === "development" ? "ws://*:*" : "",
           ].filter(Boolean),
-          frameSrc: ["https://hcaptcha.com", "https://*.hcaptcha.com", "https://horizon.startupanthology.com"],
+          frameSrc: [
+            "https://hcaptcha.com",
+            "https://*.hcaptcha.com",
+            "https://horizon.startupanthology.com",
+          ],
           objectSrc: ["'none'"],
           upgradeInsecureRequests:
             process.env.NODE_ENV === "production" ? [] : null,

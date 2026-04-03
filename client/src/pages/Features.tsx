@@ -188,10 +188,7 @@ export default function Features() {
           content="Explore Horizon's full feature set: custom revenue models for 11 business types, scenario planning, AI-powered insights, full financial statements, and real-time KPI dashboards."
         />
         <meta property="og:image" content={IMAGES.dashboardShowcase} />
-        <meta
-          property="og:url"
-          content={`${SITE_URL}/features`}
-        />
+        <meta property="og:url" content={`${SITE_URL}/features`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={SITE_NAME} />
         <link rel="canonical" href={`${SITE_URL}/features`} />

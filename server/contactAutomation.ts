@@ -302,10 +302,15 @@ export async function runContactAutomations(
           leadScore: results.leadScore,
           priority: results.priority,
         }),
-      }).catch(err => logger.error({ err }, "[Automation] Fiesta CRM webhook failed"));
+      }).catch(err =>
+        logger.error({ err }, "[Automation] Fiesta CRM webhook failed")
+      );
     }
   } catch (error) {
-    logger.error({ err: error }, "[Automation] Fiesta CRM webhook setup failed");
+    logger.error(
+      { err: error },
+      "[Automation] Fiesta CRM webhook setup failed"
+    );
   }
 
   return results;

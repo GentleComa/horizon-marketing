@@ -1,4 +1,4 @@
- # Analytics & A/B Testing Database Schema Design
+# Analytics & A/B Testing Database Schema Design
 
 ## Overview
 

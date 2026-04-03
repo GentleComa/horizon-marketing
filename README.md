@@ -81,13 +81,13 @@ With `?plan=X`, the user lands directly on registration with that plan pre-selec
 
 ### Admin Pages (MFA-gated)
 
-| Route              | Description                                                      |
-| ------------------ | ---------------------------------------------------------------- |
-| `/admin`           | Dashboard overview                                               |
-| `/admin/mfa`       | MFA setup                                                        |
-| `/admin/blog`      | Blog CMS                                                         |
-| `/admin/changelog` | Changelog manager                                                |
-| `/admin/contacts`  | Contact form submissions                                         |
+| Route              | Description                                                       |
+| ------------------ | ----------------------------------------------------------------- |
+| `/admin`           | Dashboard overview                                                |
+| `/admin/mfa`       | MFA setup                                                         |
+| `/admin/blog`      | Blog CMS                                                          |
+| `/admin/changelog` | Changelog manager                                                 |
+| `/admin/contacts`  | Contact form submissions                                          |
 | `/admin/content`   | Page content editor — edit hero text on public pages without code |
 
 ---
@@ -159,18 +159,18 @@ Live at `/feed.xml` — all blog posts in RSS 2.0 format. Autodiscovery link tag
 
 ## Environment Variables
 
-| Variable                      | Purpose                                                            |
-| ----------------------------- | ------------------------------------------------------------------ |
-| `DATABASE_URL`                | Neon PostgreSQL connection string                                  |
-| `JWT_SECRET`                  | Secret for signing JWT session tokens                              |
-| `MFA_SECRET_ENCRYPTION_KEY`   | 32-byte hex key for AES-256-GCM encryption of TOTP seeds at rest   |
-| `NODE_ENV`                    | `production` or `development`                                      |
-| `HCAPTCHA_SECRET_KEY`         | hCaptcha server-side secret                                        |
-| `VITE_HCAPTCHA_SITE_KEY`      | hCaptcha client-side site key (build time)                         |
-| `ADMIN_EMAIL`                 | Email that gets auto-promoted to admin on registration             |
-| `VITE_ANALYTICS_ENDPOINT`     | Umami analytics script host URL (build time)                       |
-| `VITE_ANALYTICS_WEBSITE_ID`   | Umami website ID (build time)                                      |
-| `LOG_LEVEL`                   | Pino log level: `trace` `debug` `info` `warn` `error` `fatal` (default: `info`) |
+| Variable                    | Purpose                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `DATABASE_URL`              | Neon PostgreSQL connection string                                               |
+| `JWT_SECRET`                | Secret for signing JWT session tokens                                           |
+| `MFA_SECRET_ENCRYPTION_KEY` | 32-byte hex key for AES-256-GCM encryption of TOTP seeds at rest                |
+| `NODE_ENV`                  | `production` or `development`                                                   |
+| `HCAPTCHA_SECRET_KEY`       | hCaptcha server-side secret                                                     |
+| `VITE_HCAPTCHA_SITE_KEY`    | hCaptcha client-side site key (build time)                                      |
+| `ADMIN_EMAIL`               | Email that gets auto-promoted to admin on registration                          |
+| `VITE_ANALYTICS_ENDPOINT`   | Umami analytics script host URL (build time)                                    |
+| `VITE_ANALYTICS_WEBSITE_ID` | Umami website ID (build time)                                                   |
+| `LOG_LEVEL`                 | Pino log level: `trace` `debug` `info` `warn` `error` `fatal` (default: `info`) |
 
 ---
 

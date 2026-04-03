@@ -42,9 +42,13 @@ A public-facing page at `/brand` that documents the Startup Anthology visual ide
 `client/src/App.tsx`: Add `/brand` route (lazy loaded, public — no admin gate)
 
 `client/src/components/Footer.tsx`: Add Brand Guide link in the Legal column, immediately below the Admin link:
+
 ```tsx
 <li>
-  <Link href="/brand" className="text-sm text-white/40 hover:text-white transition-colors no-underline">
+  <Link
+    href="/brand"
+    className="text-sm text-white/40 hover:text-white transition-colors no-underline"
+  >
     Brand Guide
   </Link>
 </li>
@@ -59,6 +63,7 @@ A comprehensive brand system document that lives in the repo. Editable directly 
 ### Sections (superset of the web page)
 
 Everything in the web page, PLUS:
+
 - **Design Philosophy** — Full "Warm Precision" write-up: Scandinavian-influenced, clean/warm/human, Notion meets Stripe with more warmth
 - **Color System Detail** — Light mode vs. dark mode token mapping, transparency variants (`${BRAND.gold}08` through `${BRAND.gold}20`), chart color palette
 - **Component Patterns** — Gold icon container pattern, button patterns (gold CTA via inline style, not variant), card patterns, nav/footer patterns
@@ -78,6 +83,7 @@ A new admin tool that lets Jeremy edit key text blocks on public pages from the 
 ### Architecture
 
 **Data layer**: Uses the existing `siteContent` table (already in `drizzle/schema.ts`):
+
 - `key` — unique identifier like `home.hero.headline`
 - `page` — `home`, `about`, `features`, `pricing`
 - `section` — e.g. `hero`, `cta`
@@ -86,46 +92,61 @@ A new admin tool that lets Jeremy edit key text blocks on public pages from the 
 - `type` — always `text` for this use case
 
 **Default content map**: `client/src/lib/site-content-defaults.ts`
+
 - A typed constant mapping every content key to its metadata + default value
 - Used as fallback by both the editor UI and public pages
 - Must include `section` (required by `admin.createContent` tRPC procedure)
 - Example:
   ```ts
-  type ContentBlock = { label: string; section: string; defaultValue: string }
+  type ContentBlock = { label: string; section: string; defaultValue: string };
   export const SITE_CONTENT_DEFAULTS: Record<string, ContentBlock> = {
-    'home.hero.headline': { label: 'Hero Headline', section: 'hero', defaultValue: 'Financial Modeling, without the spreadsheets.' },
-    'home.hero.subheadline': { label: 'Hero Subheadline', section: 'hero', defaultValue: 'Describe Your Business. Horizon Builds the Model.' },
-    'home.hero.cta_primary': { label: 'Primary CTA Label', section: 'hero', defaultValue: 'Join Beta' },
+    "home.hero.headline": {
+      label: "Hero Headline",
+      section: "hero",
+      defaultValue: "Financial Modeling, without the spreadsheets.",
+    },
+    "home.hero.subheadline": {
+      label: "Hero Subheadline",
+      section: "hero",
+      defaultValue: "Describe Your Business. Horizon Builds the Model.",
+    },
+    "home.hero.cta_primary": {
+      label: "Primary CTA Label",
+      section: "hero",
+      defaultValue: "Join Beta",
+    },
     // ... etc.
-  }
+  };
   ```
 
 **Editable blocks per page** (key text that changes most often):
 
-| Page | Block | Key |
-|------|-------|-----|
-| Home | Hero headline | `home.hero.headline` |
-| Home | Hero subheadline | `home.hero.subheadline` |
-| Home | Hero body text | `home.hero.body` |
-| Home | Primary CTA label | `home.hero.cta_primary` |
-| Home | Secondary CTA label | `home.hero.cta_secondary` |
-| Home | Trust signal text | `home.hero.trust_signal` |
-| About | Page headline | `about.hero.headline` |
-| About | Page subheadline | `about.hero.subheadline` |
-| Features | Page headline | `features.hero.headline` |
-| Features | Page subheadline | `features.hero.subheadline` |
-| Pricing | Page headline | `pricing.hero.headline` |
-| Pricing | Page subheadline | `pricing.hero.subheadline` |
-| Pricing | Beta banner text | `pricing.beta.banner` |
+| Page     | Block               | Key                         |
+| -------- | ------------------- | --------------------------- |
+| Home     | Hero headline       | `home.hero.headline`        |
+| Home     | Hero subheadline    | `home.hero.subheadline`     |
+| Home     | Hero body text      | `home.hero.body`            |
+| Home     | Primary CTA label   | `home.hero.cta_primary`     |
+| Home     | Secondary CTA label | `home.hero.cta_secondary`   |
+| Home     | Trust signal text   | `home.hero.trust_signal`    |
+| About    | Page headline       | `about.hero.headline`       |
+| About    | Page subheadline    | `about.hero.subheadline`    |
+| Features | Page headline       | `features.hero.headline`    |
+| Features | Page subheadline    | `features.hero.subheadline` |
+| Pricing  | Page headline       | `pricing.hero.headline`     |
+| Pricing  | Page subheadline    | `pricing.hero.subheadline`  |
+| Pricing  | Beta banner text    | `pricing.beta.banner`       |
 
 ### tRPC changes
 
 **Existing admin procedures** (already in `server/routers/admin.router.ts`) — **no changes needed**:
+
 - `admin.listContent` — lists all DB content rows
 - `admin.createContent` — creates a new content row
 - `admin.updateContent` — updates a row's value by `id`
 
 **New public procedure** — add a new router `server/routers/sitecontent.router.ts`:
+
 ```ts
 export const siteContentRouter = router({
   getByPage: publicProcedure
@@ -133,9 +154,10 @@ export const siteContentRouter = router({
     .query(async ({ input }) => {
       // Returns Record<key, value> for all rows where page = input.page
       // Empty object if DB unavailable
-    })
-})
+    }),
+});
 ```
+
 Register as `siteContent` in `server/routers.ts`.
 
 ### Admin UI: `ContentEditor.tsx`
@@ -155,11 +177,13 @@ Register as `siteContent` in `server/routers.ts`.
 - Success/error toast feedback per save
 
 **Client-side hook**: `client/src/hooks/useSiteContent.ts`
+
 - Calls `trpc.siteContent.getByPage({ page })`
 - Returns a merged object: `{ ...defaults, ...dbValues }` so callers always get a value
 - Used by public pages to consume editable content with fallback to defaults
 
 **Public page consumption pattern** (applied to Home, About, Features, Pricing):
+
 ```tsx
 const content = useSiteContent('home')
 // ...
@@ -169,9 +193,11 @@ const content = useSiteContent('home')
 ### Admin Sidebar
 
 `client/src/components/AdminDashboardLayout.tsx` — add to `navItems` array in "Content" section:
+
 ```ts
 { href: '/admin/content', icon: LayoutTemplate, label: 'Page Content', section: 'Content' }
 ```
+
 Import `LayoutTemplate` from `lucide-react`.
 
 ### Route
@@ -182,27 +208,27 @@ Import `LayoutTemplate` from `lucide-react`.
 
 ## Files to Create
 
-| File | Purpose |
-|------|---------|
-| `client/src/pages/BrandGuide.tsx` | Public /brand page |
-| `client/src/pages/admin/ContentEditor.tsx` | Admin page content editor |
-| `client/src/lib/site-content-defaults.ts` | Default content map used by editor + pages |
-| `client/src/hooks/useSiteContent.ts` | Hook for public pages to consume editable content |
-| `server/routers/sitecontent.router.ts` | Public `getByPage` tRPC procedure |
-| `docs/brand-guide.md` | Comprehensive markdown brand system doc |
+| File                                       | Purpose                                           |
+| ------------------------------------------ | ------------------------------------------------- |
+| `client/src/pages/BrandGuide.tsx`          | Public /brand page                                |
+| `client/src/pages/admin/ContentEditor.tsx` | Admin page content editor                         |
+| `client/src/lib/site-content-defaults.ts`  | Default content map used by editor + pages        |
+| `client/src/hooks/useSiteContent.ts`       | Hook for public pages to consume editable content |
+| `server/routers/sitecontent.router.ts`     | Public `getByPage` tRPC procedure                 |
+| `docs/brand-guide.md`                      | Comprehensive markdown brand system doc           |
 
 ## Files to Modify
 
-| File | Change |
-|------|--------|
-| `client/src/App.tsx` | Add `/brand` + `/admin/content` routes |
-| `client/src/components/Footer.tsx` | Add Brand Guide link below Admin in Legal column |
-| `client/src/components/AdminDashboardLayout.tsx` | Add Page Content to nav items |
-| `server/routers.ts` | Register new `siteContentRouter` |
-| `client/src/pages/Home.tsx` | Consume `useSiteContent('home')` for key blocks |
-| `client/src/pages/About.tsx` | Consume `useSiteContent('about')` for key blocks |
-| `client/src/pages/Features.tsx` | Consume `useSiteContent('features')` for key blocks |
-| `client/src/pages/Pricing.tsx` | Consume `useSiteContent('pricing')` for key blocks |
+| File                                             | Change                                              |
+| ------------------------------------------------ | --------------------------------------------------- |
+| `client/src/App.tsx`                             | Add `/brand` + `/admin/content` routes              |
+| `client/src/components/Footer.tsx`               | Add Brand Guide link below Admin in Legal column    |
+| `client/src/components/AdminDashboardLayout.tsx` | Add Page Content to nav items                       |
+| `server/routers.ts`                              | Register new `siteContentRouter`                    |
+| `client/src/pages/Home.tsx`                      | Consume `useSiteContent('home')` for key blocks     |
+| `client/src/pages/About.tsx`                     | Consume `useSiteContent('about')` for key blocks    |
+| `client/src/pages/Features.tsx`                  | Consume `useSiteContent('features')` for key blocks |
+| `client/src/pages/Pricing.tsx`                   | Consume `useSiteContent('pricing')` for key blocks  |
 
 ---
 

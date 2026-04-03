@@ -48,7 +48,13 @@ interface SwatchProps {
   textColor?: string;
 }
 
-function Swatch({ name, hex, oklch, role, textColor = BRAND.black }: SwatchProps) {
+function Swatch({
+  name,
+  hex,
+  oklch,
+  role,
+  textColor = BRAND.black,
+}: SwatchProps) {
   return (
     <div className="rounded-xl border border-border/60 overflow-hidden">
       <div
@@ -155,7 +161,10 @@ function DoDont({ doText, dontText }: { doText: string; dontText: string }) {
         className="p-4 rounded-xl border border-border/60 bg-card"
         style={{ borderLeftWidth: "4px", borderLeftColor: BRAND.gold }}
       >
-        <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: BRAND.gold }}>
+        <p
+          className="text-xs font-semibold uppercase tracking-widest mb-2"
+          style={{ color: BRAND.gold }}
+        >
           Do
         </p>
         <p className="text-sm leading-relaxed">{doText}</p>
@@ -167,7 +176,9 @@ function DoDont({ doText, dontText }: { doText: string; dontText: string }) {
         <p className="text-xs font-semibold uppercase tracking-widest mb-2 text-muted-foreground">
           Don't
         </p>
-        <p className="text-sm leading-relaxed text-muted-foreground">{dontText}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {dontText}
+        </p>
       </div>
     </div>
   );
@@ -288,7 +299,10 @@ export default function BrandGuide() {
               </p>
             </div>
             <div>
-              <p className="font-semibold mb-1" style={{ color: "var(--destructive)" }}>
+              <p
+                className="font-semibold mb-1"
+                style={{ color: "var(--destructive)" }}
+              >
                 Never
               </p>
               <ul className="text-muted-foreground space-y-1 list-disc list-inside">
@@ -410,7 +424,10 @@ export default function BrandGuide() {
               </ul>
             </div>
             <div>
-              <p className="font-semibold mb-1" style={{ color: "var(--destructive)" }}>
+              <p
+                className="font-semibold mb-1"
+                style={{ color: "var(--destructive)" }}
+              >
                 Never
               </p>
               <ul className="text-muted-foreground space-y-1 list-disc list-inside">
@@ -427,7 +444,7 @@ export default function BrandGuide() {
         {/* ----------------------------------------------------------------- */}
         <Section id="colors" eyebrow="03" heading="Color Palette">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {COLORS.map((c) => (
+            {COLORS.map(c => (
               <Swatch key={c.hex} {...c} />
             ))}
           </div>
@@ -437,9 +454,11 @@ export default function BrandGuide() {
             <div>
               <p className="font-semibold mb-2">Color roles</p>
               <ul className="text-muted-foreground space-y-1 list-disc list-inside">
-                {COLORS.map((c) => (
+                {COLORS.map(c => (
                   <li key={c.hex}>
-                    <span className="font-medium text-foreground">{c.name}</span>{" "}
+                    <span className="font-medium text-foreground">
+                      {c.name}
+                    </span>{" "}
                     — {c.role}
                   </li>
                 ))}
@@ -587,7 +606,9 @@ export default function BrandGuide() {
         {/* ----------------------------------------------------------------- */}
         <Section id="messaging" eyebrow="06" heading="Messaging">
           {/* Core value propositions */}
-          <h3 className="text-lg font-semibold mb-4">Core Value Propositions</h3>
+          <h3 className="text-lg font-semibold mb-4">
+            Core Value Propositions
+          </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
             {[
               {
