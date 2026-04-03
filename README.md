@@ -90,6 +90,7 @@ With `?plan=X`, the user lands directly on registration with that plan pre-selec
 | `/admin/contacts`    | Contact form submissions                                                                     |
 | `/admin/content`     | Page content editor — edit hero text on public pages without code                            |
 | `/admin/experiments` | A/B testing management — create experiments, view variant stats, toggle status               |
+| `/admin/links`       | UTM short link manager — create `startupanthology.com/go/<slug>` links, track click counts   |
 
 ---
 
@@ -135,9 +136,13 @@ server/routers/analytics.router.ts   Analytics + A/B testing tRPC procedures
 server/routers/sitecontent.router.ts Public getByPage procedure for page content
 server/db/                           Database operations (split by domain)
 server/db/analytics.ts               Page view recording + aggregate query functions
-drizzle/schema.ts                    Database schema (includes siteContent table)
+server/db/links.ts                   Short link CRUD functions
+server/links.ts                      GET /go/:slug redirect route (public, pre-tRPC)
+server/routers/links.router.ts       tRPC admin procedures for short link management
+drizzle/schema.ts                    Database schema (all tables)
 render.yaml                          Render hosting config
 docs/brand-guide.md                  Comprehensive brand system (editable on GitHub)
+docs/utm-guide.md                    UTM campaign guide — naming convention, playbook, dashboard reference
 ```
 
 ---
