@@ -46,6 +46,11 @@ export async function recordPageView(data: {
   userAgent?: string;
   experimentId?: number;
   variantId?: number;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
+  utmTerm?: string;
 }) {
   const db = await getDb();
   if (!db) {
@@ -65,6 +70,11 @@ export async function recordPageView(data: {
         userAgent: data.userAgent ?? null,
         experimentId: data.experimentId ?? null,
         variantId: data.variantId ?? null,
+        utmSource: data.utmSource ?? null,
+        utmMedium: data.utmMedium ?? null,
+        utmCampaign: data.utmCampaign ?? null,
+        utmContent: data.utmContent ?? null,
+        utmTerm: data.utmTerm ?? null,
       })
       .returning({ id: pageViews.id });
     return result[0];

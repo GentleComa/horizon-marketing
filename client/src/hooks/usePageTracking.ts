@@ -4,8 +4,9 @@ import { trpc } from "@/lib/trpc";
 import { getSessionId, getExperimentVariant } from "@shared/analytics";
 
 /**
- * Hook to track page views and time on page
- * Automatically sends analytics data to the server
+ * Hook to track page views and time on page.
+ * Automatically sends analytics data to the server on every route change.
+ * Also captures UTM parameters from the URL query string.
  */
 export function usePageTracking() {
   const [location] = useLocation();
@@ -15,11 +16,18 @@ export function usePageTracking() {
   const startTimeRef = useRef<number>(Date.now());
 
   useEffect(() => {
-    // Track page view on mount and location change
     const sessionId = getSessionId();
     const experimentVariant = getExperimentVariant(location);
 
     startTimeRef.current = Date.now();
+
+    // Extract UTM params from the current URL
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = params.get("utm_source") ?? undefined;
+    const utmMedium = params.get("utm_medium") ?? undefined;
+    const utmCampaign = params.get("utm_campaign") ?? undefined;
+    const utmContent = params.get("utm_content") ?? undefined;
+    const utmTerm = params.get("utm_term") ?? undefined;
 
     trackPageView.mutate(
       {
@@ -29,6 +37,11 @@ export function usePageTracking() {
         userAgent: navigator.userAgent,
         experimentId: experimentVariant?.experimentId,
         variantId: experimentVariant?.variantId,
+        utmSource,
+        utmMedium,
+        utmCampaign,
+        utmContent,
+        utmTerm,
       },
       {
         onSuccess: (data: { success: boolean; pageViewId: number }) => {
@@ -37,13 +50,11 @@ export function usePageTracking() {
       }
     );
 
-    // Update time on page when user leaves
     const handleBeforeUnload = () => {
       if (pageViewIdRef.current) {
         const timeOnPage = Math.floor(
           (Date.now() - startTimeRef.current) / 1000
         );
-        // Use sendBeacon for reliability during page unload
         const data = JSON.stringify({
           pageViewId: pageViewIdRef.current,
           timeOnPage,
@@ -56,7 +67,6 @@ export function usePageTracking() {
 
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
-      // Also update when component unmounts (navigation)
       if (pageViewIdRef.current) {
         const timeOnPage = Math.floor(
           (Date.now() - startTimeRef.current) / 1000

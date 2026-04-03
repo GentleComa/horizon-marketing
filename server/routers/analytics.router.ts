@@ -80,6 +80,11 @@ export const analyticsRouter = router({
         userAgent: z.string().max(512).optional(),
         experimentId: z.number().int().positive().optional(),
         variantId: z.number().int().positive().optional(),
+        utmSource: z.string().max(255).optional(),
+        utmMedium: z.string().max(255).optional(),
+        utmCampaign: z.string().max(255).optional(),
+        utmContent: z.string().max(255).optional(),
+        utmTerm: z.string().max(255).optional(),
       })
     )
     .mutation(async ({ input, ctx }) => {
@@ -91,6 +96,11 @@ export const analyticsRouter = router({
         userAgent: input.userAgent,
         experimentId: input.experimentId,
         variantId: input.variantId,
+        utmSource: input.utmSource,
+        utmMedium: input.utmMedium,
+        utmCampaign: input.utmCampaign,
+        utmContent: input.utmContent,
+        utmTerm: input.utmTerm,
       });
 
       return {
