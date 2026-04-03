@@ -19,6 +19,7 @@ import {
   Mail,
   FlaskConical,
   LayoutTemplate,
+  Link2,
 } from "lucide-react";
 import { BRAND } from "@/lib/constants";
 import { LoginDialog } from "@/components/LoginDialog";
@@ -194,6 +195,12 @@ export default function AdminDashboardLayout({
       href: "/admin/content",
       icon: LayoutTemplate,
       label: "Page Content",
+      section: "Content",
+    },
+    {
+      href: "/admin/links",
+      icon: Link2,
+      label: "UTM Links",
       section: "Content",
     },
   ];

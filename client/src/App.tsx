@@ -42,6 +42,7 @@ const ContactSubmissions = lazy(
 );
 const Experiments = lazy(() => import("./pages/admin/Experiments"));
 const ContentEditor = lazy(() => import("./pages/admin/ContentEditor"));
+const AdminLinks = lazy(() => import("./pages/admin/AdminLinks"));
 const AdminDashboardLayout = lazy(
   () => import("./components/AdminDashboardLayout")
 );
@@ -189,6 +190,13 @@ function Router() {
             <AdminPage>
               <Suspense fallback={<AdminLoading />}>
                 <ContentEditor />
+              </Suspense>
+            </AdminPage>
+          </Route>
+          <Route path="/admin/links">
+            <AdminPage>
+              <Suspense fallback={<AdminLoading />}>
+                <AdminLinks />
               </Suspense>
             </AdminPage>
           </Route>
