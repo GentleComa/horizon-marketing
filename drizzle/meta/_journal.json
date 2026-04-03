@@ -64,6 +64,13 @@
       "when": 1775183472702,
       "tag": "0008_hesitant_wither",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1775185818589,
+      "tag": "0009_sharp_pretty_boy",
+      "breakpoints": true
     }
   ]
 }
