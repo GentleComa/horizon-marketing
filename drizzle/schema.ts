@@ -363,3 +363,26 @@ export const refreshTokens = pgTable(
 
 export type RefreshToken = typeof refreshTokens.$inferSelect;
 export type InsertRefreshToken = typeof refreshTokens.$inferInsert;
+
+/**
+ * UTM short links table for campaign tracking
+ */
+export const shortLinks = pgTable(
+  "short_links",
+  {
+    id: serial("id").primaryKey(),
+    slug: varchar("slug", { length: 50 }).notNull().unique(),
+    destination: text("destination").notNull(),
+    utmSource: varchar("utmSource", { length: 255 }).notNull(),
+    utmMedium: varchar("utmMedium", { length: 255 }).notNull(),
+    utmCampaign: varchar("utmCampaign", { length: 255 }).notNull(),
+    utmContent: varchar("utmContent", { length: 255 }),
+    utmTerm: varchar("utmTerm", { length: 255 }),
+    clicks: integer("clicks").default(0).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  table => [index("short_links_slug_idx").on(table.slug)]
+);
+
+export type ShortLink = typeof shortLinks.$inferSelect;
+export type InsertShortLink = typeof shortLinks.$inferInsert;
