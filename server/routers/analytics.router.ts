@@ -6,7 +6,6 @@ import { logger } from "../_core/logger";
 import {
   getAllPdfDownloads,
   getAllContactSubmissions,
-  getAllPageViews,
   listExperiments,
   createExperiment,
   toggleExperimentStatus,
@@ -14,8 +13,19 @@ import {
   recordPageView,
   updatePageViewTime,
   recordContactFormSubmission,
+  getPageViewStats,
+  getPageViewsTimeSeries,
+  getTopPages,
+  getTrafficSources,
+  getCampaignStats,
 } from "../db";
 import { ENV } from "../_core/env";
+
+const daysInput = z.object({ days: z.number().min(1).max(365).default(30) });
+
+function sinceDate(days: number): Date {
+  return new Date(Date.now() - days * 86_400_000);
+}
 
 export const analyticsRouter = router({
   /** Get all PDF downloads for admin analytics */
@@ -28,14 +38,36 @@ export const analyticsRouter = router({
     return await getAllContactSubmissions();
   }),
 
-  /** Get all page views for admin analytics */
-  pageViews: adminProcedure.query(async () => {
-    return await getAllPageViews();
-  }),
-
   /** List all experiments with variants and stats */
   listExperiments: adminProcedure.query(async () => {
     return await listExperiments();
+  }),
+
+  /** KPI stats: total views, unique visitors, avg time on page */
+  pageViewStats: adminProcedure.input(daysInput).query(async ({ input }) => {
+    return await getPageViewStats(sinceDate(input.days));
+  }),
+
+  /** Daily page view counts for the time-series chart */
+  pageViewsTimeSeries: adminProcedure
+    .input(daysInput)
+    .query(async ({ input }) => {
+      return await getPageViewsTimeSeries(sinceDate(input.days));
+    }),
+
+  /** Top pages by view count */
+  topPages: adminProcedure.input(daysInput).query(async ({ input }) => {
+    return await getTopPages(sinceDate(input.days));
+  }),
+
+  /** Traffic sources breakdown */
+  trafficSources: adminProcedure.input(daysInput).query(async ({ input }) => {
+    return await getTrafficSources(sinceDate(input.days));
+  }),
+
+  /** Campaign performance (UTM-tagged visits only) */
+  campaigns: adminProcedure.input(daysInput).query(async ({ input }) => {
+    return await getCampaignStats(sinceDate(input.days));
   }),
 
   /** Create a new A/B experiment */
