@@ -58,28 +58,32 @@ export const blogStatusEnum = pgEnum("blog_status", [
 /**
  * Core user table backing auth flow.
  */
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
-  /** Email address — unique identifier for auth */
-  email: varchar("email", { length: 320 }).notNull().unique(),
-  /** Bcrypt password hash */
-  passwordHash: text("passwordHash").notNull(),
-  name: text("name"),
-  role: roleEnum("role").default("user").notNull(),
-  /** AES-256-GCM encrypted; use encryptSecret/decryptSecret from server/lib/crypto.ts */
-  mfaSecret: text("mfaSecret"),
-  /** Whether MFA is enabled for this user */
-  mfaEnabled: boolean("mfaEnabled").default(false).notNull(),
-  /** Timestamp of last successful MFA verification in current session */
-  mfaVerifiedAt: timestamp("mfaVerifiedAt"),
-  /** Password reset token (hashed) */
-  resetToken: text("resetToken"),
-  /** Password reset token expiry */
-  resetTokenExpiresAt: timestamp("resetTokenExpiresAt"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
-  lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
-});
+export const users = pgTable(
+  "users",
+  {
+    id: serial("id").primaryKey(),
+    /** Email address — unique identifier for auth */
+    email: varchar("email", { length: 320 }).notNull().unique(),
+    /** Bcrypt password hash */
+    passwordHash: text("passwordHash").notNull(),
+    name: text("name"),
+    role: roleEnum("role").default("user").notNull(),
+    /** AES-256-GCM encrypted; use encryptSecret/decryptSecret from server/lib/crypto.ts */
+    mfaSecret: text("mfaSecret"),
+    /** Whether MFA is enabled for this user */
+    mfaEnabled: boolean("mfaEnabled").default(false).notNull(),
+    /** Timestamp of last successful MFA verification in current session */
+    mfaVerifiedAt: timestamp("mfaVerifiedAt"),
+    /** Password reset token (hashed) */
+    resetToken: text("resetToken"),
+    /** Password reset token expiry */
+    resetTokenExpiresAt: timestamp("resetTokenExpiresAt"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+    lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
+  },
+  table => [index("users_reset_token_idx").on(table.resetToken)]
+);
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
@@ -155,6 +159,7 @@ export const pageViews = pgTable(
   table => [
     index("page_views_session_id_idx").on(table.sessionId),
     index("page_views_viewed_at_idx").on(table.viewedAt),
+    index("page_views_path_idx").on(table.path),
   ]
 );
 
@@ -164,18 +169,24 @@ export type InsertPageView = typeof pageViews.$inferInsert;
 /**
  * A/B testing experiments table
  */
-export const experiments = pgTable("experiments", {
-  id: serial("id").primaryKey(),
-  name: varchar("name", { length: 255 }).notNull(),
-  description: text("description"),
-  page: varchar("page", { length: 500 }).notNull(),
-  status: experimentStatusEnum("experiment_status").default("draft").notNull(),
-  trafficAllocation: integer("trafficAllocation").default(100).notNull(),
-  startDate: timestamp("startDate"),
-  endDate: timestamp("endDate"),
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
-});
+export const experiments = pgTable(
+  "experiments",
+  {
+    id: serial("id").primaryKey(),
+    name: varchar("name", { length: 255 }).notNull(),
+    description: text("description"),
+    page: varchar("page", { length: 500 }).notNull(),
+    status: experimentStatusEnum("experiment_status")
+      .default("draft")
+      .notNull(),
+    trafficAllocation: integer("trafficAllocation").default(100).notNull(),
+    startDate: timestamp("startDate"),
+    endDate: timestamp("endDate"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+  },
+  table => [index("experiments_name_idx").on(table.name)]
+);
 
 export type Experiment = typeof experiments.$inferSelect;
 export type InsertExperiment = typeof experiments.$inferInsert;
@@ -318,6 +329,7 @@ export const blogPosts = pgTable(
   table => [
     index("blog_posts_published_idx").on(table.published),
     index("blog_posts_status_idx").on(table.status),
+    index("blog_posts_published_date_idx").on(table.publishedDate),
   ]
 );
 
