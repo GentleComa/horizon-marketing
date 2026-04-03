@@ -32,6 +32,10 @@ const PAGES = [
   { value: "/blog", label: "Blog" },
   { value: "/contact", label: "Contact" },
   { value: "/demo", label: "Demo" },
+  {
+    value: "https://horizon.startupanthology.com/auth?plan=beta",
+    label: "Join Beta",
+  },
 ] as const;
 
 const BASE = "https://startupanthology.com";
@@ -57,14 +61,15 @@ const EMPTY_FORM: FormState = {
 };
 
 function buildDestination(form: FormState): string {
-  const params = new URLSearchParams();
-  if (form.utmSource) params.set("utm_source", form.utmSource);
-  if (form.utmMedium) params.set("utm_medium", form.utmMedium);
-  if (form.utmCampaign) params.set("utm_campaign", form.utmCampaign);
-  if (form.utmContent) params.set("utm_content", form.utmContent);
-  if (form.utmTerm) params.set("utm_term", form.utmTerm);
-  const qs = params.toString();
-  return `${BASE}${form.page}${qs ? "?" + qs : ""}`;
+  const base = form.page.startsWith("https://")
+    ? new URL(form.page)
+    : new URL(`${BASE}${form.page}`);
+  if (form.utmSource) base.searchParams.set("utm_source", form.utmSource);
+  if (form.utmMedium) base.searchParams.set("utm_medium", form.utmMedium);
+  if (form.utmCampaign) base.searchParams.set("utm_campaign", form.utmCampaign);
+  if (form.utmContent) base.searchParams.set("utm_content", form.utmContent);
+  if (form.utmTerm) base.searchParams.set("utm_term", form.utmTerm);
+  return base.toString();
 }
 
 function suggestSlug(form: FormState): string {

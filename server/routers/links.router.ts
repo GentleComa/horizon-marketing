@@ -13,9 +13,12 @@ const slugSchema = z
 const destinationSchema = z
   .string()
   .url()
-  .refine(val => val.startsWith("https://startupanthology.com"), {
-    message: "Destination must be on startupanthology.com",
-  });
+  .refine(
+    val =>
+      val.startsWith("https://startupanthology.com") ||
+      val.startsWith("https://horizon.startupanthology.com"),
+    { message: "Destination must be on startupanthology.com" }
+  );
 
 export const linksRouter = router({
   list: adminProcedure.query(async () => {

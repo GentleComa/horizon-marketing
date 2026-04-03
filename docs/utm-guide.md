@@ -166,6 +166,16 @@ Full:  https://startupanthology.com/?utm_source=twitter&utm_medium=social&utm_ca
 Short: https://startupanthology.com/go/twitter-launch-2026-04
 ```
 
+### Join Beta (Horizon signup)
+
+The beta signup at `horizon.startupanthology.com` is a supported destination. UTM
+params are appended alongside the existing `?plan=beta` query param.
+
+```
+Full:  https://horizon.startupanthology.com/auth?plan=beta&utm_source=linkedin&utm_medium=social&utm_campaign=launch-2026-04
+Short: https://startupanthology.com/go/li-beta-apr
+```
+
 ---
 
 ## Reading the dashboard
