@@ -81,14 +81,15 @@ With `?plan=X`, the user lands directly on registration with that plan pre-selec
 
 ### Admin Pages (MFA-gated)
 
-| Route              | Description                                                       |
-| ------------------ | ----------------------------------------------------------------- |
-| `/admin`           | Dashboard overview                                                |
-| `/admin/mfa`       | MFA setup                                                         |
-| `/admin/blog`      | Blog CMS                                                          |
-| `/admin/changelog` | Changelog manager                                                 |
-| `/admin/contacts`  | Contact form submissions                                          |
-| `/admin/content`   | Page content editor — edit hero text on public pages without code |
+| Route                | Description                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| `/admin`             | Analytics dashboard — KPI cards, page views chart, traffic sources, top pages, campaign UTMs |
+| `/admin/mfa`         | MFA setup                                                                                    |
+| `/admin/blog`        | Blog CMS                                                                                     |
+| `/admin/changelog`   | Changelog manager                                                                            |
+| `/admin/contacts`    | Contact form submissions                                                                     |
+| `/admin/content`     | Page content editor — edit hero text on public pages without code                            |
+| `/admin/experiments` | A/B testing management — create experiments, view variant stats, toggle status               |
 
 ---
 
@@ -129,9 +130,11 @@ client/src/lib/constants.ts          BUSINESS_TYPES, BRAND colors, URLs, SIGNUP_
 client/src/lib/site-content-defaults.ts  Default text for editable page copy
 client/src/hooks/useSiteContent.ts   Hook for consuming editable content on public pages
 client/src/App.tsx                   Route definitions (Wouter)
-server/routers.ts                    tRPC procedures (contact, blog, changelog, analytics)
+server/routers.ts                    tRPC root router (mounts all sub-routers)
+server/routers/analytics.router.ts   Analytics + A/B testing tRPC procedures
 server/routers/sitecontent.router.ts Public getByPage procedure for page content
-server/db.ts                         All database operations
+server/db/                           Database operations (split by domain)
+server/db/analytics.ts               Page view recording + aggregate query functions
 drizzle/schema.ts                    Database schema (includes siteContent table)
 render.yaml                          Render hosting config
 docs/brand-guide.md                  Comprehensive brand system (editable on GitHub)

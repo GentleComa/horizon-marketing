@@ -67,13 +67,18 @@ Email/password → bcrypt hash → JWT session cookie (`app_session_id`) → tRP
 
 ### Database
 
-Neon PostgreSQL via `@neondatabase/serverless` driver. Schema in `drizzle/schema.ts`. Key tables: users, blogPosts, contactFormSubmissions, pdfDownloads, pageViews, experiments/variants/assignments (A/B testing), siteContent (CMS), newsletterSubscribers, changelogEntries. All DB operations in `server/db.ts`. Boolean fields use native `boolean` type (not int 0/1).
+Neon PostgreSQL via `@neondatabase/serverless` driver. Schema in `drizzle/schema.ts`. Key tables: users, blogPosts, contactFormSubmissions, pdfDownloads, pageViews (UTM fields: utmSource/Medium/Campaign/Content/Term), experiments/variants/assignments (A/B testing), siteContent (CMS), newsletterSubscribers, changelogEntries. DB operations split across `server/db/` modules (analytics.ts, auth.ts, blog.ts, experiments.ts, tokens.ts). Boolean fields use native `boolean` type (not int 0/1).
 
-All DB functions in `server/db.ts` must wrap queries in try/catch and throw a sanitized error — never let raw Neon/Postgres error messages propagate to the client (they expose full SQL and query params). tRPC has no global errorFormatter, so unhandled errors leak verbatim.
+All DB functions in `server/db/` must wrap queries in try/catch and throw a sanitized error — never let raw Neon/Postgres error messages propagate to the client (they expose full SQL and query params). tRPC has no global errorFormatter, so unhandled errors leak verbatim.
 
 ### Admin Dashboard
 
-Stripped to essentials: blog CMS, changelog manager, MFA setup, and contact submissions viewer. Routes: `/admin`, `/admin/mfa`, `/admin/blog`, `/admin/changelog`, `/admin/contacts`. Analytics dashboard and A/B testing UI are placeholder — tracked in [#10](https://github.com/GentleComa/StartupAnthology.com/issues/10) and [#11](https://github.com/GentleComa/StartupAnthology.com/issues/11).
+Routes: `/admin`, `/admin/mfa`, `/admin/blog`, `/admin/changelog`, `/admin/contacts`, `/admin/content`, `/admin/experiments`.
+
+- `/admin` — analytics dashboard with 7d/30d/90d date-range toggle; 5 KPI cards (page views, unique visitors, avg time, leads, PDF downloads); area chart; traffic sources; top pages; UTM campaign performance table
+- `/admin/experiments` — A/B testing CRUD: create experiments, view variant visitor/conversion stats, toggle status (draft/running/paused/completed), delete
+
+Page view tracking: `usePageTracking()` hook (in `client/src/hooks/usePageTracking.ts`) fires on every route change via `trpc.analytics.trackPageView`. UTM params captured from `window.location.search`. Time-on-page sent on route change via tRPC and on tab close via `sendBeacon` → `POST /api/analytics/time-on-page`.
 
 ### Testing
 
