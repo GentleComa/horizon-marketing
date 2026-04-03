@@ -216,3 +216,143 @@ export async function getAllPageViews() {
     return [];
   }
 }
+
+/**
+ * Aggregate KPI stats for a given time window.
+ */
+export async function getPageViewStats(since: Date) {
+  const db = await getDb();
+  if (!db) return { totalViews: 0, uniqueVisitors: 0, avgTimeOnPage: 0 };
+  try {
+    const { pageViews } = await import("../../drizzle/schema");
+    const { sql, gte } = await import("drizzle-orm");
+    const result = await db
+      .select({
+        totalViews: sql<number>`count(*)::int`,
+        uniqueVisitors: sql<number>`count(distinct "sessionId")::int`,
+        avgTimeOnPage: sql<number>`coalesce(avg("timeOnPage")::int, 0)`,
+      })
+      .from(pageViews)
+      .where(gte(pageViews.viewedAt, since));
+    return result[0] ?? { totalViews: 0, uniqueVisitors: 0, avgTimeOnPage: 0 };
+  } catch (error) {
+    logger.error({ err: error }, "[Database] Failed to get page view stats");
+    return { totalViews: 0, uniqueVisitors: 0, avgTimeOnPage: 0 };
+  }
+}
+
+/**
+ * Daily page view counts for a given time window (for time-series chart).
+ */
+export async function getPageViewsTimeSeries(since: Date) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { pageViews } = await import("../../drizzle/schema");
+    const { sql, gte } = await import("drizzle-orm");
+    return await db
+      .select({
+        date: sql<string>`DATE("viewedAt")::text`,
+        views: sql<number>`count(*)::int`,
+      })
+      .from(pageViews)
+      .where(gte(pageViews.viewedAt, since))
+      .groupBy(sql`DATE("viewedAt")`)
+      .orderBy(sql`DATE("viewedAt") ASC`);
+  } catch (error) {
+    logger.error(
+      { err: error },
+      "[Database] Failed to get page views time series"
+    );
+    return [];
+  }
+}
+
+/**
+ * Top pages by view count for a given time window.
+ */
+export async function getTopPages(since: Date, limit = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { pageViews } = await import("../../drizzle/schema");
+    const { sql, gte } = await import("drizzle-orm");
+    return await db
+      .select({
+        path: pageViews.path,
+        views: sql<number>`count(*)::int`,
+        uniqueVisitors: sql<number>`count(distinct "sessionId")::int`,
+        avgTimeOnPage: sql<number>`coalesce(avg("timeOnPage")::int, 0)`,
+      })
+      .from(pageViews)
+      .where(gte(pageViews.viewedAt, since))
+      .groupBy(pageViews.path)
+      .orderBy(sql`count(*) DESC`)
+      .limit(limit);
+  } catch (error) {
+    logger.error({ err: error }, "[Database] Failed to get top pages");
+    return [];
+  }
+}
+
+/**
+ * Traffic sources by view count. Uses utmSource if present, otherwise
+ * extracts the referrer domain; falls back to "Direct".
+ */
+export async function getTrafficSources(since: Date, limit = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { pageViews } = await import("../../drizzle/schema");
+    const { sql, gte } = await import("drizzle-orm");
+    const rows = await db.execute(sql`
+      SELECT
+        COALESCE(
+          NULLIF("utmSource", ''),
+          CASE
+            WHEN referrer IS NULL OR referrer = '' THEN 'Direct'
+            ELSE regexp_replace(referrer, '^https?://([^/?#]+).*', '\1')
+          END
+        ) AS source,
+        count(*)::int AS views
+      FROM ${pageViews}
+      WHERE "viewedAt" >= ${since}
+      GROUP BY source
+      ORDER BY views DESC
+      LIMIT ${limit}
+    `);
+    return rows.rows as Array<{ source: string; views: number }>;
+  } catch (error) {
+    logger.error({ err: error }, "[Database] Failed to get traffic sources");
+    return [];
+  }
+}
+
+/**
+ * Campaign performance (rows where utmCampaign is set).
+ */
+export async function getCampaignStats(since: Date, limit = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const { pageViews } = await import("../../drizzle/schema");
+    const { sql, gte, and, isNotNull } = await import("drizzle-orm");
+    return await db
+      .select({
+        campaign: pageViews.utmCampaign,
+        source: pageViews.utmSource,
+        medium: pageViews.utmMedium,
+        visits: sql<number>`count(*)::int`,
+      })
+      .from(pageViews)
+      .where(
+        and(gte(pageViews.viewedAt, since), isNotNull(pageViews.utmCampaign))
+      )
+      .groupBy(pageViews.utmCampaign, pageViews.utmSource, pageViews.utmMedium)
+      .orderBy(sql`count(*) DESC`)
+      .limit(limit);
+  } catch (error) {
+    logger.error({ err: error }, "[Database] Failed to get campaign stats");
+    return [];
+  }
+}

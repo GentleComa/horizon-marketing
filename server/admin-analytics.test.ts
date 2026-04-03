@@ -78,6 +78,31 @@ vi.mock("./db", () => ({
   createExperiment: vi.fn().mockResolvedValue({ id: 2 }),
   toggleExperimentStatus: vi.fn().mockResolvedValue({ success: true }),
   deleteExperiment: vi.fn().mockResolvedValue({ success: true }),
+  getPageViewStats: vi.fn().mockResolvedValue({
+    totalViews: 3,
+    uniqueVisitors: 2,
+    avgTimeOnPage: 32,
+  }),
+  getPageViewsTimeSeries: vi.fn().mockResolvedValue([
+    { date: "2026-01-15", views: 2 },
+    { date: "2026-01-16", views: 1 },
+  ]),
+  getTopPages: vi.fn().mockResolvedValue([
+    { path: "/", views: 2, uniqueVisitors: 2, avgTimeOnPage: 25 },
+    { path: "/features", views: 1, uniqueVisitors: 1, avgTimeOnPage: 45 },
+  ]),
+  getTrafficSources: vi.fn().mockResolvedValue([
+    { source: "Direct", views: 2 },
+    { source: "google.com", views: 1 },
+  ]),
+  getCampaignStats: vi.fn().mockResolvedValue([
+    {
+      campaign: "spring-launch",
+      source: "linkedin",
+      medium: "social",
+      visits: 1,
+    },
+  ]),
 }));
 
 import {
@@ -88,6 +113,11 @@ import {
   createExperiment,
   toggleExperimentStatus,
   deleteExperiment,
+  getPageViewStats,
+  getPageViewsTimeSeries,
+  getTopPages,
+  getTrafficSources,
+  getCampaignStats,
 } from "./db";
 
 describe("Analytics Data Retrieval", () => {
@@ -210,5 +240,55 @@ describe("Statistical Significance Calculation", () => {
     const result = calculateZScore(500, 50, 500, 50);
     expect(result.zScore).toBeCloseTo(0, 1);
     expect(result.significant).toBe(false);
+  });
+});
+
+describe("Aggregate Analytics Functions", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("should return page view stats with totalViews, uniqueVisitors, avgTimeOnPage", async () => {
+    const since = new Date("2026-01-01");
+    const stats = await getPageViewStats(since);
+    expect(stats).toHaveProperty("totalViews", 3);
+    expect(stats).toHaveProperty("uniqueVisitors", 2);
+    expect(stats).toHaveProperty("avgTimeOnPage", 32);
+    expect(getPageViewStats).toHaveBeenCalledWith(since);
+  });
+
+  it("should return page views time series as date/views pairs", async () => {
+    const since = new Date("2026-01-01");
+    const series = await getPageViewsTimeSeries(since);
+    expect(series).toHaveLength(2);
+    expect(series[0]).toHaveProperty("date", "2026-01-15");
+    expect(series[0]).toHaveProperty("views", 2);
+  });
+
+  it("should return top pages ordered by views desc", async () => {
+    const since = new Date("2026-01-01");
+    const pages = await getTopPages(since);
+    expect(pages).toHaveLength(2);
+    expect(pages[0]).toHaveProperty("path", "/");
+    expect(pages[0]).toHaveProperty("views", 2);
+    expect(pages[0]).toHaveProperty("uniqueVisitors", 2);
+    expect(pages[0]).toHaveProperty("avgTimeOnPage", 25);
+  });
+
+  it("should return traffic sources ordered by views desc", async () => {
+    const since = new Date("2026-01-01");
+    const sources = await getTrafficSources(since);
+    expect(sources).toHaveLength(2);
+    expect(sources[0]).toHaveProperty("source", "Direct");
+    expect(sources[0]).toHaveProperty("views", 2);
+  });
+
+  it("should return campaign stats for rows with utmCampaign set", async () => {
+    const since = new Date("2026-01-01");
+    const campaigns = await getCampaignStats(since);
+    expect(campaigns).toHaveLength(1);
+    expect(campaigns[0]).toHaveProperty("campaign", "spring-launch");
+    expect(campaigns[0]).toHaveProperty("source", "linkedin");
+    expect(campaigns[0]).toHaveProperty("visits", 1);
   });
 });
