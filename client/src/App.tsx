@@ -6,6 +6,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { Loader2 } from "lucide-react";
+import { usePageTracking } from "@/hooks/usePageTracking";
 
 // Lazy load public pages
 const Home = lazy(() => import("./pages/Home"));
@@ -90,6 +91,7 @@ function ScrollToTop() {
 }
 
 function Router() {
+  usePageTracking();
   return (
     <>
       <ScrollToTop />
