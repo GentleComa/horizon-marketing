@@ -125,6 +125,7 @@ export const contactFormSubmissions = pgTable(
       .default(false)
       .notNull(),
     ownerNotified: boolean("ownerNotified").default(false).notNull(),
+    fiestaNotified: boolean("fiestaNotified").default(false).notNull(),
     experimentId: integer("experimentId"),
     variantId: integer("variantId"),
     submittedAt: timestamp("submittedAt").defaultNow().notNull(),

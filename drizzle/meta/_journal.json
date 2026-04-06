@@ -71,6 +71,20 @@
       "when": 1775185818589,
       "tag": "0009_sharp_pretty_boy",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1775201048292,
+      "tag": "0010_strong_ironclad",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1775478452513,
+      "tag": "0011_unusual_zzzax",
+      "breakpoints": true
     }
   ]
 }

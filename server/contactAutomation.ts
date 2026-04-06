@@ -36,6 +36,7 @@ export async function runContactAutomations(
   autoReplyPrepared: boolean;
   slackNotified: boolean;
   calendarCreated: boolean;
+  fiestaNotified: boolean;
   leadScore: number;
   priority: string;
 }> {
@@ -44,6 +45,7 @@ export async function runContactAutomations(
     autoReplyPrepared: false,
     slackNotified: false,
     calendarCreated: false,
+    fiestaNotified: false,
     leadScore: 0,
     priority: "medium" as string,
   };
@@ -286,6 +288,7 @@ export async function runContactAutomations(
     const fiestaWebhookUrl = process.env.FIESTA_WEBHOOK_URL;
     const fiestaWebhookSecret = process.env.FIESTA_WEBHOOK_SECRET;
     if (fiestaWebhookUrl && fiestaWebhookSecret) {
+      results.fiestaNotified = true;
       fetch(fiestaWebhookUrl, {
         method: "POST",
         headers: {
@@ -302,9 +305,31 @@ export async function runContactAutomations(
           leadScore: results.leadScore,
           priority: results.priority,
         }),
-      }).catch(err =>
-        logger.error({ err }, "[Automation] Fiesta CRM webhook failed")
-      );
+      })
+        .then(async res => {
+          if (res.ok) {
+            const db = await getDb();
+            if (db) {
+              await db
+                .update(contactFormSubmissions)
+                .set({ fiestaNotified: true })
+                .where(eq(contactFormSubmissions.id, submission.id));
+            }
+            logger.info(
+              "[Automation] Fiesta CRM webhook: lead created/updated"
+            );
+          } else {
+            logger.warn(
+              { status: res.status },
+              "[Automation] Fiesta CRM webhook returned non-OK status"
+            );
+          }
+        })
+        .catch(err =>
+          logger.error({ err }, "[Automation] Fiesta CRM webhook failed")
+        );
+    } else {
+      logger.info("[Automation] Fiesta CRM webhook: skipped (not configured)");
     }
   } catch (error) {
     logger.error(
