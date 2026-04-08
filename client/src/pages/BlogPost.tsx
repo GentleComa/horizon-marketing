@@ -5,6 +5,7 @@
  */
 import { Link, useParams } from "wouter";
 import { Button } from "@/components/ui/button";
+import SmartImage from "@/components/SmartImage";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
@@ -141,7 +142,7 @@ export default function BlogPost() {
       {/* Featured image hero — only shown when set */}
       {normalizedFeaturedImage && (
         <div className="w-full max-h-[400px] overflow-hidden">
-          <img
+          <SmartImage
             src={normalizedFeaturedImage}
             alt={post.title}
             className="w-full h-full object-cover"

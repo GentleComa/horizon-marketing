@@ -7,6 +7,7 @@ import { useParams, useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { BRAND } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
+import SmartImage from "@/components/SmartImage";
 import { toast } from "sonner";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import { titleToSlug, calculateReadTime } from "@/lib/blogUtils";
@@ -447,7 +448,7 @@ export default function BlogPostEditor() {
           <div className="mb-6">
             {form.featuredImage ? (
               <div className="relative group rounded-lg overflow-hidden border border-border">
-                <img
+                <SmartImage
                   src={form.featuredImage}
                   alt="Featured"
                   className="w-full object-cover"

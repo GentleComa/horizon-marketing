@@ -20,29 +20,44 @@ function extractGoogleDriveFileId(url: URL): string | null {
 }
 
 export function toEmbeddableImageUrl(rawUrl: string): string {
+  return getEmbeddableImageCandidates(rawUrl)[0] ?? rawUrl.trim();
+}
+
+export function getEmbeddableImageCandidates(rawUrl: string): string[] {
   const value = rawUrl.trim();
-  if (!value) return value;
+  if (!value) return [];
 
   let parsed: URL;
   try {
     parsed = new URL(value);
   } catch {
-    return value;
+    return [value];
   }
 
   if (!GOOGLE_DRIVE_HOSTS.has(parsed.hostname)) {
-    return value;
+    return [value];
   }
 
   const fileId = extractGoogleDriveFileId(parsed);
-  if (!fileId) return value;
+  if (!fileId) return [value];
 
   const resourceKey = parsed.searchParams.get("resourcekey");
   const resourceKeySuffix = resourceKey
     ? `&resourcekey=${encodeURIComponent(resourceKey)}`
     : "";
+  const encodedId = encodeURIComponent(fileId);
 
-  return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(fileId)}${resourceKeySuffix}`;
+  return [
+    // Preferred modern endpoint for rendering images directly.
+    `https://lh3.googleusercontent.com/d/${encodedId}=w2000`,
+    // Fallback: Drive thumbnail endpoint.
+    `https://drive.google.com/thumbnail?id=${encodedId}&sz=w2000`,
+    // Fallback:usercontent download endpoint.
+    `https://drive.usercontent.google.com/download?id=${encodedId}&export=view&authuser=0${resourceKeySuffix}`,
+    // Legacy endpoint still works for some files.
+    `https://drive.google.com/uc?export=view&id=${encodedId}${resourceKeySuffix}`,
+    value,
+  ];
 }
 
 export function normalizeImagesInHtml(html: string): string {

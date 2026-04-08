@@ -7,10 +7,10 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import SmartImage from "@/components/SmartImage";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
-import { toEmbeddableImageUrl } from "@/lib/imageUrl";
 import {
   ArrowRight,
   Calendar,
@@ -202,8 +202,8 @@ export default function Blog() {
                   >
                     {post.featuredImage && (
                       <div className="mb-3 rounded-lg overflow-hidden max-h-48">
-                        <img
-                          src={toEmbeddableImageUrl(post.featuredImage)}
+                        <SmartImage
+                          src={post.featuredImage}
                           alt={post.title}
                           className="w-full h-48 object-cover"
                         />

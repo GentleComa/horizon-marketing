@@ -1,5 +1,6 @@
 import DOMPurify from "dompurify";
 import { BRAND } from "@/lib/constants";
+import SmartImage from "@/components/SmartImage";
 import { normalizeImagesInHtml, toEmbeddableImageUrl } from "@/lib/imageUrl";
 import { Calendar, Clock } from "lucide-react";
 
@@ -29,7 +30,7 @@ export default function ContentPreview({
       {/* Featured image */}
       {featuredImage && (
         <div className="mb-8 rounded-lg overflow-hidden max-h-[400px]">
-          <img
+          <SmartImage
             src={toEmbeddableImageUrl(featuredImage)}
             alt={title}
             className="w-full h-full object-cover"
