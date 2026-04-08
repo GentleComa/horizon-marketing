@@ -11,7 +11,7 @@ import SmartImage from "@/components/SmartImage";
 import { toast } from "sonner";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import { titleToSlug, calculateReadTime } from "@/lib/blogUtils";
-import { toEmbeddableImageUrl } from "@/lib/imageUrl";
+import { addImageCacheBuster, toEmbeddableImageUrl } from "@/lib/imageUrl";
 import { useAutosave, loadDraft, clearDraft } from "@/hooks/useAutosave";
 import {
   Popover,
@@ -301,10 +301,29 @@ export default function BlogPostEditor() {
   function commitFeaturedImage() {
     const url = featuredImageInputValue.trim();
     if (url) {
-      setForm(f => ({ ...f, featuredImage: toEmbeddableImageUrl(url) }));
+      const normalized = toEmbeddableImageUrl(url);
+      setForm(f => ({
+        ...f,
+        featuredImage: addImageCacheBuster(normalized),
+      }));
     }
     setShowFeaturedImageInput(false);
     setFeaturedImageInputValue("");
+  }
+
+  function openFeaturedImageEditor() {
+    setFeaturedImageInputValue(form.featuredImage);
+    setShowFeaturedImageInput(true);
+  }
+
+  function refreshFeaturedImage() {
+    setForm(f => {
+      if (!f.featuredImage) return f;
+      return {
+        ...f,
+        featuredImage: addImageCacheBuster(f.featuredImage),
+      };
+    });
   }
 
   // ─── Loading state ────────────────────────────────────────────────────────
@@ -446,24 +465,7 @@ export default function BlogPostEditor() {
 
           {/* Featured image area */}
           <div className="mb-6">
-            {form.featuredImage ? (
-              <div className="relative group rounded-lg overflow-hidden border border-border">
-                <SmartImage
-                  src={form.featuredImage}
-                  alt="Featured"
-                  className="w-full object-cover"
-                  style={{ maxHeight: 200 }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setForm(f => ({ ...f, featuredImage: "" }))}
-                  className="absolute top-2 right-2 h-7 w-7 rounded-full bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors opacity-0 group-hover:opacity-100"
-                  title="Remove featured image"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ) : showFeaturedImageInput ? (
+            {showFeaturedImageInput ? (
               <div className="flex items-center gap-2">
                 <input
                   autoFocus
@@ -501,6 +503,41 @@ export default function BlogPostEditor() {
                 >
                   Cancel
                 </button>
+              </div>
+            ) : form.featuredImage ? (
+              <div className="relative group rounded-lg overflow-hidden border border-border">
+                <SmartImage
+                  src={form.featuredImage}
+                  alt="Featured"
+                  className="w-full object-cover"
+                  style={{ maxHeight: 200 }}
+                />
+                <div className="absolute top-2 right-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button
+                    type="button"
+                    onClick={openFeaturedImageEditor}
+                    className="h-7 px-2 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
+                    title="Change featured image URL"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={refreshFeaturedImage}
+                    className="h-7 w-7 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
+                    title="Refresh image preview"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setForm(f => ({ ...f, featuredImage: "" }))}
+                    className="h-7 w-7 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
+                    title="Remove featured image"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             ) : (
               <button
