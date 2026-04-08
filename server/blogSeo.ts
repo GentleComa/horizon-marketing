@@ -108,6 +108,10 @@ function buildBlogSeoHead(
 export function registerBlogSeoRoute(app: ReturnType<typeof Router>): void {
   (app as any).get("/blog/:slug", async (req: any, res: any, next: any) => {
     try {
+      // In development, let Vite serve and transform index.html.
+      // Serving raw client/index.html here causes a blank page because it bypasses Vite transforms.
+      if (process.env.NODE_ENV !== "production") return next();
+
       const slug = String(req.params.slug ?? "").trim();
       if (!slug) return next();
 

@@ -30,6 +30,11 @@ export function toEmbeddableImageUrl(rawUrl: string): string {
   return getEmbeddableImageCandidates(rawUrl)[0] ?? rawUrl.trim();
 }
 
+export function toEmbeddableFeaturedImageUrl(rawUrl: string): string {
+  const position = getFeaturedImagePosition(rawUrl);
+  return setFeaturedImagePosition(toEmbeddableImageUrl(rawUrl), position);
+}
+
 export function getFeaturedImagePosition(rawUrl: string): {
   x: number;
   y: number;

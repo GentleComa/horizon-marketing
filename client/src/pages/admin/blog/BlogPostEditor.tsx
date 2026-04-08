@@ -15,7 +15,7 @@ import {
   addImageCacheBuster,
   getFeaturedImagePosition,
   setFeaturedImagePosition,
-  toEmbeddableImageUrl,
+  toEmbeddableFeaturedImageUrl,
 } from "@/lib/imageUrl";
 import { useAutosave, loadDraft, clearDraft } from "@/hooks/useAutosave";
 import {
@@ -272,8 +272,7 @@ export default function BlogPostEditor() {
   }
 
   function normalizeFeaturedImage(rawUrl: string): string {
-    const position = getFeaturedImagePosition(rawUrl);
-    return setFeaturedImagePosition(toEmbeddableImageUrl(rawUrl), position);
+    return toEmbeddableFeaturedImageUrl(rawUrl);
   }
 
   // ─── Save logic ───────────────────────────────────────────────────────────
@@ -532,12 +531,11 @@ export default function BlogPostEditor() {
               </div>
             ) : form.featuredImage ? (
               <div className="space-y-3">
-                <div className="relative group rounded-lg overflow-hidden border border-border">
+                <div className="relative group rounded-lg overflow-hidden border border-border aspect-[19/5]">
                   <SmartImage
                     src={form.featuredImage}
                     alt="Featured"
-                    className="w-full object-cover"
-                    style={{ maxHeight: 200 }}
+                    className="w-full h-full object-cover"
                   />
                   <div className="absolute top-2 right-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button

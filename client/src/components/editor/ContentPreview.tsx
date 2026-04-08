@@ -1,7 +1,10 @@
 import DOMPurify from "dompurify";
 import { BRAND } from "@/lib/constants";
 import SmartImage from "@/components/SmartImage";
-import { normalizeImagesInHtml, toEmbeddableImageUrl } from "@/lib/imageUrl";
+import {
+  normalizeImagesInHtml,
+  toEmbeddableFeaturedImageUrl,
+} from "@/lib/imageUrl";
 import { Calendar, Clock } from "lucide-react";
 
 interface ContentPreviewProps {
@@ -31,7 +34,7 @@ export default function ContentPreview({
       {featuredImage && (
         <div className="mb-8 rounded-lg overflow-hidden max-h-[400px]">
           <SmartImage
-            src={toEmbeddableImageUrl(featuredImage)}
+            src={toEmbeddableFeaturedImageUrl(featuredImage)}
             alt={title}
             className="w-full h-full object-cover"
           />

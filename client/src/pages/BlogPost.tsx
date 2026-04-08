@@ -14,7 +14,11 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
 import DOMPurify from "dompurify";
-import { normalizeImagesInHtml, toEmbeddableImageUrl } from "@/lib/imageUrl";
+import {
+  normalizeImagesInHtml,
+  toEmbeddableFeaturedImageUrl,
+  toEmbeddableImageUrl,
+} from "@/lib/imageUrl";
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -74,7 +78,10 @@ export default function BlogPost() {
     );
   }
 
-  const normalizedFeaturedImage = post.featuredImage
+  const displayFeaturedImage = post.featuredImage
+    ? toEmbeddableFeaturedImageUrl(post.featuredImage)
+    : null;
+  const shareFeaturedImage = post.featuredImage
     ? toEmbeddableImageUrl(post.featuredImage)
     : null;
   const sanitizedHtml = DOMPurify.sanitize(
@@ -108,12 +115,12 @@ export default function BlogPost() {
         <meta property="og:site_name" content="Startup Anthology" />
         <meta
           property="og:image"
-          content={normalizedFeaturedImage ?? IMAGES.dashboardShowcase}
+          content={shareFeaturedImage ?? IMAGES.dashboardShowcase}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:image"
-          content={normalizedFeaturedImage ?? IMAGES.dashboardShowcase}
+          content={shareFeaturedImage ?? IMAGES.dashboardShowcase}
         />
         <link rel="canonical" href={`${SITE_URL}/blog/${post.slug}`} />
         <script type="application/ld+json">
@@ -123,7 +130,7 @@ export default function BlogPost() {
             headline: post.metaTitle ?? post.title,
             description: post.metaDescription ?? post.excerpt,
             keywords: post.targetKeyword ?? undefined,
-            image: normalizedFeaturedImage ?? IMAGES.dashboardShowcase,
+            image: shareFeaturedImage ?? IMAGES.dashboardShowcase,
             url: `${SITE_URL}/blog/${post.slug}`,
             datePublished: (post.publishedDate ?? post.createdAt).toISOString(),
             dateModified: post.updatedAt.toISOString(),
@@ -144,10 +151,10 @@ export default function BlogPost() {
       </Helmet>
       <Nav />
       {/* Featured image hero — only shown when set */}
-      {normalizedFeaturedImage && (
-        <div className="w-full max-h-[400px] overflow-hidden">
+      {displayFeaturedImage && (
+        <div className="w-full overflow-hidden aspect-[19/5] max-h-[400px]">
           <SmartImage
-            src={normalizedFeaturedImage}
+            src={displayFeaturedImage}
             alt={post.title}
             className="w-full h-full object-cover"
           />
