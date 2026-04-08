@@ -6,6 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Shield, ShieldAlert, Loader2, ArrowRight } from "lucide-react";
 import { useLocation } from "wouter";
 
+const MFA_GRACE_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const MFA_LOCAL_STORAGE_KEY = "admin_mfa_verified_until";
+
 /**
  * MFA Gate wraps admin dashboard content.
  * If user has MFA enabled, they must verify before accessing admin pages.
@@ -20,22 +23,45 @@ export default function MfaGate({ children }: { children: React.ReactNode }) {
   const mfaStatus = trpc.mfa.status.useQuery();
   const verifySession = trpc.mfa.verifySession.useMutation();
 
-  // Check if MFA was recently verified (within last 30 minutes via session state)
+  // Restore local MFA verified state across reloads.
+  useEffect(() => {
+    const expiresAtRaw = localStorage.getItem(MFA_LOCAL_STORAGE_KEY);
+    if (!expiresAtRaw) return;
+    const expiresAt = Number(expiresAtRaw);
+    if (Number.isFinite(expiresAt) && expiresAt > Date.now()) {
+      setVerified(true);
+    } else {
+      localStorage.removeItem(MFA_LOCAL_STORAGE_KEY);
+    }
+  }, []);
+
+  // Check if MFA was recently verified (within last 1 hour via server state)
   useEffect(() => {
     if (mfaStatus.data?.mfaEnabled && mfaStatus.data?.mfaVerifiedAt) {
       const verifiedAt = new Date(mfaStatus.data.mfaVerifiedAt).getTime();
-      const thirtyMinutesAgo = Date.now() - 30 * 60 * 1000;
-      if (verifiedAt > thirtyMinutesAgo) {
+      const oneHourAgo = Date.now() - MFA_GRACE_WINDOW_MS;
+      if (verifiedAt > oneHourAgo) {
         setVerified(true);
+        localStorage.setItem(
+          MFA_LOCAL_STORAGE_KEY,
+          String(verifiedAt + MFA_GRACE_WINDOW_MS)
+        );
       }
+    } else if (!mfaStatus.data?.mfaEnabled) {
+      localStorage.removeItem(MFA_LOCAL_STORAGE_KEY);
     }
   }, [mfaStatus.data]);
 
   const handleVerify = async () => {
     setError(null);
     try {
-      await verifySession.mutateAsync({ code });
+      const result = await verifySession.mutateAsync({ code });
       setVerified(true);
+      const verifiedAt = new Date(result.verifiedAt).getTime();
+      localStorage.setItem(
+        MFA_LOCAL_STORAGE_KEY,
+        String(verifiedAt + MFA_GRACE_WINDOW_MS)
+      );
       setCode("");
     } catch (err: any) {
       setError(err.message || "Verification failed");
@@ -131,7 +157,7 @@ export default function MfaGate({ children }: { children: React.ReactNode }) {
           </div>
 
           <p className="text-xs text-center text-muted-foreground">
-            Verification is valid for 30 minutes.
+            Verification is valid for 1 hour.
           </p>
         </Card>
       </div>

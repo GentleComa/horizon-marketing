@@ -92,6 +92,9 @@ export default function BlogPost() {
           name="description"
           content={post.metaDescription ?? post.excerpt}
         />
+        {post.targetKeyword && (
+          <meta name="keywords" content={post.targetKeyword} />
+        )}
         <meta property="og:title" content={post.metaTitle ?? post.title} />
         <meta
           property="og:description"
@@ -119,6 +122,7 @@ export default function BlogPost() {
             "@type": "BlogPosting",
             headline: post.metaTitle ?? post.title,
             description: post.metaDescription ?? post.excerpt,
+            keywords: post.targetKeyword ?? undefined,
             image: normalizedFeaturedImage ?? IMAGES.dashboardShowcase,
             url: `${SITE_URL}/blog/${post.slug}`,
             datePublished: (post.publishedDate ?? post.createdAt).toISOString(),

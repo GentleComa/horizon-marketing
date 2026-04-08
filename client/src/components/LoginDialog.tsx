@@ -131,6 +131,8 @@ export function LoginDialog({
                   <input
                     id="login-name"
                     type="text"
+                    name="name"
+                    autoComplete="name"
                     placeholder="Name (optional)"
                     value={name}
                     onChange={e => setName(e.target.value)}
@@ -149,6 +151,10 @@ export function LoginDialog({
                 <input
                   id="login-email"
                   type="email"
+                  name="email"
+                  autoComplete={mode === "login" ? "username" : "email"}
+                  autoCapitalize="none"
+                  autoCorrect="off"
                   placeholder="Email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
@@ -168,6 +174,10 @@ export function LoginDialog({
                   <input
                     id="login-password"
                     type="password"
+                    name="password"
+                    autoComplete={
+                      mode === "register" ? "new-password" : "current-password"
+                    }
                     placeholder="Password"
                     value={password}
                     onChange={e => setPassword(e.target.value)}

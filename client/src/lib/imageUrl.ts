@@ -4,6 +4,13 @@ const GOOGLE_DRIVE_HOSTS = new Set([
   "www.drive.google.com",
   "www.docs.google.com",
 ]);
+const FEATURED_IMAGE_POSITION_KEY = "sa-pos";
+const DEFAULT_POSITION = { x: 50, y: 50 };
+
+function clampPercent(value: number): number {
+  if (!Number.isFinite(value)) return 50;
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
 
 function extractGoogleDriveFileId(url: URL): string | null {
   const parts = url.pathname.split("/").filter(Boolean);
@@ -23,6 +30,72 @@ export function toEmbeddableImageUrl(rawUrl: string): string {
   return getEmbeddableImageCandidates(rawUrl)[0] ?? rawUrl.trim();
 }
 
+export function getFeaturedImagePosition(rawUrl: string): {
+  x: number;
+  y: number;
+} {
+  const value = rawUrl.trim();
+  if (!value) return { ...DEFAULT_POSITION };
+
+  try {
+    const parsed = new URL(value);
+    const hash = parsed.hash.startsWith("#")
+      ? parsed.hash.slice(1)
+      : parsed.hash;
+    const params = new URLSearchParams(hash);
+    const encoded = params.get(FEATURED_IMAGE_POSITION_KEY);
+    if (!encoded) return { ...DEFAULT_POSITION };
+    const [xRaw, yRaw] = encoded.split(",");
+    const x = Number(xRaw);
+    const y = Number(yRaw);
+    return { x: clampPercent(x), y: clampPercent(y) };
+  } catch {
+    return { ...DEFAULT_POSITION };
+  }
+}
+
+export function setFeaturedImagePosition(
+  rawUrl: string,
+  position: { x: number; y: number }
+): string {
+  const value = rawUrl.trim();
+  if (!value) return value;
+
+  try {
+    const parsed = new URL(value);
+    const hash = parsed.hash.startsWith("#")
+      ? parsed.hash.slice(1)
+      : parsed.hash;
+    const params = new URLSearchParams(hash);
+    params.set(
+      FEATURED_IMAGE_POSITION_KEY,
+      `${clampPercent(position.x)},${clampPercent(position.y)}`
+    );
+    parsed.hash = params.toString();
+    return parsed.toString();
+  } catch {
+    return value;
+  }
+}
+
+export function stripFeaturedImagePosition(rawUrl: string): string {
+  const value = rawUrl.trim();
+  if (!value) return value;
+
+  try {
+    const parsed = new URL(value);
+    const hash = parsed.hash.startsWith("#")
+      ? parsed.hash.slice(1)
+      : parsed.hash;
+    const params = new URLSearchParams(hash);
+    params.delete(FEATURED_IMAGE_POSITION_KEY);
+    parsed.hash = params.toString();
+    return parsed.toString();
+  } catch {
+    return value;
+  }
+}
+
 export function addImageCacheBuster(rawUrl: string): string {
   const value = rawUrl.trim();
   if (!value) return value;
@@ -37,7 +110,7 @@ export function addImageCacheBuster(rawUrl: string): string {
 }
 
 export function getEmbeddableImageCandidates(rawUrl: string): string[] {
-  const value = rawUrl.trim();
+  const value = stripFeaturedImagePosition(rawUrl).trim();
   if (!value) return [];
 
   let parsed: URL;

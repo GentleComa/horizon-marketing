@@ -11,7 +11,12 @@ import SmartImage from "@/components/SmartImage";
 import { toast } from "sonner";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import { titleToSlug, calculateReadTime } from "@/lib/blogUtils";
-import { addImageCacheBuster, toEmbeddableImageUrl } from "@/lib/imageUrl";
+import {
+  addImageCacheBuster,
+  getFeaturedImagePosition,
+  setFeaturedImagePosition,
+  toEmbeddableImageUrl,
+} from "@/lib/imageUrl";
 import { useAutosave, loadDraft, clearDraft } from "@/hooks/useAutosave";
 import {
   Popover,
@@ -165,7 +170,7 @@ export default function BlogPostEditor() {
         content: post.content ?? "",
         readTime: post.readTime ?? "",
         featuredImage: post.featuredImage
-          ? toEmbeddableImageUrl(post.featuredImage)
+          ? normalizeFeaturedImage(post.featuredImage)
           : "",
         metaTitle: post.metaTitle ?? "",
         metaDescription: post.metaDescription ?? "",
@@ -266,12 +271,17 @@ export default function BlogPostEditor() {
     setForm(f => ({ ...f, slug: titleToSlug(f.title) }));
   }
 
+  function normalizeFeaturedImage(rawUrl: string): string {
+    const position = getFeaturedImagePosition(rawUrl);
+    return setFeaturedImagePosition(toEmbeddableImageUrl(rawUrl), position);
+  }
+
   // ─── Save logic ───────────────────────────────────────────────────────────
 
   function handleSave(overrideStatus?: PostForm["status"]) {
     const status = overrideStatus ?? form.status;
     const normalizedFeaturedImage = form.featuredImage
-      ? toEmbeddableImageUrl(form.featuredImage)
+      ? normalizeFeaturedImage(form.featuredImage)
       : undefined;
     const payload = {
       slug: form.slug,
@@ -301,7 +311,7 @@ export default function BlogPostEditor() {
   function commitFeaturedImage() {
     const url = featuredImageInputValue.trim();
     if (url) {
-      const normalized = toEmbeddableImageUrl(url);
+      const normalized = normalizeFeaturedImage(url);
       setForm(f => ({
         ...f,
         featuredImage: addImageCacheBuster(normalized),
@@ -322,6 +332,22 @@ export default function BlogPostEditor() {
       return {
         ...f,
         featuredImage: addImageCacheBuster(f.featuredImage),
+      };
+    });
+  }
+
+  function updateFeaturedImagePosition(
+    patch: Partial<{ x: number; y: number }>
+  ) {
+    setForm(f => {
+      if (!f.featuredImage) return f;
+      const current = getFeaturedImagePosition(f.featuredImage);
+      return {
+        ...f,
+        featuredImage: setFeaturedImagePosition(f.featuredImage, {
+          x: patch.x ?? current.x,
+          y: patch.y ?? current.y,
+        }),
       };
     });
   }
@@ -505,38 +531,89 @@ export default function BlogPostEditor() {
                 </button>
               </div>
             ) : form.featuredImage ? (
-              <div className="relative group rounded-lg overflow-hidden border border-border">
-                <SmartImage
-                  src={form.featuredImage}
-                  alt="Featured"
-                  className="w-full object-cover"
-                  style={{ maxHeight: 200 }}
-                />
-                <div className="absolute top-2 right-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button
-                    type="button"
-                    onClick={openFeaturedImageEditor}
-                    className="h-7 px-2 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
-                    title="Change featured image URL"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={refreshFeaturedImage}
-                    className="h-7 w-7 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
-                    title="Refresh image preview"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setForm(f => ({ ...f, featuredImage: "" }))}
-                    className="h-7 w-7 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
-                    title="Remove featured image"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
+              <div className="space-y-3">
+                <div className="relative group rounded-lg overflow-hidden border border-border">
+                  <SmartImage
+                    src={form.featuredImage}
+                    alt="Featured"
+                    className="w-full object-cover"
+                    style={{ maxHeight: 200 }}
+                  />
+                  <div className="absolute top-2 right-2 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button
+                      type="button"
+                      onClick={openFeaturedImageEditor}
+                      className="h-7 px-2 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
+                      title="Change featured image URL"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={refreshFeaturedImage}
+                      className="h-7 w-7 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
+                      title="Refresh image preview"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm(f => ({ ...f, featuredImage: "" }))
+                      }
+                      className="h-7 w-7 rounded bg-black/60 hover:bg-black/80 flex items-center justify-center text-white transition-colors"
+                      title="Remove featured image"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border p-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                      Frame Position
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateFeaturedImagePosition({ x: 50, y: 50 })
+                      }
+                      className="text-xs text-muted-foreground hover:text-foreground"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                  <label className="block text-xs text-muted-foreground">
+                    Horizontal
+                  </label>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={getFeaturedImagePosition(form.featuredImage).x}
+                    onChange={e =>
+                      updateFeaturedImagePosition({
+                        x: Number(e.target.value),
+                      })
+                    }
+                    className="w-full"
+                  />
+                  <label className="block text-xs text-muted-foreground">
+                    Vertical
+                  </label>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={getFeaturedImagePosition(form.featuredImage).y}
+                    onChange={e =>
+                      updateFeaturedImagePosition({
+                        y: Number(e.target.value),
+                      })
+                    }
+                    className="w-full"
+                  />
                 </div>
               </div>
             ) : (

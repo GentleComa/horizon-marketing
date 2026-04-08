@@ -78,7 +78,7 @@ export function buildRssXml(
     <description>Financial modeling tips, business planning guides, and growth strategy for small business owners and operators.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
-    <atom:link href="${SITE_URL}/api/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>${SITE_URL}/favicon-32x32.png</url>
       <title>Startup Anthology Blog</title>
@@ -90,7 +90,7 @@ ${items}
 }
 
 export function registerRssRoute(app: ReturnType<typeof Router>): void {
-  (app as any).get("/api/feed.xml", async (req: any, res: any) => {
+  const handler = async (req: any, res: any) => {
     try {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
@@ -152,5 +152,8 @@ export function registerRssRoute(app: ReturnType<typeof Router>): void {
         .set("Content-Type", "text/plain")
         .send("RSS feed temporarily unavailable.");
     }
-  });
+  };
+
+  // Keep legacy API path and add canonical crawler-friendly path.
+  (app as any).get(["/feed.xml", "/api/feed.xml"], handler);
 }

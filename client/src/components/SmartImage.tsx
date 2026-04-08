@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ImgHTMLAttributes } from "react";
-import { getEmbeddableImageCandidates } from "@/lib/imageUrl";
+import {
+  getEmbeddableImageCandidates,
+  getFeaturedImagePosition,
+} from "@/lib/imageUrl";
 
 type SmartImageProps = Omit<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -11,6 +14,10 @@ type SmartImageProps = Omit<
 
 export default function SmartImage({ src, ...props }: SmartImageProps) {
   const candidates = useMemo(() => getEmbeddableImageCandidates(src), [src]);
+  const featuredImagePosition = useMemo(
+    () => getFeaturedImagePosition(src),
+    [src]
+  );
   const [candidateIndex, setCandidateIndex] = useState(0);
 
   useEffect(() => {
@@ -24,6 +31,10 @@ export default function SmartImage({ src, ...props }: SmartImageProps) {
     <img
       {...props}
       src={currentSrc}
+      style={{
+        ...(props.style ?? {}),
+        objectPosition: `${featuredImagePosition.x}% ${featuredImagePosition.y}%`,
+      }}
       referrerPolicy={props.referrerPolicy ?? "no-referrer"}
       onError={() => {
         if (hasNextCandidate) {

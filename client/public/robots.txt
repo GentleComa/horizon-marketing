@@ -21,4 +21,4 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
-Sitemap: https://startupanthology.com/api/sitemap.xml
+Sitemap: https://startupanthology.com/sitemap.xml

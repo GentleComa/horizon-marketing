@@ -6,8 +6,6 @@ import { blogPosts } from "../drizzle/schema";
 import { logger } from "./_core/logger";
 import { SITE_URL } from "../shared/const";
 
-const TODAY = "2026-03-23";
-
 const STATIC_PAGES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/features", priority: "0.9", changefreq: "weekly" },
@@ -50,10 +48,11 @@ function computeSitemapEtag(posts: Array<{ updatedAt: Date }>): string {
 function buildSitemapXml(
   posts: Array<{ slug: string; updatedAt: Date }>
 ): string {
+  const today = toW3CDate(new Date());
   const staticEntries = STATIC_PAGES.map(
     page => `  <url>
     <loc>${SITE_URL}${page.path}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`
@@ -78,7 +77,7 @@ ${blogEntries}
 }
 
 export function registerSitemapRoute(app: ReturnType<typeof Router>): void {
-  (app as any).get("/api/sitemap.xml", async (req: any, res: any) => {
+  const handler = async (req: any, res: any) => {
     try {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
@@ -132,5 +131,8 @@ export function registerSitemapRoute(app: ReturnType<typeof Router>): void {
         .set("Content-Type", "text/plain")
         .send("Sitemap temporarily unavailable.");
     }
-  });
+  };
+
+  // Keep legacy API path and add canonical crawler-friendly path.
+  (app as any).get(["/sitemap.xml", "/api/sitemap.xml"], handler);
 }

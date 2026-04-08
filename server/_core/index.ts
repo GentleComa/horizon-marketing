@@ -9,6 +9,7 @@ import { registerRssRoute } from "../rss";
 import { registerLinksRoute } from "../links";
 import { registerSitemapRoute } from "../sitemap";
 import { registerCrmRoutes } from "../crmRoutes";
+import { registerBlogSeoRoute } from "../blogSeo";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -130,6 +131,9 @@ async function startServer() {
 
   // Short link redirects — must come before static file serving
   registerLinksRoute(app);
+
+  // Blog page HTML with server-rendered SEO tags for crawlers
+  registerBlogSeoRoute(app as any);
 
   // RSS feed
   registerRssRoute(app as any);

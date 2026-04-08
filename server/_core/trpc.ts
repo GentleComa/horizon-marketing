@@ -69,7 +69,7 @@ const requireUser = t.middleware(async opts => {
 
 export const protectedProcedure = t.procedure.use(requireUser);
 
-const MFA_GRACE_WINDOW_MS = 30 * 60 * 1000; // 30 minutes
+const MFA_GRACE_WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 export const adminProcedure = t.procedure.use(
   t.middleware(async opts => {
