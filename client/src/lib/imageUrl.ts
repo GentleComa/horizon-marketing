@@ -35,6 +35,12 @@ export function toEmbeddableFeaturedImageUrl(rawUrl: string): string {
   return setFeaturedImagePosition(toEmbeddableImageUrl(rawUrl), position);
 }
 
+export function normalizeFeaturedImageForSave(rawUrl: string): string | null {
+  const value = rawUrl.trim();
+  if (!value) return null;
+  return toEmbeddableFeaturedImageUrl(value);
+}
+
 export function getFeaturedImagePosition(rawUrl: string): {
   x: number;
   y: number;

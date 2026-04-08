@@ -14,6 +14,7 @@ import { titleToSlug, calculateReadTime } from "@/lib/blogUtils";
 import {
   addImageCacheBuster,
   getFeaturedImagePosition,
+  normalizeFeaturedImageForSave,
   setFeaturedImagePosition,
   toEmbeddableFeaturedImageUrl,
 } from "@/lib/imageUrl";
@@ -279,9 +280,9 @@ export default function BlogPostEditor() {
 
   function handleSave(overrideStatus?: PostForm["status"]) {
     const status = overrideStatus ?? form.status;
-    const normalizedFeaturedImage = form.featuredImage
-      ? normalizeFeaturedImage(form.featuredImage)
-      : undefined;
+    const normalizedFeaturedImage = normalizeFeaturedImageForSave(
+      form.featuredImage
+    );
     const payload = {
       slug: form.slug,
       title: form.title,
