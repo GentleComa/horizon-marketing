@@ -13,6 +13,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { trpc } from "@/lib/trpc";
 import DOMPurify from "dompurify";
+import { normalizeImagesInHtml, toEmbeddableImageUrl } from "@/lib/imageUrl";
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -72,6 +73,16 @@ export default function BlogPost() {
     );
   }
 
+  const normalizedFeaturedImage = post.featuredImage
+    ? toEmbeddableImageUrl(post.featuredImage)
+    : null;
+  const sanitizedHtml = DOMPurify.sanitize(
+    normalizeImagesInHtml(post.content),
+    {
+      USE_PROFILES: { html: true },
+    }
+  ).replace(/<p>---<\/p>/g, "<hr>");
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -93,12 +104,12 @@ export default function BlogPost() {
         <meta property="og:site_name" content="Startup Anthology" />
         <meta
           property="og:image"
-          content={post.featuredImage ?? IMAGES.dashboardShowcase}
+          content={normalizedFeaturedImage ?? IMAGES.dashboardShowcase}
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:image"
-          content={post.featuredImage ?? IMAGES.dashboardShowcase}
+          content={normalizedFeaturedImage ?? IMAGES.dashboardShowcase}
         />
         <link rel="canonical" href={`${SITE_URL}/blog/${post.slug}`} />
         <script type="application/ld+json">
@@ -107,7 +118,7 @@ export default function BlogPost() {
             "@type": "BlogPosting",
             headline: post.metaTitle ?? post.title,
             description: post.metaDescription ?? post.excerpt,
-            image: post.featuredImage ?? IMAGES.dashboardShowcase,
+            image: normalizedFeaturedImage ?? IMAGES.dashboardShowcase,
             url: `${SITE_URL}/blog/${post.slug}`,
             datePublished: (post.publishedDate ?? post.createdAt).toISOString(),
             dateModified: post.updatedAt.toISOString(),
@@ -128,10 +139,10 @@ export default function BlogPost() {
       </Helmet>
       <Nav />
       {/* Featured image hero — only shown when set */}
-      {post.featuredImage && (
+      {normalizedFeaturedImage && (
         <div className="w-full max-h-[400px] overflow-hidden">
           <img
-            src={post.featuredImage}
+            src={normalizedFeaturedImage}
             alt={post.title}
             className="w-full h-full object-cover"
           />
@@ -200,9 +211,7 @@ export default function BlogPost() {
                 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                 prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5"
               dangerouslySetInnerHTML={{
-                __html: DOMPurify.sanitize(post.content, {
-                  USE_PROFILES: { html: true },
-                }).replace(/<p>---<\/p>/g, "<hr>"),
+                __html: sanitizedHtml,
               }}
             />
           </div>

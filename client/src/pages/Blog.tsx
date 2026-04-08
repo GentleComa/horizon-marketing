@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BRAND, IMAGES, SIGNUP_URL } from "@/lib/constants";
+import { toEmbeddableImageUrl } from "@/lib/imageUrl";
 import {
   ArrowRight,
   Calendar,
@@ -202,7 +203,7 @@ export default function Blog() {
                     {post.featuredImage && (
                       <div className="mb-3 rounded-lg overflow-hidden max-h-48">
                         <img
-                          src={post.featuredImage}
+                          src={toEmbeddableImageUrl(post.featuredImage)}
                           alt={post.title}
                           className="w-full h-48 object-cover"
                         />

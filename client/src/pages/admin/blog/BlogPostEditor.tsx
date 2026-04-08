@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import { titleToSlug, calculateReadTime } from "@/lib/blogUtils";
+import { toEmbeddableImageUrl } from "@/lib/imageUrl";
 import { useAutosave, loadDraft, clearDraft } from "@/hooks/useAutosave";
 import {
   Popover,
@@ -162,7 +163,9 @@ export default function BlogPostEditor() {
         author: post.author ?? "Startup Anthology",
         content: post.content ?? "",
         readTime: post.readTime ?? "",
-        featuredImage: post.featuredImage ?? "",
+        featuredImage: post.featuredImage
+          ? toEmbeddableImageUrl(post.featuredImage)
+          : "",
         metaTitle: post.metaTitle ?? "",
         metaDescription: post.metaDescription ?? "",
         targetKeyword:
@@ -266,6 +269,9 @@ export default function BlogPostEditor() {
 
   function handleSave(overrideStatus?: PostForm["status"]) {
     const status = overrideStatus ?? form.status;
+    const normalizedFeaturedImage = form.featuredImage
+      ? toEmbeddableImageUrl(form.featuredImage)
+      : undefined;
     const payload = {
       slug: form.slug,
       title: form.title,
@@ -274,7 +280,7 @@ export default function BlogPostEditor() {
       category: form.category,
       author: form.author,
       content: form.content,
-      featuredImage: form.featuredImage || undefined,
+      featuredImage: normalizedFeaturedImage,
       metaTitle: form.metaTitle || undefined,
       metaDescription: form.metaDescription || undefined,
       targetKeyword: form.targetKeyword || undefined,
@@ -294,7 +300,7 @@ export default function BlogPostEditor() {
   function commitFeaturedImage() {
     const url = featuredImageInputValue.trim();
     if (url) {
-      setForm(f => ({ ...f, featuredImage: url }));
+      setForm(f => ({ ...f, featuredImage: toEmbeddableImageUrl(url) }));
     }
     setShowFeaturedImageInput(false);
     setFeaturedImageInputValue("");

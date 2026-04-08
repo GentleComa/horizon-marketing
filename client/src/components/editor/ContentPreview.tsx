@@ -1,5 +1,6 @@
 import DOMPurify from "dompurify";
 import { BRAND } from "@/lib/constants";
+import { normalizeImagesInHtml, toEmbeddableImageUrl } from "@/lib/imageUrl";
 import { Calendar, Clock } from "lucide-react";
 
 interface ContentPreviewProps {
@@ -29,7 +30,7 @@ export default function ContentPreview({
       {featuredImage && (
         <div className="mb-8 rounded-lg overflow-hidden max-h-[400px]">
           <img
-            src={featuredImage}
+            src={toEmbeddableImageUrl(featuredImage)}
             alt={title}
             className="w-full h-full object-cover"
           />
@@ -89,7 +90,7 @@ export default function ContentPreview({
           prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
           prose-p:text-base prose-p:leading-relaxed prose-p:text-foreground prose-p:mb-5"
         dangerouslySetInnerHTML={{
-          __html: DOMPurify.sanitize(content || "", {
+          __html: DOMPurify.sanitize(normalizeImagesInHtml(content || ""), {
             USE_PROFILES: { html: true },
           }).replace(/<p>---<\/p>/g, "<hr>"),
         }}

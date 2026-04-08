@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { BRAND } from "@/lib/constants";
+import { toEmbeddableImageUrl } from "@/lib/imageUrl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -158,7 +159,7 @@ export default function BlogPostList() {
         <div className="flex items-start gap-3">
           {post.featuredImage && (
             <img
-              src={post.featuredImage}
+              src={toEmbeddableImageUrl(post.featuredImage)}
               alt=""
               className="h-16 w-20 object-cover rounded shrink-0"
             />

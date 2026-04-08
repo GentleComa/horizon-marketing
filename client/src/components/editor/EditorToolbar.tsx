@@ -1,6 +1,7 @@
 import { type Editor } from "@tiptap/react";
 import { useState } from "react";
 import { BRAND } from "@/lib/constants";
+import { toEmbeddableImageUrl } from "@/lib/imageUrl";
 import {
   Bold,
   Italic,
@@ -76,7 +77,11 @@ export default function EditorToolbar({ editor }: EditorToolbarProps) {
 
   const insertImage = () => {
     if (imageUrl.trim()) {
-      editor.chain().focus().setImage({ src: imageUrl.trim() }).run();
+      editor
+        .chain()
+        .focus()
+        .setImage({ src: toEmbeddableImageUrl(imageUrl.trim()) })
+        .run();
     }
     setImageUrl("");
     setShowImageInput(false);
